@@ -13,6 +13,7 @@
 #
 # Sem `set -e` de propósito: uma falha num módulo não pode abortar o resto.
 # Cada módulo roda em subshell com `set -e` próprio (veja lib/installer.sh).
+# shellcheck disable=SC2034  # FORCE, VERBOSE, RUN_STARTED... são lidas pelas libs carregadas via source
 set -uo pipefail
 
 ZOREN_VERSION="0.1.0"

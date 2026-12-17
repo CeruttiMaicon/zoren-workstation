@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash
+# shellcheck disable=SC2034  # variáveis globais usadas por outros arquivos (libs, módulos, install.sh)
 # lib/system.sh — detecção do sistema e camada de abstração entre distros.
 #
 # Os módulos NUNCA chamam apt/dpkg diretamente: usam pkg_* e as variáveis

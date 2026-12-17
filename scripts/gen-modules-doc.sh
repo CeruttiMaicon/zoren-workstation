@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Gera docs/modules/index.md a partir do registro de módulos (fonte única da verdade).
 # Executado por `npm run docs:prepare`.
+# shellcheck disable=SC2034,SC1090  # variáveis lidas pelas libs; source dinâmico
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ZOREN_ROOT="$ROOT"; RUN_DIR="$(mktemp -d)"; LOG_FILE=/dev/null; DRY_RUN=1; ZOREN_VERSION=doc

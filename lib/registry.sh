@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash
+# shellcheck disable=SC2034  # variáveis globais usadas por outros arquivos (libs, módulos, install.sh)
 # lib/registry.sh — registro de módulos, perfis e resolução de dependências.
 
 declare -ga MODULE_IDS=()
