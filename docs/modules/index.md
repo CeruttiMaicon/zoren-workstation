@@ -25,6 +25,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `claude` | Claude Code | Editores | `base` | Claude Code CLI (instalador oficial) |
 | `cursor` | Cursor | Editores | `base` | Editor com IA (.deb oficial) |
 | `kiro` | Kiro CLI | Editores | `base` | Kiro CLI (instalador oficial) |
+| `orca` | Orca IDE | Editores | `base` | Orca IDE (stablyai/orca) — sempre a última release (.deb) |
 | `vscode` | VS Code | Editores | `base` | Visual Studio Code (repositório oficial) |
 | `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
 | `chrome` | Google Chrome | Apps | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |

@@ -30,3 +30,34 @@ module_register claude label="Claude Code" category="Editores" deps="base" cmd="
 
 install_claude()  { run_sh "curl -fsSL https://claude.ai/install.sh | bash"; }
 validate_claude() { bin_exists claude; }
+
+# --- orca (IDE, Stably) ----------------------------------------------------
+# Sempre a release mais recente do GitHub. O pacote é `orca-ide` (o `orca` do
+# apt é o leitor de telas). "Instalado" só vale se a versão for a mais recente,
+# então rodar de novo atualiza.
+module_register orca label="Orca IDE" category="Editores" deps="base" \
+  desc="Orca IDE (stablyai/orca) — sempre a última release (.deb)"
+
+ORCA_REPO="stablyai/orca"
+
+installed_orca() {
+  local current latest
+  current="$(dpkg-query -W -f='${Version}' orca-ide 2>/dev/null)" || return 1
+  latest="$(github_latest_version "$ORCA_REPO")"
+  # Sem rede/API: considera instalado em vez de reinstalar às cegas.
+  [[ -z "$latest" || "$current" == "$latest" ]]
+}
+
+install_orca() {
+  local url
+  url="$(github_latest_asset_url "$ORCA_REPO" "^orca-ide_.*_${ARCH}\\.deb$")"
+  if [[ -z "$url" ]]; then
+    is_dry && url="https://github.com/${ORCA_REPO}/releases/latest (orca-ide_<versão>_${ARCH}.deb)" || {
+      log_error "Não achei o .deb do Orca para $ARCH na última release de $ORCA_REPO."
+      return 1
+    }
+  fi
+  install_deb_from_url "$url" orca.deb
+}
+
+validate_orca() { pkg_is_installed orca-ide; }

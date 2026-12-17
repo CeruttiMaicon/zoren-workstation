@@ -104,6 +104,20 @@ install_deb_from_url() {
   pkg_install_deb "$tmp/$name"
 }
 
+# Última release de um repositório do GitHub (tag sem o "v" inicial).
+#   github_latest_version <dono/repo>
+github_latest_version() {
+  curl -fsSL --connect-timeout 15 "https://api.github.com/repos/$1/releases/latest" 2>/dev/null |
+    jq -r '.tag_name // empty' | sed 's/^v//'
+}
+
+# URL de download do asset da última release cujo nome casa com a regex (ERE).
+#   github_latest_asset_url <dono/repo> '<regex>'
+github_latest_asset_url() {
+  curl -fsSL --connect-timeout 15 "https://api.github.com/repos/$1/releases/latest" 2>/dev/null |
+    jq -r --arg re "$2" '[.assets[] | select(.name | test($re)) | .browser_download_url][0] // empty'
+}
+
 # Clona o repositório ou faz pull se já existir. Tenta cada URL na ordem.
 #   git_clone_or_update <destino> <url> [<url-fallback>...]
 git_clone_or_update() {
