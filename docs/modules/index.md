@@ -1,0 +1,44 @@
+# Catálogo de módulos
+
+<!-- GERADO por scripts/gen-modules-doc.sh — não edite à mão. -->
+
+Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram automaticamente.
+
+| ID | Módulo | Categoria | Requer | Descrição |
+|---|---|---|---|---|
+| `update` | Atualizar sistema | Sistema | `base` | apt update && apt full-upgrade |
+| `1password` | 1Password | Segurança | `base` | App desktop + 1Password CLI (op) |
+| `1password-ssh` | 1Password: agente SSH | Segurança | `1password`, `git` | Configura o agente SSH do 1Password e valida o acesso ao GitHub |
+| `bun` | Bun | Dev | `base` | Runtime e gerenciador de pacotes JavaScript |
+| `composer` | Composer | Dev | `php` | Gerenciador de dependências do PHP (instalador oficial, com checagem de hash) |
+| `docker` | Docker | Dev | `base` | Docker Engine, Buildx e Compose v2 |
+| `git` | Git | Dev | `base` | Git e git-flow |
+| `git-signing` | Git: assinatura 1Password | Dev | `git`, `1password-ssh` | Assina commits/tags com a chave SSH do 1Password |
+| `node` | Node.js | Dev | `nvm` | Node.js 26.15.0 via nvm (altere com ZOREN_NODE_VERSION) |
+| `nvm` | nvm | Dev | `base` | Node Version Manager |
+| `php` | PHP | Dev | `base` | PHP CLI + extensões comuns de Laravel |
+| `pnpm` | pnpm | Dev | `base` | Gerenciador de pacotes rápido para Node |
+| `eza` | eza | Shell | `base` | ls moderno com ícones (aliases ls/ll/la/lt) |
+| `starship` | Starship | Shell | `zsh` | Prompt rápido e configurável (config versionada no zshmap-extras, se existir) |
+| `zsh` | ZSH | Shell | `base` | zsh, Oh My Zsh, autosuggestions e syntax-highlighting |
+| `zshmap` | ZshMap + extras | Shell | `git`, `zsh`, `1password-ssh` | Clona zsh-map e zshmap-extras em ~/Projects e cria ~/.zshmap.yml |
+| `claude` | Claude Code | Editores | `base` | Claude Code CLI (instalador oficial) |
+| `cursor` | Cursor | Editores | `base` | Editor com IA (.deb oficial) |
+| `kiro` | Kiro CLI | Editores | `base` | Kiro CLI (instalador oficial) |
+| `vscode` | VS Code | Editores | `base` | Visual Studio Code (repositório oficial) |
+| `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
+| `chrome` | Google Chrome | Apps | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
+| `inkscape` | Inkscape | Apps | `base` | Editor de gráficos vetoriais |
+| `spotify` | Spotify | Apps | `base` | Spotify (repositório oficial) |
+| `tailscale` | Tailscale | Apps | `base` | VPN mesh (instalador oficial) |
+| `warp` | Warp Terminal | Apps | `base` | Terminal com IA (.deb oficial) |
+| `firacode` | Fira Code | Aparência | `base` | Fonte Fira Code (pacote da distro) |
+| `fonts` | Fontes (JetBrainsMono Nerd Font) | Aparência | `base` | Nerd Font para terminal (Mono) e editores; configura VS Code/Cursor |
+| `kde` | KDE: Konsole com Nerd Font | Aparência | `fonts` | Cria o perfil Zoren no Konsole (JetBrainsMono Nerd Font Mono) e o torna padrão |
+| `discord` | Discord | Games | `base` | Discord (.deb oficial) |
+| `openrgb` | OpenRGB | Games | `base` | Controle de iluminação RGB (inclui regras udev) |
+| `steam` | Steam | Games | `base` | Steam (habilita arquitetura i386 e multiverse) |
+
+::: info Módulo `base`
+Instalado automaticamente antes de todos os outros: curl, wget, gnupg, unzip, zip, jq, build-essential e afins.
+:::

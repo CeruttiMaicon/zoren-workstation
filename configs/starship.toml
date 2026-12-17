@@ -1,0 +1,12 @@
+# Config padrão do Starship (usada quando ~/Projects/zshmap-extras/starship.toml não existe).
+# Docs: https://starship.rs/config/
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[➜](bold red)"
+
+[directory]
+truncation_length = 3

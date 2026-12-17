@@ -1,0 +1,29 @@
+# Perfis
+
+Um perfil é só uma lista de módulos pré-marcados. Você ainda pode ajustar no checklist.
+
+| Perfil (`--profile`) | Módulos |
+|---|---|
+| `laravel` — Laravel Developer | docker, php, composer, node, bun, git, zsh, starship, cursor, chrome |
+| `frontend` — Frontend Developer | node, bun, git, cursor, chrome, vscode |
+| `devops` — DevOps | docker, git, node, zsh, starship |
+| `gaming` — Gaming | steam, chrome, discord, openrgb |
+| `zoren-full` — Pós-formatação completa | tudo da lista pessoal: 1Password + SSH, zsh + ZshMap, apps, fontes, Docker… |
+| *Personalizado* | nada marcado — escolha tudo |
+
+::: tip Dependências
+`composer` depende de `php`; `node` depende de `nvm`; `starship` depende de `zsh`.
+Elas entram automaticamente e o instalador avisa.
+:::
+
+## Criar o seu perfil
+
+Crie `profiles/meu-perfil.conf`:
+
+```bash
+PROFILE_NAME="Meu perfil"
+PROFILE_DESC="O que ele faz, em uma linha"
+PROFILE_MODULES=(git docker node zsh starship)
+```
+
+Ele aparece no menu e em `./install.sh --list-profiles` automaticamente.

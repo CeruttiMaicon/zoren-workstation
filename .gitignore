@@ -1,0 +1,7 @@
+logs/*
+!logs/.gitkeep
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/public/install.sh
+.DS_Store

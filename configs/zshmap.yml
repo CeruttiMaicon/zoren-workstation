@@ -1,0 +1,14 @@
+# ~/.zshmap.yml — gerado pelo Zoren Workstation (só se não existia).
+projects:
+  dir: "~/Projects"
+  ignore_dirs:
+    - "srp-deploy"
+
+install:
+  programs_dir:
+    - "~/Projects/zshmap-extras/programs"
+    - "~/Projects/zshmap-extras/outros-programs"
+
+shell:
+  extras_source:
+    - "~/Projects/zshmap-extras/.zshmap-extras.zsh"
