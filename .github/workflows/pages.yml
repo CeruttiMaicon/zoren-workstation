@@ -22,6 +22,8 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run docs:build   # copia install.sh para docs/public e gera o catálogo
+        env:
+          DOCS_BASE: ${{ vars.DOCS_BASE }}   # variável do repositório; vazia = '/'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: docs/.vitepress/dist }

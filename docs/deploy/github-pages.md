@@ -24,6 +24,12 @@ No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Acti
 O workflow `.github/workflows/pages.yml` já está pronto: a cada push em `main` ele roda os
 testes, gera o site e publica.
 
+::: tip Antes do domínio próprio
+Sem domínio, o Pages publica em `https://<usuário>.github.io/zoren-workstation/` (um subcaminho),
+e o VitePress precisa saber disso: `gh variable set DOCS_BASE --body /zoren-workstation/`.
+Quando `get.zorensoftware.com` estiver no ar, apague: `gh variable delete DOCS_BASE`.
+:::
+
 ## 3. Testar local
 
 ```bash

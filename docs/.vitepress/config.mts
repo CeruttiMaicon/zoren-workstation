@@ -4,7 +4,10 @@ import { defineConfig } from 'vitepress'
 // e em deploy/cloudflare-worker.js (veja docs/deploy/domain.md).
 const SITE = 'https://get.zorensoftware.com'
 
+// DOCS_BASE: use '/zoren-workstation/' enquanto o site estiver no endereço do GitHub Pages
+// (sem domínio próprio). Com get.zorensoftware.com apontando para o Pages, deixe vazio ('/').
 export default defineConfig({
+  base: process.env.DOCS_BASE || '/',
   lang: 'pt-BR',
   title: 'Zoren Workstation',
   description: 'Provisione sua workstation Linux com um comando: perfis, módulos, dry-run e logs.',
