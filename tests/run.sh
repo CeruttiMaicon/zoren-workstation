@@ -187,6 +187,12 @@ done
 [[ "$(grep "▶" <<<"$out" | tail -2 | tr '\n' ' ')" == "▶ Ollama ▶ Modelo qwen3.5:27b (17GB) " ]] &&
   ok "Ollama é a última instalação" || bad "Ollama não ficou por último"
 
+out="$(zoren --dry-run --profile zoren-full)"
+[[ "$(grep -oE "▶ Orca(: voz| IDE|: login)" <<<"$out" | tr '\n' ' ')" == "▶ Orca IDE ▶ Orca: voz ▶ Orca: login " ]] &&
+  ok "voz ativada antes de abrir o Orca" || bad "ordem da voz do Orca"
+out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --modules ollama)"
+! grep -qE "ollama pull|huggingface" <<<"$out" && ok "sem modelos marcados, só o Ollama" || bad "baixou modelo sem pedir"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

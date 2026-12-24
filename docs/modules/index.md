@@ -26,6 +26,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `cursor` | Cursor | Editores | `base` | Editor com IA (.deb oficial) |
 | `kiro` | Kiro CLI | Editores | `base` | Kiro CLI (instalador oficial) |
 | `orca` | Orca IDE | Editores | `base` | Orca IDE (stablyai/orca) — sempre a última release (.deb) |
+| `orca-voice` | Orca: voz (Whisper, 890MB) | Editores | `orca` | Modelo de ditado Whisper Large v3 Turbo, em português (opcional) |
 | `vscode` | VS Code | Editores | `base` | Visual Studio Code (repositório oficial) |
 | `vscode-sync` | VS Code: Settings Sync | Editores | `vscode`, `chrome-login` | Abre o VS Code para entrar na conta e baixar suas configurações |
 | `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
