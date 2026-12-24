@@ -165,8 +165,8 @@ openlogi_config_rendered() {
 
 # Espera alguns segundos o agente enxergar o mouse.
 openlogi_wait_mouse() {
-  local serial i
-  for i in 1 2 3 4 5; do
+  local serial
+  for _ in 1 2 3 4 5; do
     serial="$(openlogi_mouse_serial)"
     [[ -n "$serial" ]] && { printf '%s' "$serial"; return 0; }
     sleep 2
