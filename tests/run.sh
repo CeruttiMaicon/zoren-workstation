@@ -193,6 +193,9 @@ out="$(zoren --dry-run --profile zoren-full)"
 out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --modules ollama)"
 ! grep -qE "ollama pull|huggingface" <<<"$out" && ok "sem modelos marcados, só o Ollama" || bad "baixou modelo sem pedir"
 
+out="$(zoren --dry-run --profile zoren-full)"
+grep -q "bash .*zshmap-extras/workstation/setup.sh" <<<"$out" && ok "chama o setup pessoal dos extras" || bad "setup pessoal"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

@@ -42,6 +42,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `tailscale` | Tailscale | Apps | `base` | VPN mesh (instalador oficial) |
 | `warp` | Warp Terminal | Apps | `base` | Terminal com IA (.deb oficial) |
 | `warp-login` | Warp: login | Apps | `chrome-login`, `warp` | Abre o Warp Terminal para você entrar na conta |
+| `personal` | Arquivos pessoais (extras) | Aparência | `zshmap` | Roda workstation/setup.sh do zshmap-extras, se existir |
 | `firacode` | Fira Code | Aparência | `base` | Fonte Fira Code (pacote da distro) |
 | `fonts` | Fontes (JetBrainsMono Nerd Font) | Aparência | `base` | Nerd Font para terminal (Mono) e editores; configura VS Code/Cursor |
 | `gnome-shortcuts` | GNOME: atalhos de teclado | Aparência | `base` | Atalhos do Flameshot, OpenDeck e Warp Terminal |
