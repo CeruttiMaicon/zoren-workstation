@@ -26,7 +26,7 @@ free_gb() {
 
 # ollama_pull <modelo> <tamanho em GB>
 ollama_pull() {
-  local free i
+  local free
   if ! is_dry; then
     free="$(free_gb)"
     if ((free < $2 + 3)); then
@@ -34,7 +34,7 @@ ollama_pull() {
       return "$RC_NOT_APPLICABLE"
     fi
     # O serviço demora um pouco para responder logo após a instalação.
-    for i in 1 2 3 4 5 6 7 8 9 10; do
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
       ollama list >/dev/null 2>&1 && break
       sleep 2
     done
