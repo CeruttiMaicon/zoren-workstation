@@ -89,6 +89,47 @@ else
   echo "  (script não instalado — pulado)"
 fi
 
+echo "pnpm e diagnóstico do agente SSH"
+mkdir -p "$TMP_HOME/.local/share/pnpm/bin"
+printf '#!/bin/sh\necho 11.0.0\n' >"$TMP_HOME/.local/share/pnpm/bin/pnpm"; chmod +x "$TMP_HOME/.local/share/pnpm/bin/pnpm"
+out="$(HOME="$TMP_HOME" PATH=/usr/bin:/bin bash -c '
+  set -uo pipefail
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load
+  validate_pnpm && echo pnpm-ok
+  github_ssh_ok || echo "$OP_SSH_REASON"
+' 2>&1)"
+grep -q "pnpm-ok" <<<"$out" && ok "pnpm achado em PNPM_HOME/bin" || bad "pnpm não achado"
+grep -q "O agente não está ativo" <<<"$out" && ok "falha do SSH explica o motivo" || bad "sem motivo da falha"
+
+echo "Regressões do teste em VM (Ubuntu 26.10 em pt-BR)"
+mkdir -p "$TMP_HOME/fake"
+cat >"$TMP_HOME/fake/apt-cache" <<'EOF'
+#!/bin/sh
+[ "$LC_ALL" = C ] && echo "  Candidate: 1.0" || echo "  Candidato: 1.0"
+EOF
+# escreve de novo depois que o leitor já achou a linha, como o fc-list real
+printf '#!/bin/sh\necho "Fira Code"; sleep 0.3; echo outra\n' >"$TMP_HOME/fake/fc-list"
+printf '#!/bin/sh\necho "ssh-ed25519 AAAA chave"\n' >"$TMP_HOME/fake/ssh-add"
+printf '#!/bin/sh\necho "Hi u! You have successfully authenticated." >&2; exit 1\n' >"$TMP_HOME/fake/ssh"
+printf '#!/bin/sh\nprintf https://github.com/o/r/releases/tag/v1.2.3\n' >"$TMP_HOME/fake/curl"
+chmod +x "$TMP_HOME"/fake/*
+python3 -c 'import socket,sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1])' "$TMP_HOME/agent.sock"
+out="$(HOME="$TMP_HOME" LC_ALL= PATH="$TMP_HOME/fake:/usr/bin:/bin" bash -c '
+  set -uo pipefail
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load
+  pkg_has_candidate x && echo candidato-ok
+  validate_firacode && echo fonte-ok
+  OP_AGENT_SOCK="$HOME/agent.sock"; github_ssh_ok && echo ssh-ok
+  echo "versao=$(github_latest_version o/r)"
+' 2>&1)"
+for w in candidato-ok fonte-ok ssh-ok versao=1.2.3; do
+  grep -q "$w" <<<"$out" && ok "$w" || bad "$w"
+done
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

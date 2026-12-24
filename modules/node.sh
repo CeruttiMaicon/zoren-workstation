@@ -33,7 +33,7 @@ module_register node label="Node.js" category="Dev" deps="nvm" \
   desc="Node.js $NODE_VERSION via nvm (altere com ZOREN_NODE_VERSION)"
 
 installed_node() {
-  [[ -s "$NVM_DIR/nvm.sh" ]] && with_nvm nvm ls "$NODE_VERSION" 2>/dev/null | grep -q "v$NODE_VERSION"
+  [[ -s "$NVM_DIR/nvm.sh" ]] && with_nvm nvm ls "$NODE_VERSION" 2>/dev/null | grep "v$NODE_VERSION" >/dev/null
 }
 
 install_node() {
@@ -42,7 +42,7 @@ install_node() {
 }
 
 validate_node() {
-  with_nvm nvm use "$NODE_VERSION" >/dev/null && with_nvm node --version | grep -q "$NODE_VERSION"
+  with_nvm nvm use "$NODE_VERSION" >/dev/null && with_nvm node --version | grep "$NODE_VERSION" >/dev/null
 }
 
 # --- pnpm ------------------------------------------------------------------
@@ -51,8 +51,16 @@ module_register pnpm label="pnpm" category="Dev" deps="base" cmd="pnpm" \
 
 install_pnpm() {
   run_sh "curl -fsSL https://get.pnpm.io/install.sh | sh -"
+  # O pnpm 11+ fica em $PNPM_HOME/bin; versões anteriores, direto em $PNPM_HOME.
+  shell_snippet pnpm <<'EOF'
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH" ;;
+esac
+EOF
 }
 
 validate_pnpm() {
-  PATH="$HOME/.local/share/pnpm:$PATH" pnpm --version >/dev/null
+  PATH="$HOME/.local/share/pnpm/bin:$HOME/.local/share/pnpm:$PATH" pnpm --version >/dev/null
 }

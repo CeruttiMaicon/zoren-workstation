@@ -33,12 +33,26 @@ OP_AGENT_SOCK="$HOME/.1password/agent.sock"
 SSH_CONFIG="$HOME/.ssh/config"
 SSH_MATCH_LINE='Match exec "test -z \"$SSH_CONNECTION\""'
 
-# O agente responde e o GitHub nos reconhece?
+# O agente responde e o GitHub nos reconhece? Se não, OP_SSH_REASON diz por quê.
 github_ssh_ok() {
-  [[ -S "$OP_AGENT_SOCK" ]] || return 1
-  SSH_AUTH_SOCK="$OP_AGENT_SOCK" ssh-add -L 2>/dev/null | grep -q '^ssh-' || return 1
-  SSH_AUTH_SOCK="$OP_AGENT_SOCK" ssh -o BatchMode=yes -o ConnectTimeout=10 \
-    -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 | grep -q 'successfully authenticated'
+  local keys out
+  OP_SSH_REASON=""
+  if [[ ! -S "$OP_AGENT_SOCK" ]]; then
+    OP_SSH_REASON='O agente não está ativo. No 1Password: Settings → Developer → "Use the SSH agent".'
+    return 1
+  fi
+  keys="$(SSH_AUTH_SOCK="$OP_AGENT_SOCK" ssh-add -L 2>&1)" || true
+  if ! grep -q '^ssh-' <<<"$keys"; then
+    OP_SSH_REASON="O agente não ofereceu nenhuma chave. Guarde uma chave do tipo SSH no cofre Pessoal (Private) e deixe o app desbloqueado."
+    return 1
+  fi
+  out="$(SSH_AUTH_SOCK="$OP_AGENT_SOCK" ssh -o BatchMode=yes -o ConnectTimeout=10 \
+    -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1)" || true
+  if ! grep -q 'successfully authenticated' <<<"$out"; then
+    OP_SSH_REASON="O GitHub recusou: $(tail -n 1 <<<"$out")
+Confira se a chave pública está em github.com/settings/keys e autorize o pedido do 1Password."
+    return 1
+  fi
 }
 
 installed_1password_ssh() { github_ssh_ok; }
@@ -68,8 +82,8 @@ Depois clique em OK para validar o acesso ao GitHub."
   until github_ssh_ok; do
     tries=$((tries + 1))
     is_dry && return 0
-    if (( tries >= 3 )) || ! ui_can_ask || ! ui_yesno "Ainda não consegui autenticar no GitHub via 1Password.\n\nTentar novamente?"; then
-      log_error "Agente SSH do 1Password não autenticou no GitHub (socket: $OP_AGENT_SOCK)."
+    if (( tries >= 3 )) || ! ui_can_ask || ! ui_yesno "Ainda não consegui autenticar no GitHub.\n\n$OP_SSH_REASON\n\nTentar novamente?"; then
+      log_error "Agente SSH do 1Password não autenticou no GitHub. $OP_SSH_REASON"
       return 1
     fi
   done

@@ -17,7 +17,7 @@ command_exists() { command -v "$1" >/dev/null 2>&1; }
 bin_exists() {
   command_exists "$1" && return 0
   local d
-  for d in "$HOME/.local/bin" "$HOME/.bun/bin" "$HOME/.local/share/pnpm" "$HOME/.cargo/bin" "$HOME/.opencode/bin"; do
+  for d in "$HOME/.local/bin" "$HOME/.bun/bin" "$HOME/.local/share/pnpm/bin" "$HOME/.local/share/pnpm" "$HOME/.cargo/bin" "$HOME/.opencode/bin"; do
     [[ -x "$d/$1" ]] && return 0
   done
   return 1
@@ -104,18 +104,18 @@ install_deb_from_url() {
   pkg_install_deb "$tmp/$name"
 }
 
-# Última release de um repositório do GitHub (tag sem o "v" inicial).
-#   github_latest_version <dono/repo>
+# ---------------------------------------------------------------------------
+# GitHub Releases
+# ---------------------------------------------------------------------------
+# Lê o redirecionamento de /releases/latest em vez de usar a API, que sem
+# autenticação aceita só 60 requisições por hora por IP.
+#   github_latest_version <dono/repo>   → versão sem o "v" (vazio se falhar)
 github_latest_version() {
-  curl -fsSL --connect-timeout 15 "https://api.github.com/repos/$1/releases/latest" 2>/dev/null |
-    jq -r '.tag_name // empty' | sed 's/^v//'
-}
-
-# URL de download do asset da última release cujo nome casa com a regex (ERE).
-#   github_latest_asset_url <dono/repo> '<regex>'
-github_latest_asset_url() {
-  curl -fsSL --connect-timeout 15 "https://api.github.com/repos/$1/releases/latest" 2>/dev/null |
-    jq -r --arg re "$2" '[.assets[] | select(.name | test($re)) | .browser_download_url][0] // empty'
+  local url
+  url="$(curl -fsS --connect-timeout 15 -o /dev/null -w '%{redirect_url}' \
+    "https://github.com/$1/releases/latest" 2>/dev/null)" || return 0
+  [[ "$url" == */releases/tag/* ]] && printf '%s\n' "${url##*/tag/}" | sed 's/^v//'
+  return 0
 }
 
 # Clona o repositório ou faz pull se já existir. Tenta cada URL na ordem.

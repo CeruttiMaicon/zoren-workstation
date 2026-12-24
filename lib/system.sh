@@ -89,7 +89,8 @@ pkgs_installed() {
 
 pkg_has_candidate() {
   local c
-  c="$(apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ {print $2}')"
+  # LC_ALL=C: em pt-BR o apt escreve "Candidato:".
+  c="$(LC_ALL=C apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ {print $2}')"
   [[ -n "$c" && "$c" != "(none)" ]]
 }
 

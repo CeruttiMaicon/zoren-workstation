@@ -49,8 +49,10 @@ installed_orca() {
 }
 
 install_orca() {
-  local url
-  url="$(github_latest_asset_url "$ORCA_REPO" "^orca-ide_.*_${ARCH}\\.deb$")"
+  local url="" version
+  version="$(github_latest_version "$ORCA_REPO")"
+  [[ -n "$version" ]] &&
+    url="https://github.com/${ORCA_REPO}/releases/download/v${version}/orca-ide_${version}_${ARCH}.deb"
   if [[ -z "$url" ]]; then
     is_dry && url="https://github.com/${ORCA_REPO}/releases/latest (orca-ide_<versão>_${ARCH}.deb)" || {
       log_error "Não achei o .deb do Orca para $ARCH na última release de $ORCA_REPO."

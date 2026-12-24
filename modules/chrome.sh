@@ -18,7 +18,9 @@ module_register warp label="Warp Terminal" category="Apps" deps="base" cmd="warp
   desc="Terminal com IA (.deb oficial)"
 
 install_warp() {
-  install_deb_from_url "https://app.warp.dev/get_warp?package=deb" warp.deb
+  local pkg=deb
+  [[ "$ARCH" == arm64 ]] && pkg=deb_arm64
+  install_deb_from_url "https://app.warp.dev/download?package=$pkg" warp.deb
 }
 
 validate_warp() { command_exists warp-terminal; }

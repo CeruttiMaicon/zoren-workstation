@@ -37,7 +37,7 @@ install_fonts() {
 }
 
 validate_fonts() {
-  installed_fonts && fc-list | grep -qi "JetBrainsMono Nerd Font Mono"
+  installed_fonts && fc-list | grep -i "JetBrainsMono Nerd Font Mono" >/dev/null
 }
 
 # --- firacode --------------------------------------------------------------
@@ -46,4 +46,4 @@ module_register firacode label="Fira Code" category="Aparência" deps="base" \
 
 installed_firacode() { pkg_is_installed fonts-firacode; }
 install_firacode()   { pkg_install fonts-firacode; }
-validate_firacode()  { fc-list | grep -qi "Fira Code"; }
+validate_firacode()  { fc-list | grep -i "Fira Code" >/dev/null; }

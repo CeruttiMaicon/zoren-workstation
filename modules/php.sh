@@ -22,7 +22,7 @@ install_php() {
   pkg_install "${pkgs[@]}"
 }
 
-validate_php() { php -v >/dev/null && php -m | grep -qi mbstring; }
+validate_php() { php -v >/dev/null && php -m | grep -i mbstring >/dev/null; }
 
 # --- composer --------------------------------------------------------------
 module_register composer label="Composer" category="Dev" deps="php" cmd="composer" \

@@ -241,7 +241,7 @@ main() {
   RUN_DIR="$(mktemp -d)"; export RUN_DIR
   RUN_STARTED=$SECONDS
   trap 'rm -rf "$RUN_DIR"; [[ -n "${SUDO_KEEPALIVE_PID:-}" ]] && kill "$SUDO_KEEPALIVE_PID" 2>/dev/null; true' EXIT
-  export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.local/share/pnpm:$PATH"
+  export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.local/share/pnpm/bin:$HOME/.local/share/pnpm:$PATH"
 
   log_init
   detect_system
@@ -286,7 +286,25 @@ main() {
   fi
 
   installer_run_all "${PLAN[@]}"
-  installer_report
+  local status=0
+  installer_report || status=1
+  offer_shell_reload
+  return "$status"
+}
+
+# PATH, nvm e shell padrão novos só valem em um terminal novo. Como o script não
+# altera o terminal de quem o chamou, oferece abrir um shell de login por cima.
+offer_shell_reload() {
+  is_dry && return 0
+  ui_can_ask || return 0
+  ui_yesno "$(printf 'Recarregar o terminal agora?\n\nOs programas instalados passam a funcionar sem fechar a janela.\n(O grupo do Docker ainda exige logout.)')" || return 0
+  local shell
+  shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+  [[ -x "$shell" ]] || shell="${SHELL:-/bin/bash}"
+  # exec não dispara o trap de saída: limpa aqui.
+  rm -rf "$RUN_DIR"
+  [[ -n "${SUDO_KEEPALIVE_PID:-}" ]] && kill "$SUDO_KEEPALIVE_PID" 2>/dev/null
+  exec "$shell" -l </dev/tty
 }
 
 main "$@"
