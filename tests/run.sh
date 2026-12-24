@@ -216,6 +216,13 @@ grep -q "bash .*zshmap-extras/workstation/projects.sh" <<<"$out" && ok "clona os
 out="$(zoren --dry-run --profile zoren-full)"
 grep -q "bash .*workstation/start-projects.sh" <<<"$out" && ok "configura os projetos pelos extras" || bad "start dos projetos"
 
+out="$(bash -c '
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load; modules_sorted | grep "^ollama" | head -5 | tr "\n" " "
+')"
+[[ "$out" == "ollama ollama-"* ]] && ok "Ollama vem antes dos modelos" || bad "ordem da IA: $out"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

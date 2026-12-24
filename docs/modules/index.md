@@ -55,11 +55,11 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `steam` | Steam | Games | `base` | Steam (habilita arquitetura i386 e multiverse) |
 | `projects` | Clonar meus projetos (extras) | Projetos | `zshmap` | Roda workstation/projects.sh do zshmap-extras, se existir |
 | `projects-start` | Configurar os projetos (start) | Projetos | `projects`, `docker`, `nvm`, `pnpm` | Roda o start de cada projeto (workstation/start-projects.sh dos extras) |
+| `ollama` | Ollama | IA | `base` | Modelos de IA locais (instalador oficial) |
 | `ollama-bge-m3` | Modelo bge-m3 (1GB) | IA | `ollama` | Embeddings para busca semântica (opcional) |
 | `ollama-coder` | Modelo qwen3-coder:30b (18GB) | IA | `ollama` | Modelo para programação (opcional) |
 | `ollama-qwen35` | Modelo qwen3.5:27b (17GB) | IA | `ollama` | Modelo padrão, uso geral |
 | `ollama-qwen3` | Modelo qwen3:8b (5GB) | IA | `ollama` | Modelo menor e mais leve (opcional) |
-| `ollama` | Ollama | IA | `base` | Modelos de IA locais (instalador oficial) |
 
 ::: info Módulo `base`
 Instalado automaticamente antes de todos os outros: curl, wget, gnupg, unzip, zip, jq, build-essential e afins.

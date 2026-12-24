@@ -110,7 +110,8 @@ select_interactively() {
     entries=()
     for id in $(modules_sorted); do
       local state=off; [[ "$preset" == *" $id "* ]] && state=on
-      entries+=("$id|$(ui_pad "${MOD_CATEGORY[$id]}" 12)${MOD_LABEL[$id]}|$state")
+      local branch=""; [[ -n "${MOD_PARENT[$id]:-}" ]] && branch="└ "
+      entries+=("$id|$(ui_pad "${MOD_CATEGORY[$id]}" 12)$branch${MOD_LABEL[$id]}|$state")
     done
 
     chosen="$(ui_checklist "Selecione os componentes:" "${entries[@]}")" || continue

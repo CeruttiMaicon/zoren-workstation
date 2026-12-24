@@ -4,13 +4,14 @@
 # lib/registry.sh — registro de módulos, perfis e resolução de dependências.
 
 declare -ga MODULE_IDS=()
-declare -gA MOD_LABEL=() MOD_CATEGORY=() MOD_DEPS=() MOD_DESC=() MOD_CMD=() MOD_HIDDEN=()
+declare -gA MOD_LABEL=() MOD_CATEGORY=() MOD_DEPS=() MOD_DESC=() MOD_CMD=() MOD_HIDDEN=() MOD_PARENT=()
 declare -ga PROFILE_IDS=()
 declare -gA PROFILE_NAME=() PROFILE_DESC=() PROFILE_MODULES=()
 
 # module_register <id> label="..." category="..." deps="a b" cmd="bin" desc="..." [hidden=1]
 #   cmd    → binário usado para detectar "já instalado" (alternativa: definir
 #            a função installed_<id>)
+#   parent → listado logo abaixo desse módulo, como item dele
 #   hidden → não aparece no checklist (ex.: módulo base, sempre implícito)
 module_register() {
   local id=$1 kv; shift
@@ -23,6 +24,7 @@ module_register() {
       desc=*)     MOD_DESC[$id]=${kv#*=} ;;
       cmd=*)      MOD_CMD[$id]=${kv#*=} ;;
       hidden=*)   MOD_HIDDEN[$id]=${kv#*=} ;;
+      parent=*)   MOD_PARENT[$id]=${kv#*=} ;;
       *) log_warn "module_register $id: campo desconhecido '$kv'" ;;
     esac
   done
@@ -34,13 +36,19 @@ CATEGORY_ORDER=(Sistema Segurança Dev Shell Editores Apps Aparência Games Proj
 
 # Imprime os ids visíveis ordenados por categoria e depois por rótulo.
 modules_sorted() {
-  local id cat idx
+  local id cat idx parent
   for id in "${MODULE_IDS[@]}"; do
     [[ "${MOD_HIDDEN[$id]:-}" == 1 ]] && continue
     cat="${MOD_CATEGORY[$id]}"; idx=99
     for i in "${!CATEGORY_ORDER[@]}"; do [[ "${CATEGORY_ORDER[$i]}" == "$cat" ]] && idx=$i; done
-    printf '%02d|%s|%s|%s\n' "$idx" "$cat" "${MOD_LABEL[$id]}" "$id"
-  done | sort -t'|' -k1,1n -k2,2 -k3,3 | cut -d'|' -f4
+    # Filhos ordenam pelo rótulo do pai, para ficarem logo abaixo dele.
+    parent="${MOD_PARENT[$id]:-}"
+    if [[ -n "$parent" ]]; then
+      printf '%02d|%s|%s|1|%s|%s\n' "$idx" "$cat" "${MOD_LABEL[$parent]}" "${MOD_LABEL[$id]}" "$id"
+    else
+      printf '%02d|%s|%s|0||%s\n' "$idx" "$cat" "${MOD_LABEL[$id]}" "$id"
+    fi
+  done | sort -t'|' -k1,1n -k2,2 -k3,3 -k4,4n -k5,5 | cut -d'|' -f6
 }
 
 module_exists() { [[ -n "${MOD_LABEL[$1]+x}" ]]; }
