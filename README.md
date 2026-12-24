@@ -57,7 +57,7 @@ Opções completas e variáveis de ambiente: [`docs/guide/cli.md`](docs/guide/cl
 | `frontend` | node, bun, git, cursor, chrome, vscode |
 | `devops` | docker, git, node, zsh, starship |
 | `gaming` | steam, chrome, discord, openrgb |
-| `zoren-full` | a lista de pós-formatação: 1Password + agente SSH, git signing, ZSH + ZshMap, apps, fontes, Docker… |
+| `zoren-full` | a lista de pós-formatação: 1Password + agente SSH, git signing, ZSH + ZshMap, apps, fontes, Docker, VS Code Sync, OpenDeck, OpenLogi, Obsidian e o dock do GNOME |
 
 ## Estrutura
 

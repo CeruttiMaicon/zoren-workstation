@@ -130,6 +130,17 @@ for w in candidato-ok fonte-ok ssh-ok versao=1.2.3; do
   grep -q "$w" <<<"$out" && ok "$w" || bad "$w"
 done
 
+echo "Dock do GNOME"
+mkdir -p "$TMP_HOME/apps"; touch "$TMP_HOME/apps/"{opendeck,org.gnome.Nautilus,code,1password}.desktop
+out="$(HOME="$TMP_HOME" ZOREN_APP_DIRS="$TMP_HOME/apps" bash -c '
+  set -uo pipefail
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load; dock_favorites
+' 2>&1)"
+[[ "$out" == "['opendeck.desktop', 'org.gnome.Nautilus.desktop', 'code.desktop', '1password.desktop']" ]] &&
+  ok "fixa só o que existe, na ordem" || bad "atalhos: $out"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

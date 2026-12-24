@@ -15,26 +15,31 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `git` | Git | Dev | `base` | Git e git-flow |
 | `git-signing` | Git: assinatura 1Password | Dev | `git`, `1password-ssh` | Assina commits/tags com a chave SSH do 1Password |
 | `node` | Node.js | Dev | `nvm` | Node.js 26.15.0 via nvm (altere com ZOREN_NODE_VERSION) |
-| `nvm` | nvm | Dev | `base` | Node Version Manager |
 | `php` | PHP | Dev | `base` | PHP CLI + extensões comuns de Laravel |
+| `nvm` | nvm | Dev | `base` | Node Version Manager |
 | `pnpm` | pnpm | Dev | `base` | Gerenciador de pacotes rápido para Node |
-| `eza` | eza | Shell | `base` | ls moderno com ícones (aliases ls/ll/la/lt) |
 | `starship` | Starship | Shell | `zsh` | Prompt rápido e configurável (config versionada no zshmap-extras, se existir) |
 | `zsh` | ZSH | Shell | `base` | zsh, Oh My Zsh, autosuggestions e syntax-highlighting |
 | `zshmap` | ZshMap + extras | Shell | `git`, `zsh`, `1password-ssh` | Clona zsh-map e zshmap-extras em ~/Projects e cria ~/.zshmap.yml |
+| `eza` | eza | Shell | `base` | ls moderno com ícones (aliases ls/ll/la/lt) |
 | `claude` | Claude Code | Editores | `base` | Claude Code CLI (instalador oficial) |
 | `cursor` | Cursor | Editores | `base` | Editor com IA (.deb oficial) |
 | `kiro` | Kiro CLI | Editores | `base` | Kiro CLI (instalador oficial) |
 | `orca` | Orca IDE | Editores | `base` | Orca IDE (stablyai/orca) — sempre a última release (.deb) |
 | `vscode` | VS Code | Editores | `base` | Visual Studio Code (repositório oficial) |
+| `vscode-sync` | VS Code: Settings Sync | Editores | `vscode` | Abre o VS Code para entrar na conta e baixar suas configurações |
 | `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
 | `chrome` | Google Chrome | Apps | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
 | `inkscape` | Inkscape | Apps | `base` | Editor de gráficos vetoriais |
+| `obsidian` | Obsidian | Apps | `base` | Notas em Markdown (.deb oficial) |
+| `opendeck` | OpenDeck | Apps | `base` | Controle de Stream Deck (nekename/OpenDeck) |
+| `openlogi` | OpenLogi | Apps | `base` | Configuração de mouses e teclados Logitech (AprilNEA/OpenLogi) |
 | `spotify` | Spotify | Apps | `base` | Spotify (repositório oficial) |
 | `tailscale` | Tailscale | Apps | `base` | VPN mesh (instalador oficial) |
 | `warp` | Warp Terminal | Apps | `base` | Terminal com IA (.deb oficial) |
 | `firacode` | Fira Code | Aparência | `base` | Fonte Fira Code (pacote da distro) |
 | `fonts` | Fontes (JetBrainsMono Nerd Font) | Aparência | `base` | Nerd Font para terminal (Mono) e editores; configura VS Code/Cursor |
+| `gnome-dock` | GNOME: dock embaixo e atalhos | Aparência | `base` | Dock embaixo, oculto, ícones de 56px e atalhos fixados |
 | `kde` | KDE: Konsole com Nerd Font | Aparência | `fonts` | Cria o perfil Zoren no Konsole (JetBrainsMono Nerd Font Mono) e o torna padrão |
 | `discord` | Discord | Games | `base` | Discord (.deb oficial) |
 | `openrgb` | OpenRGB | Games | `base` | Controle de iluminação RGB (inclui regras udev) |

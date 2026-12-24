@@ -8,7 +8,7 @@ Um perfil é só uma lista de módulos pré-marcados. Você ainda pode ajustar n
 | `frontend` — Frontend | node, bun, git, cursor, chrome, vscode |
 | `devops` — DevOps | docker, git, node, zsh, starship |
 | `gaming` — Gaming | steam, chrome, discord, openrgb |
-| `zoren-full` — Pós-formatação completa | tudo da lista pessoal: 1Password + SSH, zsh + ZshMap, apps, fontes, Docker… |
+| `zoren-full` — Pós-formatação completa | tudo da lista pessoal: 1Password + SSH, zsh + ZshMap, apps, fontes, Docker, VS Code Sync, OpenDeck, OpenLogi, Obsidian e o dock do GNOME |
 | *Personalizado* | nada marcado — escolha tudo |
 
 ::: tip Dependências
