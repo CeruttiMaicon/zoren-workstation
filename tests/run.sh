@@ -146,6 +146,34 @@ out="$(zoren --dry-run --modules vscode-sync)"
 [[ "$(grep -oE "▶ (Google Chrome|VS Code: Settings Sync)" <<<"$out" | head -1)" == "▶ Google Chrome" ]] &&
   ok "Chrome antes do login do VS Code" || bad "Chrome não veio antes do VS Code Sync"
 
+out="$(zoren --dry-run --profile zoren-full)"
+[[ "$(grep -oE "▶ (1Password: agente SSH|Google Chrome: login|VS Code: Settings Sync)" <<<"$out" | tr '\n' ' ')" == "▶ 1Password: agente SSH ▶ Google Chrome: login ▶ VS Code: Settings Sync " ]] &&
+  ok "passos manuais na ordem" || bad "ordem dos passos manuais"
+for a in 1password google-chrome code; do
+  grep -q "abrir $a" <<<"$out" && ok "abre $a" || bad "não abre $a"
+done
+
+grep -A3 "abrir google-chrome" <<<"$out" | grep -q "Passo manual no Google Chrome" &&
+  grep -q "Passo manual no GitHub" <<<"$out" && ok "GitHub depois do login no Chrome" || bad "sem passo do GitHub"
+
+echo "Atalhos, autostart e OpenLogi"
+out="$(HOME="$TMP_HOME" bash -c '
+  set -uo pipefail
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load
+  gvariant_append "@as []" /a/; echo
+  q=$(printf "\047"); gvariant_append "[$q/x/$q]" /a/; echo
+  openlogi() { printf "%s\n" "  slot 1 (keyboard, x)" "  serial=KBD1" "  slot 2 MX Master 3S (mouse, y)" "  ext=00 serial=ABC123 unit_id=0"; }
+  openlogi_config_rendered "$(openlogi_mouse_serial)"
+' 2>&1)"
+grep -qxF "['/a/']" <<<"$out" && grep -qxF "['/x/', '/a/']" <<<"$out" &&
+  ok "atalhos acrescentados sem apagar os existentes" || bad "lista de atalhos"
+grep -qF "$TMP_HOME/.local/bin/flameshot-gui" <<<"$out" && ! grep -q "__HOME__" <<<"$out" &&
+  ok "perfil do OpenLogi usa o HOME do usuário" || bad "caminho no perfil do OpenLogi"
+grep -qF 'selected_device = "serial:abc123"' <<<"$out" && ! grep -q "__SERIAL__" <<<"$out" &&
+  ok "perfil do OpenLogi usa o mouse desta máquina" || bad "número de série no perfil do OpenLogi"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

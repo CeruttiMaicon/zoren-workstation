@@ -16,7 +16,7 @@ validate_vscode() { code --version >/dev/null; }
 # --- vscode-sync -----------------------------------------------------------
 # O login é interativo: o script abre o VS Code e espera você ligar o
 # Settings Sync, que traz extensões, atalhos e configurações.
-module_register vscode-sync label="VS Code: Settings Sync" category="Editores" deps="vscode chrome" \
+module_register vscode-sync label="VS Code: Settings Sync" category="Editores" deps="vscode chrome-login" \
   desc="Abre o VS Code para entrar na conta e baixar suas configurações"
 
 VSCODE_SYNC_DIR="$HOME/.config/Code/User/sync"
@@ -32,8 +32,8 @@ install_vscode_sync() {
     # O login abre no navegador padrão: garante que seja o Chrome.
     run xdg-settings set default-web-browser google-chrome.desktop ||
       log_warn "Não consegui definir o Chrome como navegador padrão."
-    setsid -f code >/dev/null 2>&1 </dev/null || log_warn "Abra o VS Code manualmente."
   fi
+  open_app code
   ui_pause "Passo manual no VS Code:
 
   1. Clique no ícone de conta, no canto inferior esquerdo.

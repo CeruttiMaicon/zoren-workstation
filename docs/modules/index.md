@@ -20,16 +20,17 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `pnpm` | pnpm | Dev | `base` | Gerenciador de pacotes rápido para Node |
 | `starship` | Starship | Shell | `zsh` | Prompt rápido e configurável (config versionada no zshmap-extras, se existir) |
 | `zsh` | ZSH | Shell | `base` | zsh, Oh My Zsh, autosuggestions e syntax-highlighting |
-| `zshmap` | ZshMap + extras | Shell | `git`, `zsh`, `1password-ssh` | Clona zsh-map e zshmap-extras em ~/Projects e cria ~/.zshmap.yml |
+| `zshmap` | ZshMap + extras | Shell | `git`, `zsh`, `1password-ssh` | Clona zsh-map e zshmap-extras em ~/Projects e cria ~/.zshmap.yml e gera o ~/.zprofile-auto |
 | `eza` | eza | Shell | `base` | ls moderno com ícones (aliases ls/ll/la/lt) |
 | `claude` | Claude Code | Editores | `base` | Claude Code CLI (instalador oficial) |
 | `cursor` | Cursor | Editores | `base` | Editor com IA (.deb oficial) |
 | `kiro` | Kiro CLI | Editores | `base` | Kiro CLI (instalador oficial) |
 | `orca` | Orca IDE | Editores | `base` | Orca IDE (stablyai/orca) — sempre a última release (.deb) |
 | `vscode` | VS Code | Editores | `base` | Visual Studio Code (repositório oficial) |
-| `vscode-sync` | VS Code: Settings Sync | Editores | `vscode`, `chrome` | Abre o VS Code para entrar na conta e baixar suas configurações |
+| `vscode-sync` | VS Code: Settings Sync | Editores | `vscode`, `chrome-login` | Abre o VS Code para entrar na conta e baixar suas configurações |
 | `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
 | `chrome` | Google Chrome | Apps | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
+| `chrome-login` | Google Chrome: login | Apps | `chrome` | Abre o Chrome para entrar na conta Google e, depois, no GitHub |
 | `inkscape` | Inkscape | Apps | `base` | Editor de gráficos vetoriais |
 | `obsidian` | Obsidian | Apps | `base` | Notas em Markdown (.deb oficial) |
 | `opendeck` | OpenDeck | Apps | `base` | Controle de Stream Deck (nekename/OpenDeck) |
@@ -39,8 +40,11 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `warp` | Warp Terminal | Apps | `base` | Terminal com IA (.deb oficial) |
 | `firacode` | Fira Code | Aparência | `base` | Fonte Fira Code (pacote da distro) |
 | `fonts` | Fontes (JetBrainsMono Nerd Font) | Aparência | `base` | Nerd Font para terminal (Mono) e editores; configura VS Code/Cursor |
+| `gnome-shortcuts` | GNOME: atalhos de teclado | Aparência | `base` | Atalhos do Flameshot, OpenDeck e Warp Terminal |
 | `gnome-dock` | GNOME: dock embaixo e atalhos | Aparência | `base` | Dock embaixo, oculto, ícones de 56px e atalhos fixados |
+| `autostart` | Iniciar com o computador | Aparência | `base` | Flameshot, OpenDeck e OpenLogi abrem junto com a sessão |
 | `kde` | KDE: Konsole com Nerd Font | Aparência | `fonts` | Cria o perfil Zoren no Konsole (JetBrainsMono Nerd Font Mono) e o torna padrão |
+| `openlogi-config` | OpenLogi: perfil do mouse | Aparência | `openlogi`, `gnome-shortcuts` | Botões, DPI e menu de ações do MX Master 3S (configs/openlogi.toml) |
 | `discord` | Discord | Games | `base` | Discord (.deb oficial) |
 | `openrgb` | OpenRGB | Games | `base` | Controle de iluminação RGB (inclui regras udev) |
 | `steam` | Steam | Games | `base` | Steam (habilita arquitetura i386 e multiverse) |

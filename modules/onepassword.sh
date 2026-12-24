@@ -70,9 +70,10 @@ install_1password_ssh() {
     log_dry "garantir IdentityAgent do 1Password em $SSH_CONFIG"
   fi
 
+  open_app 1password
   ui_pause "Passo manual no 1Password:
 
-  1. Abra o 1Password e faça login.
+  1. Faça login no 1Password (ele foi aberto para você).
   2. Settings → Developer → marque \"Use the SSH agent\".
   3. Mantenha o app desbloqueado.
 

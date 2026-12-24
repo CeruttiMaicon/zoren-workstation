@@ -192,4 +192,12 @@ json_merge() {
 
 # Registra uma pendência manual para o relatório final.
 # (arquivo, não array: módulos rodam em subshells)
+# Abre um programa gráfico solto do instalador, para um passo manual.
+#   open_app <comando> [args...]
+open_app() {
+  if is_dry; then log_dry "abrir $1"; return 0; fi
+  ui_can_ask || return 0
+  setsid -f "$@" >/dev/null 2>&1 </dev/null || log_warn "Abra o $1 manualmente."
+}
+
 add_note() { printf '%s\n' "$1" >>"$RUN_DIR/notes"; }
