@@ -4,8 +4,8 @@ Um perfil é só uma lista de módulos pré-marcados. Você ainda pode ajustar n
 
 | Perfil (`--profile`) | Módulos |
 |---|---|
-| `laravel` — Laravel Developer | docker, php, composer, node, bun, git, zsh, starship, cursor, chrome |
-| `frontend` — Frontend Developer | node, bun, git, cursor, chrome, vscode |
+| `laravel` — Laravel | docker, php, composer, node, bun, git, zsh, starship, cursor, chrome |
+| `frontend` — Frontend | node, bun, git, cursor, chrome, vscode |
 | `devops` — DevOps | docker, git, node, zsh, starship |
 | `gaming` — Gaming | steam, chrome, discord, openrgb |
 | `zoren-full` — Pós-formatação completa | tudo da lista pessoal: 1Password + SSH, zsh + ZshMap, apps, fontes, Docker… |

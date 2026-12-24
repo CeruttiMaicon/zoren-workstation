@@ -99,8 +99,8 @@ select_interactively() {
 
   while true; do
     entries=()
-    for id in "${PROFILE_IDS[@]}"; do entries+=("$id|${PROFILE_NAME[$id]} — ${PROFILE_DESC[$id]}"); done
-    entries+=("custom|Personalizado — escolher tudo manualmente")
+    for id in "${PROFILE_IDS[@]}"; do entries+=("$id|$(ui_pad "${PROFILE_NAME[$id]}" 15)${PROFILE_DESC[$id]}"); done
+    entries+=("custom|$(ui_pad Personalizado 15)Escolher um a um")
     profile="$(ui_menu "Qual perfil deseja instalar?" "${entries[@]}")" || return 1
     [[ -n "$profile" ]] || return 1
 
@@ -110,7 +110,7 @@ select_interactively() {
     entries=()
     for id in $(modules_sorted); do
       local state=off; [[ "$preset" == *" $id "* ]] && state=on
-      entries+=("$id|[${MOD_CATEGORY[$id]}] ${MOD_LABEL[$id]}|$state")
+      entries+=("$id|$(ui_pad "${MOD_CATEGORY[$id]}" 12)${MOD_LABEL[$id]}|$state")
     done
 
     chosen="$(ui_checklist "Selecione os componentes:" "${entries[@]}")" || continue
@@ -137,13 +137,28 @@ resolve_selection() {
   return 0
 }
 
+# Uma linha por categoria, quebrando só entre nomes, para o resumo caber na tela.
 confirm_summary() {
-  local text="Resumo da Instalação\n\n" id
+  local text="Resumo da Instalação\n\n" id cat label line
+  local -a order=()
+  local -A group=()
   for id in "${PLAN[@]}"; do
     [[ "${MOD_HIDDEN[$id]:-}" == 1 ]] && continue
-    text+="  • ${MOD_LABEL[$id]}\n"
+    cat="${MOD_CATEGORY[$id]}"
+    [[ -n "${group[$cat]:-}" ]] || order+=("$cat")
+    group[$cat]+="${MOD_LABEL[$id]}"$'\n'
   done
-  is_dry && text+="\n(dry-run: nada será alterado)\n"
+  for cat in "${order[@]}"; do
+    line=""
+    while IFS= read -r label; do
+      if [[ -n "$line" ]] && (( ${#line} + ${#label} + 2 > 46 )); then
+        text+="$(ui_pad "$cat" 12)$line,\n"; cat=""; line=""
+      fi
+      line+="${line:+, }$label"
+    done <<<"${group[$cat]%$'\n'}"
+    text+="$(ui_pad "$cat" 12)$line\n"
+  done
+  is_dry && text+="\n(dry-run: nada será alterado)"
   text+="\nDeseja continuar?"
   ui_yesno "$(printf '%b' "$text")"
 }
