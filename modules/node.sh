@@ -53,6 +53,8 @@ install_pnpm() {
   run_sh "curl -fsSL https://get.pnpm.io/install.sh | sh -"
   # O pnpm 11+ fica em $PNPM_HOME/bin; versões anteriores, direto em $PNPM_HOME.
   shell_snippet pnpm <<'EOF'
+# pnpm 11+ falha com scripts de build não aprovados; como no pnpm 10, só avisa.
+export pnpm_config_strict_dep_builds=false
 export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;

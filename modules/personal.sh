@@ -28,10 +28,15 @@ install_projects() {
   if [[ -d "$extras/.git" ]]; then
     run git -C "$extras" pull --ff-only || log_warn "Não foi possível atualizar os extras."
   fi
-  if [[ ! -f "$script" ]] && ! is_dry; then
-    return "$RC_NOT_APPLICABLE"
+  if is_dry; then log_dry "bash $script"; return 0; fi
+  [[ -f "$script" ]] || return "$RC_NOT_APPLICABLE"
+  if ui_can_ask; then
+    # Direto no terminal, para a barra de progresso aparecer.
+    log_cmd "bash $script"
+    bash "$script" </dev/tty >/dev/tty 2>&1
+  else
+    run bash "$script"
   fi
-  run bash "$script"
 }
 
 validate_projects() { true; }
