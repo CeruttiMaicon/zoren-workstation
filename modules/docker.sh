@@ -54,7 +54,7 @@ EOF
   run_sudo systemctl enable --now docker
   run_sudo usermod -aG docker "${USER:-$(id -un)}"
 
-  add_note "Docker: faça logout/login (ou rode \`newgrp docker\`) para usar o docker sem sudo."
+  add_note "Docker: quando a instalação terminar, saia da sessão e entre de novo para usar o docker sem sudo. Não precisa rodar o instalador de novo."
 }
 
 validate_docker() {

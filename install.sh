@@ -298,7 +298,7 @@ main() {
 offer_shell_reload() {
   is_dry && return 0
   ui_can_ask || return 0
-  ui_yesno "$(printf 'Recarregar o terminal agora?\n\nOs programas instalados passam a funcionar sem fechar a janela.\n(O grupo do Docker ainda exige logout.)')" || return 0
+  ui_yesno "$(printf 'A instalação terminou. Recarregar o terminal agora?\n\nOs programas passam a funcionar nesta janela.\n\nDepois, quando puder, saia da sessão e entre de novo (uma vez só)\npara usar o docker sem sudo. Não precisa rodar o instalador de novo.')" || return 0
   local shell
   shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
   [[ -x "$shell" ]] || shell="${SHELL:-/bin/bash}"
