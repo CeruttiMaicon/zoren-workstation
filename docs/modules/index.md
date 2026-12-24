@@ -14,7 +14,12 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `docker` | Docker | Dev | `base` | Docker Engine, Buildx e Compose v2 |
 | `git` | Git | Dev | `base` | Git e git-flow |
 | `git-signing` | Git: assinatura 1Password | Dev | `git`, `1password-ssh` | Assina commits/tags com a chave SSH do 1Password |
+| `ollama-bge-m3` | Modelo bge-m3 (1GB) | Dev | `ollama` | Embeddings para busca semântica (opcional) |
+| `ollama-coder` | Modelo qwen3-coder:30b (18GB) | Dev | `ollama` | Modelo para programação (opcional) |
+| `ollama-qwen35` | Modelo qwen3.5:27b (17GB) | Dev | `ollama` | Modelo padrão, uso geral |
+| `ollama-qwen3` | Modelo qwen3:8b (5GB) | Dev | `ollama` | Modelo menor e mais leve (opcional) |
 | `node` | Node.js | Dev | `nvm` | Node.js 26.15.0 via nvm (altere com ZOREN_NODE_VERSION) |
+| `ollama` | Ollama | Dev | `base` | Modelos de IA locais (instalador oficial) |
 | `php` | PHP | Dev | `base` | PHP CLI + extensões comuns de Laravel |
 | `nvm` | nvm | Dev | `base` | Node Version Manager |
 | `pnpm` | pnpm | Dev | `base` | Gerenciador de pacotes rápido para Node |
@@ -35,9 +40,12 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `obsidian` | Obsidian | Apps | `base` | Notas em Markdown (.deb oficial) |
 | `opendeck` | OpenDeck | Apps | `base` | Controle de Stream Deck (nekename/OpenDeck) |
 | `openlogi` | OpenLogi | Apps | `base` | Configuração de mouses e teclados Logitech (AprilNEA/OpenLogi) |
+| `orca-login` | Orca: login | Apps | `chrome-login`, `orca` | Abre o Orca IDE para você entrar na conta |
 | `spotify` | Spotify | Apps | `base` | Spotify (repositório oficial) |
+| `spotify-login` | Spotify: login | Apps | `chrome-login`, `spotify` | Abre o Spotify para você entrar na conta |
 | `tailscale` | Tailscale | Apps | `base` | VPN mesh (instalador oficial) |
 | `warp` | Warp Terminal | Apps | `base` | Terminal com IA (.deb oficial) |
+| `warp-login` | Warp: login | Apps | `chrome-login`, `warp` | Abre o Warp Terminal para você entrar na conta |
 | `firacode` | Fira Code | Aparência | `base` | Fonte Fira Code (pacote da distro) |
 | `fonts` | Fontes (JetBrainsMono Nerd Font) | Aparência | `base` | Nerd Font para terminal (Mono) e editores; configura VS Code/Cursor |
 | `gnome-shortcuts` | GNOME: atalhos de teclado | Aparência | `base` | Atalhos do Flameshot, OpenDeck e Warp Terminal |

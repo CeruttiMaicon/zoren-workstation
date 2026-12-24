@@ -174,6 +174,17 @@ grep -qF "$TMP_HOME/.local/bin/flameshot-gui" <<<"$out" && ! grep -q "__HOME__" 
 grep -qF 'selected_device = "serial:abc123"' <<<"$out" && ! grep -q "__SERIAL__" <<<"$out" &&
   ok "perfil do OpenLogi usa o mouse desta máquina" || bad "número de série no perfil do OpenLogi"
 
+echo "Logins e Ollama"
+mkdir -p "$TMP_HOME/fake-ollama"
+printf '#!/bin/sh\nexit 0\n' >"$TMP_HOME/fake-ollama/ollama"; chmod +x "$TMP_HOME/fake-ollama/ollama"
+out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --profile zoren-full)"
+for a in spotify warp-terminal orca-ide; do
+  [[ "$(grep -nE "abrir (google-chrome|$a)\b" <<<"$out" | head -1)" == *google-chrome* ]] && grep -q "abrir $a" <<<"$out" &&
+    ok "abre $a depois do Chrome" || bad "login do $a"
+done
+[[ "$(grep -oE "ollama pull [^ ]+" <<<"$out")" == "ollama pull qwen3.5:27b" ]] &&
+  ok "só o qwen3.5:27b no Zoren Full" || bad "modelos do Ollama no perfil"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

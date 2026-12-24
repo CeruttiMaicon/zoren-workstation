@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# shellcheck shell=bash
+# Passos de login: abre o aplicativo depois de instalado e espera você entrar.
+# Cada um vem depois do login no Chrome, onde a autenticação costuma abrir.
+# Não há como confirmar o login de fora: um marcador evita perguntar de novo.
+
+LOGIN_STATE="$HOME/.zoren-workstation/logins"
+
+# app_login <id> <nome> <comando>
+app_login() {
+  if ! is_dry && ! ui_can_ask; then
+    add_note "$2: abra o aplicativo e faça login."
+    return "$RC_NOT_APPLICABLE"
+  fi
+  open_app "$3"
+  ui_pause "Passo manual no $2:
+
+  Faça login no aplicativo que acabou de abrir.
+
+Depois clique em OK."
+  run mkdir -p "$LOGIN_STATE"
+  run touch "$LOGIN_STATE/$1"
+}
+
+module_register spotify-login label="Spotify: login" category="Apps" deps="chrome-login spotify" \
+  desc="Abre o Spotify para você entrar na conta"
+installed_spotify_login() { [[ -f "$LOGIN_STATE/spotify" ]]; }
+install_spotify_login()   { app_login spotify Spotify spotify; }
+validate_spotify_login()  { installed_spotify_login; }
+
+module_register warp-login label="Warp: login" category="Apps" deps="chrome-login warp" \
+  desc="Abre o Warp Terminal para você entrar na conta"
+installed_warp_login() { [[ -f "$LOGIN_STATE/warp" ]]; }
+install_warp_login()   { app_login warp "Warp Terminal" warp-terminal; }
+validate_warp_login()  { installed_warp_login; }
+
+module_register orca-login label="Orca: login" category="Apps" deps="chrome-login orca" \
+  desc="Abre o Orca IDE para você entrar na conta"
+installed_orca_login() { [[ -f "$LOGIN_STATE/orca" ]]; }
+# "orca-ide": o comando "orca" do Ubuntu é o leitor de tela.
+install_orca_login()   { app_login orca "Orca IDE" orca-ide; }
+validate_orca_login()  { installed_orca_login; }
