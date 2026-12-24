@@ -141,6 +141,11 @@ out="$(HOME="$TMP_HOME" ZOREN_APP_DIRS="$TMP_HOME/apps" bash -c '
 [[ "$out" == "['opendeck.desktop', 'org.gnome.Nautilus.desktop', 'code.desktop', '1password.desktop']" ]] &&
   ok "fixa só o que existe, na ordem" || bad "atalhos: $out"
 
+echo "Ordem de instalação"
+out="$(zoren --dry-run --modules vscode-sync)"
+[[ "$(grep -oE "▶ (Google Chrome|VS Code: Settings Sync)" <<<"$out" | head -1)" == "▶ Google Chrome" ]] &&
+  ok "Chrome antes do login do VS Code" || bad "Chrome não veio antes do VS Code Sync"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

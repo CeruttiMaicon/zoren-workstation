@@ -27,7 +27,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `kiro` | Kiro CLI | Editores | `base` | Kiro CLI (instalador oficial) |
 | `orca` | Orca IDE | Editores | `base` | Orca IDE (stablyai/orca) — sempre a última release (.deb) |
 | `vscode` | VS Code | Editores | `base` | Visual Studio Code (repositório oficial) |
-| `vscode-sync` | VS Code: Settings Sync | Editores | `vscode` | Abre o VS Code para entrar na conta e baixar suas configurações |
+| `vscode-sync` | VS Code: Settings Sync | Editores | `vscode`, `chrome` | Abre o VS Code para entrar na conta e baixar suas configurações |
 | `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
 | `chrome` | Google Chrome | Apps | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
 | `inkscape` | Inkscape | Apps | `base` | Editor de gráficos vetoriais |
