@@ -184,6 +184,8 @@ for a in spotify warp-terminal orca-ide; do
 done
 [[ "$(grep -oE "ollama pull [^ ]+" <<<"$out")" == "ollama pull qwen3.5:27b" ]] &&
   ok "só o qwen3.5:27b no Zoren Full" || bad "modelos do Ollama no perfil"
+[[ "$(grep "▶" <<<"$out" | tail -2 | tr '\n' ' ')" == "▶ Ollama ▶ Modelo qwen3.5:27b (17GB) " ]] &&
+  ok "Ollama é a última instalação" || bad "Ollama não ficou por último"
 
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '

@@ -2,7 +2,7 @@
 # shellcheck shell=bash
 # Ollama e modelos locais. Cada modelo é um item separado no checklist.
 
-module_register ollama label="Ollama" category="Dev" deps="base" cmd="ollama" \
+module_register ollama label="Ollama" category="IA" deps="base" cmd="ollama" \
   desc="Modelos de IA locais (instalador oficial)"
 
 install_ollama() {
@@ -42,25 +42,25 @@ ollama_pull() {
   run ollama pull "$1"
 }
 
-module_register ollama-qwen35 label="Modelo qwen3.5:27b (17GB)" category="Dev" deps="ollama" \
+module_register ollama-qwen35 label="Modelo qwen3.5:27b (17GB)" category="IA" deps="ollama" \
   desc="Modelo padrão, uso geral"
 installed_ollama_qwen35() { ollama_has qwen3.5:27b; }
 install_ollama_qwen35()   { ollama_pull qwen3.5:27b 17; }
 validate_ollama_qwen35()  { ollama_has qwen3.5:27b; }
 
-module_register ollama-qwen3 label="Modelo qwen3:8b (5GB)" category="Dev" deps="ollama" \
+module_register ollama-qwen3 label="Modelo qwen3:8b (5GB)" category="IA" deps="ollama" \
   desc="Modelo menor e mais leve (opcional)"
 installed_ollama_qwen3() { ollama_has qwen3:8b; }
 install_ollama_qwen3()   { ollama_pull qwen3:8b 6; }
 validate_ollama_qwen3()  { ollama_has qwen3:8b; }
 
-module_register ollama-bge-m3 label="Modelo bge-m3 (1GB)" category="Dev" deps="ollama" \
+module_register ollama-bge-m3 label="Modelo bge-m3 (1GB)" category="IA" deps="ollama" \
   desc="Embeddings para busca semântica (opcional)"
 installed_ollama_bge_m3() { ollama_has bge-m3; }
 install_ollama_bge_m3()   { ollama_pull bge-m3 2; }
 validate_ollama_bge_m3()  { ollama_has bge-m3; }
 
-module_register ollama-coder label="Modelo qwen3-coder:30b (18GB)" category="Dev" deps="ollama" \
+module_register ollama-coder label="Modelo qwen3-coder:30b (18GB)" category="IA" deps="ollama" \
   desc="Modelo para programação (opcional)"
 installed_ollama_coder() { ollama_has qwen3-coder:30b; }
 install_ollama_coder()   { ollama_pull qwen3-coder:30b 18; }

@@ -14,12 +14,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `docker` | Docker | Dev | `base` | Docker Engine, Buildx e Compose v2 |
 | `git` | Git | Dev | `base` | Git e git-flow |
 | `git-signing` | Git: assinatura 1Password | Dev | `git`, `1password-ssh` | Assina commits/tags com a chave SSH do 1Password |
-| `ollama-bge-m3` | Modelo bge-m3 (1GB) | Dev | `ollama` | Embeddings para busca semântica (opcional) |
-| `ollama-coder` | Modelo qwen3-coder:30b (18GB) | Dev | `ollama` | Modelo para programação (opcional) |
-| `ollama-qwen35` | Modelo qwen3.5:27b (17GB) | Dev | `ollama` | Modelo padrão, uso geral |
-| `ollama-qwen3` | Modelo qwen3:8b (5GB) | Dev | `ollama` | Modelo menor e mais leve (opcional) |
 | `node` | Node.js | Dev | `nvm` | Node.js 26.15.0 via nvm (altere com ZOREN_NODE_VERSION) |
-| `ollama` | Ollama | Dev | `base` | Modelos de IA locais (instalador oficial) |
 | `php` | PHP | Dev | `base` | PHP CLI + extensões comuns de Laravel |
 | `nvm` | nvm | Dev | `base` | Node Version Manager |
 | `pnpm` | pnpm | Dev | `base` | Gerenciador de pacotes rápido para Node |
@@ -56,6 +51,11 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `discord` | Discord | Games | `base` | Discord (.deb oficial) |
 | `openrgb` | OpenRGB | Games | `base` | Controle de iluminação RGB (inclui regras udev) |
 | `steam` | Steam | Games | `base` | Steam (habilita arquitetura i386 e multiverse) |
+| `ollama-bge-m3` | Modelo bge-m3 (1GB) | IA | `ollama` | Embeddings para busca semântica (opcional) |
+| `ollama-coder` | Modelo qwen3-coder:30b (18GB) | IA | `ollama` | Modelo para programação (opcional) |
+| `ollama-qwen35` | Modelo qwen3.5:27b (17GB) | IA | `ollama` | Modelo padrão, uso geral |
+| `ollama-qwen3` | Modelo qwen3:8b (5GB) | IA | `ollama` | Modelo menor e mais leve (opcional) |
+| `ollama` | Ollama | IA | `base` | Modelos de IA locais (instalador oficial) |
 
 ::: info Módulo `base`
 Instalado automaticamente antes de todos os outros: curl, wget, gnupg, unzip, zip, jq, build-essential e afins.
