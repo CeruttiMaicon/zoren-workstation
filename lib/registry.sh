@@ -30,7 +30,7 @@ module_register() {
 }
 
 # Ordem de exibição das categorias (as não listadas vêm depois, em ordem alfabética).
-CATEGORY_ORDER=(Sistema Segurança Dev Shell Editores Apps Aparência Games IA)
+CATEGORY_ORDER=(Sistema Segurança Dev Shell Editores Apps Aparência Games Projetos IA)
 
 # Imprime os ids visíveis ordenados por categoria e depois por rótulo.
 modules_sorted() {

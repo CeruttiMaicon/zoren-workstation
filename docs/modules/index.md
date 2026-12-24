@@ -53,6 +53,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `discord` | Discord | Games | `base` | Discord (.deb oficial) |
 | `openrgb` | OpenRGB | Games | `base` | Controle de iluminação RGB (inclui regras udev) |
 | `steam` | Steam | Games | `base` | Steam (habilita arquitetura i386 e multiverse) |
+| `projects` | Clonar meus projetos (extras) | Projetos | `zshmap` | Roda workstation/projects.sh do zshmap-extras, se existir |
 | `ollama-bge-m3` | Modelo bge-m3 (1GB) | IA | `ollama` | Embeddings para busca semântica (opcional) |
 | `ollama-coder` | Modelo qwen3-coder:30b (18GB) | IA | `ollama` | Modelo para programação (opcional) |
 | `ollama-qwen35` | Modelo qwen3.5:27b (17GB) | IA | `ollama` | Modelo padrão, uso geral |

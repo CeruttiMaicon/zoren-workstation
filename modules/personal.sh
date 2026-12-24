@@ -16,3 +16,22 @@ install_personal() {
 }
 
 validate_personal() { true; }
+
+# --- projects --------------------------------------------------------------
+module_register projects label="Clonar meus projetos (extras)" category="Projetos" deps="zshmap" \
+  desc="Roda workstation/projects.sh do zshmap-extras, se existir"
+
+install_projects() {
+  local extras="$PROJECTS_DIR/zshmap-extras"
+  local script="${ZOREN_PROJECTS_SETUP:-$extras/workstation/projects.sh}"
+  # Extras já clonados antes podem estar desatualizados.
+  if [[ -d "$extras/.git" ]]; then
+    run git -C "$extras" pull --ff-only || log_warn "Não foi possível atualizar os extras."
+  fi
+  if [[ ! -f "$script" ]] && ! is_dry; then
+    return "$RC_NOT_APPLICABLE"
+  fi
+  run bash "$script"
+}
+
+validate_projects() { true; }

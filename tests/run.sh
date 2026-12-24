@@ -210,6 +210,9 @@ out="$(HOME="$P" bash -c '
 ' 2>&1)"
 [[ "$out" == *"# meu"* ]] && ok "extras substituem a configuração genérica" || bad "starship: $out"
 
+out="$(zoren --dry-run --profile zoren-full)"
+grep -q "bash .*zshmap-extras/workstation/projects.sh" <<<"$out" && ok "clona os projetos pelos extras" || bad "projetos dos extras"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail
