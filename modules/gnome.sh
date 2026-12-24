@@ -51,6 +51,22 @@ validate_gnome_dock() {
   [[ "$(gsettings get "$DOCK_SCHEMA" dock-position)" == "'BOTTOM'" ]]
 }
 
+# --- gnome-clock -----------------------------------------------------------
+module_register gnome-clock label="GNOME: relógio completo" category="Aparência" deps="base" \
+  desc="Dia da semana, data e segundos na barra superior"
+
+CLOCK_SCHEMA="org.gnome.desktop.interface"
+
+install_gnome_clock() {
+  is_gnome || return "$RC_NOT_APPLICABLE"
+  local key
+  for key in clock-show-weekday clock-show-date clock-show-seconds; do
+    run gsettings set "$CLOCK_SCHEMA" "$key" true
+  done
+}
+
+validate_gnome_clock() { [[ "$(gsettings get "$CLOCK_SCHEMA" clock-show-seconds)" == true ]]; }
+
 # --- flameshot-gui ---------------------------------------------------------
 # Usado pelo atalho de teclado e pelo menu de ações do OpenLogi.
 FLAMESHOT_GUI="$HOME/.local/bin/flameshot-gui"

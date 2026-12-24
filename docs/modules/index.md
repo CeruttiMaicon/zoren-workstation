@@ -47,6 +47,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `fonts` | Fontes (JetBrainsMono Nerd Font) | Aparência | `base` | Nerd Font para terminal (Mono) e editores; configura VS Code/Cursor |
 | `gnome-shortcuts` | GNOME: atalhos de teclado | Aparência | `base` | Atalhos do Flameshot, OpenDeck e Warp Terminal |
 | `gnome-dock` | GNOME: dock embaixo e atalhos | Aparência | `base` | Dock embaixo, oculto, ícones de 56px e atalhos fixados |
+| `gnome-clock` | GNOME: relógio completo | Aparência | `base` | Dia da semana, data e segundos na barra superior |
 | `autostart` | Iniciar com o computador | Aparência | `base` | Flameshot, OpenDeck e OpenLogi abrem junto com a sessão |
 | `kde` | KDE: Konsole com Nerd Font | Aparência | `fonts` | Cria o perfil Zoren no Konsole (JetBrainsMono Nerd Font Mono) e o torna padrão |
 | `openlogi-config` | OpenLogi: perfil do mouse | Aparência | `openlogi`, `gnome-shortcuts` | Botões, DPI e menu de ações do MX Master 3S (configs/openlogi.toml) |

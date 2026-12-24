@@ -37,6 +37,7 @@ validate_warp_login()  { installed_warp_login; }
 module_register orca-login label="Orca: login" category="Apps" deps="chrome-login orca" \
   desc="Abre o Orca IDE para você entrar na conta"
 installed_orca_login() { [[ -f "$LOGIN_STATE/orca" ]]; }
-# "orca-ide": o comando "orca" do Ubuntu é o leitor de tela.
-install_orca_login()   { app_login orca "Orca IDE" orca-ide; }
+# Caminho do aplicativo (o mesmo do ícone): o "orca-ide" do PATH é só a linha de
+# comando e não abre janela; o "orca" do Ubuntu é o leitor de tela.
+install_orca_login()   { app_login orca "Orca IDE" /opt/Orca/orca-ide; }
 validate_orca_login()  { installed_orca_login; }

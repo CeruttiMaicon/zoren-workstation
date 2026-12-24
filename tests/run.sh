@@ -178,8 +178,8 @@ echo "Logins e Ollama"
 mkdir -p "$TMP_HOME/fake-ollama"
 printf '#!/bin/sh\nexit 0\n' >"$TMP_HOME/fake-ollama/ollama"; chmod +x "$TMP_HOME/fake-ollama/ollama"
 out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --profile zoren-full)"
-for a in spotify warp-terminal orca-ide; do
-  [[ "$(grep -nE "abrir (google-chrome|$a)\b" <<<"$out" | head -1)" == *google-chrome* ]] && grep -q "abrir $a" <<<"$out" &&
+for a in spotify warp-terminal /opt/Orca/orca-ide; do
+  [[ "$(grep -nE "abrir (google-chrome|$a)( |$)" <<<"$out" | head -1)" == *google-chrome* ]] && grep -q "abrir $a" <<<"$out" &&
     ok "abre $a depois do Chrome" || bad "login do $a"
 done
 [[ "$(grep -oE "ollama pull [^ ]+" <<<"$out")" == "ollama pull qwen3.5:27b" ]] &&
@@ -222,6 +222,10 @@ out="$(bash -c '
   modules_load; modules_sorted | grep "^ollama" | head -5 | tr "\n" " "
 ')"
 [[ "$out" == "ollama ollama-"* ]] && ok "Ollama vem antes dos modelos" || bad "ordem da IA: $out"
+
+out="$(XDG_CURRENT_DESKTOP=ubuntu:GNOME zoren --dry-run --modules gnome-clock)"
+grep -q "clock-show-seconds true" <<<"$out" && grep -q "clock-show-weekday true" <<<"$out" &&
+  ok "relógio com dia e segundos" || bad "relógio do GNOME"
 
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
