@@ -35,3 +35,23 @@ install_projects() {
 }
 
 validate_projects() { true; }
+
+# --- projects-start --------------------------------------------------------
+module_register projects-start label="Configurar os projetos (start)" category="Projetos" \
+  deps="projects docker nvm pnpm" \
+  desc="Roda o start de cada projeto (workstation/start-projects.sh dos extras)"
+
+install_projects_start() {
+  local script="${ZOREN_START_SETUP:-$PROJECTS_DIR/zshmap-extras/workstation/start-projects.sh}"
+  if is_dry; then log_dry "bash $script"; return 0; fi
+  [[ -f "$script" ]] || return "$RC_NOT_APPLICABLE"
+  if ! ui_can_ask; then
+    add_note "Projetos: rode \`bash $script\` num terminal para configurá-los."
+    return "$RC_NOT_APPLICABLE"
+  fi
+  # Os scripts dos projetos fazem perguntas: falam direto com o terminal.
+  log_cmd "bash $script"
+  bash "$script" </dev/tty >/dev/tty 2>&1
+}
+
+validate_projects_start() { true; }

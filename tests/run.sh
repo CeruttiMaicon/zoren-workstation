@@ -213,6 +213,9 @@ out="$(HOME="$P" bash -c '
 out="$(zoren --dry-run --profile zoren-full)"
 grep -q "bash .*zshmap-extras/workstation/projects.sh" <<<"$out" && ok "clona os projetos pelos extras" || bad "projetos dos extras"
 
+out="$(zoren --dry-run --profile zoren-full)"
+grep -q "bash .*workstation/start-projects.sh" <<<"$out" && ok "configura os projetos pelos extras" || bad "start dos projetos"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail
