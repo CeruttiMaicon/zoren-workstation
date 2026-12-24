@@ -11,11 +11,11 @@
 ::: code-group
 
 ```bash [curl | bash]
-curl -fsSL https://get.zorensoftware.com/install.sh | bash
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 ```
 
 ```bash [process substitution]
-bash <(curl -fsSL https://get.zorensoftware.com/install.sh)
+bash <(curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh)
 ```
 
 ```bash [a partir do repositório]
@@ -29,7 +29,7 @@ cd zoren-workstation
 Para passar opções quando usa `curl | bash`, use `bash -s --`:
 
 ```bash
-curl -fsSL https://get.zorensoftware.com/install.sh | bash -s -- --profile laravel --dry-run
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --profile laravel --dry-run
 ```
 
 ## O que acontece

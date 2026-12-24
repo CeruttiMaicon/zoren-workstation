@@ -1,7 +1,7 @@
 # Publicar no GitHub Pages
 
 O site (VitePress) **e** o `install.sh` são publicados juntos: no build, o `install.sh` é
-copiado para `docs/public/`, então `https://seu-dominio/install.sh` serve sempre a versão
+copiado para `docs/public/`, então `https://ceruttimaicon.js.org/zoren-workstation/install.sh` serve sempre a versão
 da branch `main`.
 
 ## 1. Repositório
@@ -24,11 +24,15 @@ No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Acti
 O workflow `.github/workflows/pages.yml` já está pronto: a cada push em `main` ele roda os
 testes, gera o site e publica.
 
-::: tip Antes do domínio próprio
-Sem domínio, o Pages publica em `https://<usuário>.github.io/zoren-workstation/` (um subcaminho),
-e o VitePress precisa saber disso: `gh variable set DOCS_BASE --body /zoren-workstation/`.
-Quando `get.zorensoftware.com` estiver no ar, apague: `gh variable delete DOCS_BASE`.
-:::
+## Endereço publicado
+
+O site fica em <https://ceruttimaicon.js.org/zoren-workstation/>. O domínio `ceruttimaicon.js.org`
+está configurado no repositório do site pessoal (`CeruttiMaicon.github.io`), e o GitHub Pages
+publica os demais repositórios da conta como subcaminhos dele. Não há DNS nem `CNAME` a
+configurar aqui.
+
+Por causa do subcaminho, o VitePress usa `base: '/zoren-workstation/'`
+(`docs/.vitepress/config.mts`). Se o repositório mudar de nome, ajuste o `base`.
 
 ## 3. Testar local
 
@@ -44,7 +48,5 @@ npm test              # testes do instalador
 Tags (`v0.2.0`) permitem fixar uma versão:
 
 ```bash
-curl -fsSL https://get.zorensoftware.com/install.sh | ZOREN_REF=v0.2.0 bash
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | ZOREN_REF=v0.2.0 bash
 ```
-
-Depois do domínio: veja [Domínio e curl](/deploy/domain).

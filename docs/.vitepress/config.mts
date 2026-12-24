@@ -1,13 +1,12 @@
 import { defineConfig } from 'vitepress'
 
-// Domínio onde o site/instalador é publicado. Trocar aqui, em docs/public/CNAME
-// e em deploy/cloudflare-worker.js (veja docs/deploy/domain.md).
-const SITE = 'https://get.zorensoftware.com'
+// Endereço onde o site e o instalador são publicados: project site do GitHub Pages
+// sob o domínio do site pessoal, por isso o `base` é o nome do repositório.
+const BASE = '/zoren-workstation/'
+const SITE = `https://ceruttimaicon.js.org${BASE}`
 
-// DOCS_BASE: use '/zoren-workstation/' enquanto o site estiver no endereço do GitHub Pages
-// (sem domínio próprio). Com get.zorensoftware.com apontando para o Pages, deixe vazio ('/').
 export default defineConfig({
-  base: process.env.DOCS_BASE || '/',
+  base: BASE,
   lang: 'pt-BR',
   title: 'Zoren Workstation',
   description: 'Provisione sua workstation Linux com um comando: perfis, módulos, dry-run e logs.',
@@ -45,7 +44,6 @@ export default defineConfig({
         text: 'Publicação',
         items: [
           { text: 'GitHub Pages', link: '/deploy/github-pages' },
-          { text: 'Domínio e curl', link: '/deploy/domain' },
         ],
       },
       { text: 'Roadmap', link: '/roadmap' },
@@ -56,7 +54,7 @@ export default defineConfig({
       pattern: 'https://github.com/CeruttiMaicon/zoren-workstation/edit/main/docs/:path',
       text: 'Editar esta página',
     },
-    footer: { message: 'Licença MIT', copyright: `Zoren Software · ${SITE.replace('https://', '')}` },
+    footer: { message: 'Licença MIT', copyright: `Zoren Software · ${SITE.replace('https://', '').replace(/\/$/, '')}` },
     docFooter: { prev: 'Anterior', next: 'Próxima' },
     outline: { label: 'Nesta página' },
     lastUpdated: { text: 'Atualizado em' },

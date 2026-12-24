@@ -3,14 +3,14 @@
 Provisiona uma workstation Linux logo após uma instalação limpa — **Ubuntu, Kubuntu, Linux Mint, Pop!_OS e Debian** — com perfis, módulos, dependências automáticas, `--dry-run`, log e relatório final. Bash puro.
 
 ```bash
-curl -fsSL https://get.zorensoftware.com/install.sh | bash
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 # ou
-bash <(curl -fsSL https://get.zorensoftware.com/install.sh)
+bash <(curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh)
 # só simular, sem alterar nada:
-curl -fsSL https://get.zorensoftware.com/install.sh | bash -s -- --dry-run
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --dry-run
 ```
 
-📖 Documentação completa (VitePress): `npm run docs:dev` · publicada em **https://get.zorensoftware.com**
+📖 Documentação completa (VitePress): `npm run docs:dev` · publicada em **https://ceruttimaicon.js.org/zoren-workstation/**
 
 ## O que ele faz
 
@@ -70,7 +70,6 @@ profiles/         listas de módulos pré-marcados (*.conf)
 configs/          arquivos copiados para a home (zshmap.yml, starship.toml)
 tests/run.sh      testes (sintaxe, contrato dos módulos, dry-run, isolamento de falhas)
 docs/             site VitePress
-deploy/           Cloudflare Worker para `curl https://domínio | bash`
 logs/             logs locais de desenvolvimento
 ```
 
@@ -126,7 +125,7 @@ npm run docs:build  # build (copia install.sh para docs/public e gera o catálog
 ## Publicação
 
 - **GitHub Pages**: [`docs/deploy/github-pages.md`](docs/deploy/github-pages.md) — o workflow `.github/workflows/pages.yml` publica site + `install.sh`.
-- **Domínio `get.zorensoftware.com`** e `curl … | bash` sem `/install.sh`: [`docs/deploy/domain.md`](docs/deploy/domain.md).
+- **Endereço**: project site do GitHub Pages sob o domínio do [site pessoal](https://ceruttimaicon.js.org/), em `/zoren-workstation/`. Não exige DNS próprio.
 
 ## Roadmap
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Zoren Workstation — provisiona uma workstation Linux após instalação limpa.
 #
-#   curl -fsSL https://get.zorensoftware.com/install.sh | bash
-#   curl -fsSL https://get.zorensoftware.com/install.sh | bash -s -- --dry-run
+#   curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
+#   curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --dry-run
 #   ./install.sh --help
 #
 # Este arquivo serve a dois papéis:

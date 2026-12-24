@@ -34,11 +34,11 @@ features:
 ## Instalação
 
 ```bash
-curl -fsSL https://get.zorensoftware.com/install.sh | bash
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 ```
 
 Quer só ver o que aconteceria?
 
 ```bash
-curl -fsSL https://get.zorensoftware.com/install.sh | bash -s -- --dry-run
+curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --dry-run
 ```
