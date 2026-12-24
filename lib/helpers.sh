@@ -193,6 +193,3 @@ json_merge() {
 # Registra uma pendência manual para o relatório final.
 # (arquivo, não array: módulos rodam em subshells)
 add_note() { printf '%s\n' "$1" >>"$RUN_DIR/notes"; }
-
-# Estamos num terminal onde dá para perguntar algo?
-is_interactive() { [[ "${ASSUME_YES:-0}" != 1 && -t 1 && -r /dev/tty ]]; }

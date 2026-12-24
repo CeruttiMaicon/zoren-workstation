@@ -70,6 +70,25 @@ grep -q "▶ Docker" <<<"$out" && bad "--exclude não removeu docker" || ok "--e
 zoren --modules inexistente --dry-run >/dev/null; [[ $? -ne 0 ]] && ok "módulo inexistente falha" || bad "módulo inexistente passou"
 [[ ! -e "$TMP_HOME/.bashrc" ]] && ok "dry-run não criou arquivos no HOME (rc)" || bad "dry-run alterou o HOME"
 
+echo "Interface (whiptail dentro de \$(...), em um pseudo-terminal)"
+if command -v script >/dev/null; then
+  mkdir -p "$TMP_HOME/bin"
+  # whiptail falso: como o real, devolve a resposta pelo stderr.
+  printf '#!/bin/sh\necho escolhido-no-whiptail >&2\n' >"$TMP_HOME/bin/whiptail"; chmod +x "$TMP_HOME/bin/whiptail"
+  cat >"$TMP_HOME/ui-test.sh" <<EOF
+source "$ROOT/lib/helpers.sh"; source "$ROOT/lib/ui.sh"
+echo "menu=\$(ui_menu t 'a|A')"
+echo "check=\$(ui_checklist t 'a|A|off')"
+echo "input=\$(ui_input t padrao)"
+EOF
+  out="$(PATH="$TMP_HOME/bin:$PATH" timeout 20 script -qec "bash '$TMP_HOME/ui-test.sh'" /dev/null </dev/null)"
+  for w in menu check input; do
+    grep -q "$w=escolhido-no-whiptail" <<<"$out" && ok "$w usa whiptail" || bad "$w caiu no modo texto"
+  done
+else
+  echo "  (script não instalado — pulado)"
+fi
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

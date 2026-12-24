@@ -7,12 +7,16 @@
 
 UI_TITLE="Zoren Workstation"
 
+# Testa o stderr, não o stdout: ui_menu, ui_checklist e ui_input devolvem a
+# resposta pelo stdout e são chamadas dentro de $(...), onde ele é um pipe.
+ui_has_tty() { [[ -t 2 && -r /dev/tty ]]; }
+
 ui_use_whiptail() {
-  [[ "${NO_UI:-0}" != 1 ]] && command_exists whiptail && [[ -t 1 && -r /dev/tty ]]
+  [[ "${NO_UI:-0}" != 1 ]] && command_exists whiptail && ui_has_tty
 }
 
 # Sem terminal (CI, pipe) não há como perguntar: as funções devolvem o padrão.
-ui_can_ask() { [[ "${ASSUME_YES:-0}" != 1 && -t 1 && -r /dev/tty ]]; }
+ui_can_ask() { [[ "${ASSUME_YES:-0}" != 1 ]] && ui_has_tty; }
 
 ui_banner() {
   printf '%s\n' "${C_BOLD}${C_CYAN}"
