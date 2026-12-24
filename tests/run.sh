@@ -116,7 +116,7 @@ printf '#!/bin/sh\necho "Hi u! You have successfully authenticated." >&2; exit 1
 printf '#!/bin/sh\nprintf https://github.com/o/r/releases/tag/v1.2.3\n' >"$TMP_HOME/fake/curl"
 chmod +x "$TMP_HOME"/fake/*
 python3 -c 'import socket,sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1])' "$TMP_HOME/agent.sock"
-out="$(HOME="$TMP_HOME" LC_ALL= PATH="$TMP_HOME/fake:/usr/bin:/bin" bash -c '
+out="$(HOME="$TMP_HOME" LC_ALL='' PATH="$TMP_HOME/fake:/usr/bin:/bin" bash -c '
   set -uo pipefail
   ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
   for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
