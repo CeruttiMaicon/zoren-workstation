@@ -38,6 +38,8 @@ install_zshmap() {
     run cp "$ZOREN_ROOT/configs/zshmap.yml" "$HOME/.zshmap.yml"
   fi
 
+  starship_use_extras
+
   generate_zshmap_profile ||
     add_note "ZshMap: abra \`$PROJECTS_DIR/zsh-map/zsh-map.sh\` e escolha \"Gerar .zprofile-auto\"."
 }

@@ -196,6 +196,20 @@ out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --modules ollama)"
 out="$(zoren --dry-run --profile zoren-full)"
 grep -q "bash .*zshmap-extras/workstation/setup.sh" <<<"$out" && ok "chama o setup pessoal dos extras" || bad "setup pessoal"
 
+echo "Starship antes do ZshMap"
+P="$(mktemp -d "$TMP_HOME/star.XXXX")"
+out="$(HOME="$P" bash -c '
+  set -uo pipefail
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null; DRY_RUN=0
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load
+  mkdir -p "$HOME/.config" "$HOME/Projects/zshmap-extras"
+  cp "$ZOREN_ROOT/configs/starship.toml" "$STARSHIP_DEST"
+  echo "# meu" >"$STARSHIP_EXTRAS_SRC"
+  starship_use_extras >/dev/null; cat "$STARSHIP_DEST"
+' 2>&1)"
+[[ "$out" == *"# meu"* ]] && ok "extras substituem a configuração genérica" || bad "starship: $out"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

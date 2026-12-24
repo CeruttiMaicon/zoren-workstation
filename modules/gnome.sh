@@ -18,7 +18,7 @@ DOCK_APPS=(
   "orca-ide"
   "md.obsidian.Obsidian obsidian"
   "spotify"
-  "1password"
+  "com.onepassword.OnePassword 1password"
 )
 
 APP_DIRS="${ZOREN_APP_DIRS:-$HOME/.local/share/applications /usr/share/applications /var/lib/snapd/desktop/applications /var/lib/flatpak/exports/share/applications}"

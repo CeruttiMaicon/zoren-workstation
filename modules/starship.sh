@@ -6,17 +6,35 @@ module_register starship label="Starship" category="Shell" deps="zsh" cmd="stars
   desc="Prompt rápido e configurável (config versionada no zshmap-extras, se existir)"
 
 STARSHIP_DEST="$HOME/.config/starship.toml"
-STARSHIP_EXTRAS_SRC="$HOME/Projects/zshmap-extras/starship.toml"
+STARSHIP_EXTRAS_SRC="${ZOREN_PROJECTS_DIR:-$HOME/Projects}/zshmap-extras/starship.toml"
+
+starship_uses_extras() {
+  [[ -L "$STARSHIP_DEST" && "$(readlink "$STARSHIP_DEST")" == "$STARSHIP_EXTRAS_SRC" ]]
+}
+
+# Liga a configuração versionada nos extras, se existir. Chamado aqui e pelo
+# zshmap: no checklist o Starship roda antes de os extras serem clonados.
+starship_use_extras() {
+  [[ -f "$STARSHIP_EXTRAS_SRC" ]] || return 0
+  starship_uses_extras && return 0
+  if [[ -f "$STARSHIP_DEST" && ! -L "$STARSHIP_DEST" ]]; then
+    run cp -a "$STARSHIP_DEST" "$STARSHIP_DEST.bak.$(date +%Y%m%d%H%M%S)"
+  fi
+  ensure_dir "${STARSHIP_DEST%/*}"
+  run ln -sfn "$STARSHIP_EXTRAS_SRC" "$STARSHIP_DEST"
+}
+
+# Instalado só se também estiver usando a configuração dos extras (quando há).
+installed_starship() {
+  command_exists starship && { [[ ! -f "$STARSHIP_EXTRAS_SRC" ]] || starship_uses_extras; }
+}
 
 install_starship() {
   run_sh "curl -fsSL https://starship.rs/install.sh | $SUDO sh -s -- -y"
 
   ensure_dir "$HOME/.config"
-  if [[ -f "$STARSHIP_EXTRAS_SRC" ]]; then
-    # Mesmo comportamento do script antigo: symlink para o arquivo versionado.
-    is_dry || { [[ -f "$STARSHIP_DEST" && ! -L "$STARSHIP_DEST" ]] && cp -a "$STARSHIP_DEST" "$STARSHIP_DEST.bak.$(date +%Y%m%d%H%M%S)"; }
-    run ln -sfn "$STARSHIP_EXTRAS_SRC" "$STARSHIP_DEST"
-  elif [[ ! -e "$STARSHIP_DEST" ]]; then
+  starship_use_extras
+  if [[ ! -e "$STARSHIP_DEST" ]]; then
     run cp "$ZOREN_ROOT/configs/starship.toml" "$STARSHIP_DEST"
   fi
 
