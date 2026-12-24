@@ -10,7 +10,9 @@
     "docs:dev": "npm run docs:prepare && vitepress dev docs",
     "docs:build": "npm run docs:prepare && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "test": "bash tests/run.sh"
+    "test": "bash tests/run.sh",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "test:functional": "bash tests/functional.sh"
   },
   "devDependencies": {
     "vitepress": "^1.6.3"

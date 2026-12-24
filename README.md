@@ -134,3 +134,12 @@ Config YAML/JSON, autoinstall do Ubuntu, atualização de módulos, instalação
 ## Licença
 
 MIT
+
+## Testes
+
+- `npm test`: testes rápidos.
+- `npm run test:functional`: instala de verdade num Ubuntu limpo, em container Docker.
+
+Antes de cada push roda tudo (ShellCheck, testes, simulação dos perfis e o container).
+O `npm install` ativa o hook; sem ele: `git config core.hooksPath .githooks`.
+Para pular só o container: `ZOREN_SKIP_FUNCTIONAL=1 git push`.

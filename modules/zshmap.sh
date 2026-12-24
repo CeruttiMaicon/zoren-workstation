@@ -31,6 +31,8 @@ install_zshmap() {
     git_clone_or_update "$PROJECTS_DIR/$repo" \
       "git@github.com:${ZSHMAP_OWNER}/${repo}.git" \
       "https://github.com/${ZSHMAP_OWNER}/${repo}.git"
+    # Testes antes de cada push, versionados em .githooks.
+    run git -C "$PROJECTS_DIR/$repo" config core.hooksPath .githooks
   done
 
   # Não sobrescreve configuração existente.

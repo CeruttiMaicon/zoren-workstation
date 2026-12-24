@@ -153,7 +153,7 @@ for a in 1password google-chrome code; do
   grep -q "abrir $a" <<<"$out" && ok "abre $a" || bad "não abre $a"
 done
 
-grep -A3 "abrir google-chrome" <<<"$out" | grep -q "Passo manual no Google Chrome" &&
+grep -A3 "abrir google-chrome" <<<"$out" | grep "Passo manual no Google Chrome" >/dev/null &&
   grep -q "Passo manual no GitHub" <<<"$out" && ok "GitHub depois do login no Chrome" || bad "sem passo do GitHub"
 
 echo "Atalhos, autostart e OpenLogi"
