@@ -71,8 +71,8 @@ install_git_signing() {
   run git config --global commit.gpgsign true
   run git config --global tag.gpgsign true
 
-  mkdir -p "$HOME/.ssh" 2>/dev/null || true
   if ! is_dry; then
+    mkdir -p "$HOME/.ssh"
     touch "$ALLOWED_SIGNERS"
     grep -qF "$email $key" "$ALLOWED_SIGNERS" || echo "$email $key" >>"$ALLOWED_SIGNERS"
   else

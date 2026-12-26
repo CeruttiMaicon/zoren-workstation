@@ -219,7 +219,7 @@ install_openlogi_config() {
     run cp "$OPENLOGI_CONFIG" "$OPENLOGI_CONFIG.antes-do-zoren"
   fi
   openlogi_config_rendered "$serial" | write_user_file "$OPENLOGI_CONFIG"
-  chmod 600 "$OPENLOGI_CONFIG"
+  run chmod 600 "$OPENLOGI_CONFIG"
   run systemctl --user start openlogi-agent.service || true
 }
 
