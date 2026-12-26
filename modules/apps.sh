@@ -16,7 +16,7 @@ install_spotify() {
   pkg_install spotify-client
 }
 
-validate_spotify() { pkg_is_installed spotify-client; }
+validate_spotify() { command_exists spotify; }
 
 # --- tailscale -------------------------------------------------------------
 module_register tailscale label="Tailscale" category="Apps" deps="base" cmd="tailscale" \

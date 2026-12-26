@@ -67,3 +67,25 @@ setup() { load_zoren; }
   engine installer_run_module a
   [ "${RESULT[a]}" = ok ]
 }
+
+@test "comando presente mas quebrado não passa como já instalado" {
+  printf '#!/bin/sh\nexit 1\n' >"$BATS_TEST_TMPDIR/quebrado"
+  chmod +x "$BATS_TEST_TMPDIR/quebrado"
+  PATH="$BATS_TEST_TMPDIR:$PATH"
+  module_register q label=Q cmd=quebrado
+  install_q() { echo q >>"$BATS_TEST_TMPDIR/instalou"; }
+  validate_q() { quebrado; }
+  engine installer_run_module q
+  [ "${RESULT[q]}" = failed ]
+  [[ "${REASON[q]}" == *--force* ]]
+  [ ! -e "$BATS_TEST_TMPDIR/instalou" ]
+}
+
+@test "no dry-run o já instalado não é validado" {
+  module_register p label=P cmd=sh
+  install_p() { true; }
+  validate_p() { false; }
+  DRY_RUN=1
+  engine installer_run_module p
+  [ "${RESULT[p]}" = present ]
+}

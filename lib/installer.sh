@@ -57,9 +57,27 @@ installer_run_module() {
   fi
 
   if [[ "${FORCE:-0}" != 1 ]] && module_is_installed "$id"; then
-    RESULT[$id]=present
-    log_ok "$label já instalado."
-    _log_write OK "[$id] já instalado"
+    # Sem installed_<id>, "instalado" só quer dizer que o comando existe: valida
+    # antes de dar como certo. Não reinstala sozinho, para não trocar pacotes de
+    # uma instalação que a pessoa fez de outro jeito.
+    rc=0
+    if ! declare -F "installed_$fn" >/dev/null && ! is_dry; then
+      (
+        set -e
+        "validate_$fn"
+      )
+      rc=$?
+    fi
+    if ((rc == 0)); then
+      RESULT[$id]=present
+      log_ok "$label já instalado."
+      _log_write OK "[$id] já instalado"
+    else
+      RESULT[$id]=failed
+      REASON[$id]="já instalado, mas a validação falhou (reinstale com --force)"
+      log_error "$label: ${REASON[$id]}"
+      _log_write ERROR "[$id] ${REASON[$id]}"
+    fi
     DURATION[$id]=$((SECONDS - start)); return 0
   fi
 
