@@ -41,3 +41,9 @@ installed_orca_login() { [[ -f "$LOGIN_STATE/orca" ]]; }
 # comando e não abre janela; o "orca" do Ubuntu é o leitor de tela.
 install_orca_login() { app_login orca "Orca IDE" /opt/Orca/orca-ide; }
 validate_orca_login() { installed_orca_login; }
+
+module_register discord-login label="Discord: login" category="Games" deps="chrome-login discord" \
+  desc="Abre o Discord para você entrar na conta"
+installed_discord_login() { [[ -f "$LOGIN_STATE/discord" ]]; }
+install_discord_login() { app_login discord Discord discord; }
+validate_discord_login() { installed_discord_login; }

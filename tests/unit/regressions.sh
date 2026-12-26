@@ -183,7 +183,7 @@ mkdir -p "$TMP_HOME/fake-ollama"
 printf '#!/bin/sh\nexit 0\n' >"$TMP_HOME/fake-ollama/ollama"
 chmod +x "$TMP_HOME/fake-ollama/ollama"
 out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --profile zoren-full)"
-for a in spotify warp-terminal /opt/Orca/orca-ide; do
+for a in spotify warp-terminal /opt/Orca/orca-ide discord; do
   [[ "$(grep -nE "abrir (google-chrome|$a)( |$)" <<<"$out" | head -1)" == *google-chrome* ]] && grep -q "abrir $a" <<<"$out" &&
     ok "abre $a depois do Chrome" || bad "login do $a"
 done
@@ -200,6 +200,17 @@ out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --modules ollama)"
 
 out="$(zoren --dry-run --profile zoren-full)"
 grep -q "bash .*zshmap-extras/workstation/setup.sh" <<<"$out" && ok "chama o setup pessoal dos extras" || bad "setup pessoal"
+
+echo "Programas extras"
+# Finge que nada está instalado: o resultado não pode depender desta máquina.
+mkdir -p "$TMP_HOME/nada"
+printf '#!/bin/sh\nexit 1\n' >"$TMP_HOME/nada/dpkg-query"
+chmod +x "$TMP_HOME/nada/dpkg-query"
+out="$(PATH="$TMP_HOME/nada:$PATH" zoren --dry-run --force --profile zoren-full)"
+for w in "apt-get install -y btop" "obs-studio" "add-apt-repository -y ppa:obsproject/obs-studio" \
+  "apt-get install -y vlc" "xdg-mime default vlc.desktop" "Insomnia.Core-"; do
+  grep -qF -- "$w" <<<"$out" && ok "$w" || bad "faltou: $w"
+done
 
 echo "Starship antes do ZshMap"
 P="$(mktemp -d "$TMP_HOME/star.XXXX")"
