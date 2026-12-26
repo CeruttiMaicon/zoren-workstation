@@ -329,10 +329,12 @@ main() {
   if ! is_dry; then
     log_info "Autenticando sudo (uma vez)..."
     sudo -v || die "sudo é necessário."
+    # Saída descartada: o "sleep" sobrevive ao kill e seguraria o pipe de quem
+    # captura a saída do instalador.
     (while true; do
       sleep 50
       sudo -n true 2>/dev/null || exit
-    done) &
+    done) >/dev/null 2>&1 &
     SUDO_KEEPALIVE_PID=$!
   fi
 

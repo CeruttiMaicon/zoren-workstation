@@ -59,7 +59,7 @@ for name in "$@"; do
     cp -r /src/install.sh /src/lib /src/modules /src/profiles /src/configs /src/tests /home/tester/zw/ &&
     chown -R tester: /home/tester/zw' || exit 1
   docker exec -u tester -w /home/tester/zw -e HOME=/home/tester -e USER=tester -e NO_COLOR=1 "$container" \
-    /opt/bats/bin/bats "tests/integration/$name.bats" || failed+=("$name")
+    /opt/bats/bin/bats --timing "tests/integration/$name.bats" || failed+=("$name")
   cleanup
 done
 
