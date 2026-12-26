@@ -151,5 +151,6 @@ O `compatibility` ainda não foi implementado.
 **Antes de cada push** o hook roda ShellCheck, shfmt, testes unitários e o dry-run dos perfis, sem instalar nada.
 O `npm install` liga o hook; sem ele, `scripts/setup-hooks.sh` (e `--remove` para desligar).
 
-**No GitHub**, o workflow *Code Quality* repete essas verificações e instala de verdade em um container.
-Na `main`, o site e o instalador só são publicados se ele passar.
+**No GitHub os testes só rodam quando pedidos:** comente `/test` em uma PR, ou use *Actions → Testes → Run workflow*.
+Eles repetem essas verificações e instalam de verdade em containers; o resultado aparece na PR como o status `/test`.
+O push na `main` publica o site e o instalador **sem** esperar testes: a garantia é o `pre-push`, que não faz instalações reais.

@@ -1,21 +1,49 @@
-# Primeira barreira de qualidade. No push para a main quem chama este workflow é
-# o pages.yml, que só publica se tudo aqui passar.
-name: Code Quality
+# Testes no GitHub sob demanda: comente /test em uma PR (ou rode à mão em
+# Actions → Testes → Run workflow). No dia a dia quem verifica é o pre-push.
+name: Testes
 on:
-  push:
-    branches-ignore: [main]
-  pull_request:
-  workflow_call:
+  issue_comment:
+    types: [created]
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 jobs:
+  prepare:
+    name: Identificar o código
+    # O repositório é público: só quem tem acesso a ele dispara os testes.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/test') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+      statuses: write
+    outputs:
+      sha: ${{ steps.ref.outputs.sha }}
+    steps:
+      - id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ -z "$PR" ]]; then
+            echo "sha=$GITHUB_SHA" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          sha="$(gh api "repos/$REPO/pulls/$PR" -q .head.sha)"
+          echo "sha=$sha" >>"$GITHUB_OUTPUT"
+          gh api "repos/$REPO/statuses/$sha" -f state=pending -f context=/test -f target_url="$RUN_URL" >/dev/null
   quality:
     name: ShellCheck, shfmt, testes e dry-run
+    needs: prepare
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: { persist-credentials: false }
+        with: { ref: "${{ needs.prepare.outputs.sha }}", persist-credentials: false }
       - name: ShellCheck
         run: bash tests/run.sh shellcheck
       - name: shfmt
@@ -26,9 +54,28 @@ jobs:
         run: bash tests/run.sh dry-run
   integration:
     name: Instalação em container
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: { persist-credentials: false }
+        with: { ref: "${{ needs.prepare.outputs.sha }}", persist-credentials: false }
       - run: bash tests/run.sh integration
+  # Mostra o resultado na própria PR. Não roda código da PR.
+  report:
+    name: Resultado na PR
+    needs: [prepare, quality, integration]
+    if: always() && github.event_name == 'issue_comment' && needs.prepare.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+          STATE: ${{ (needs.quality.result == 'success' && needs.integration.result == 'success') && 'success' || 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh api "repos/$REPO/statuses/$SHA" -f state="$STATE" -f context=/test -f target_url="$RUN_URL" >/dev/null
