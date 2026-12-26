@@ -143,7 +143,10 @@ npm test                  # só os testes unitários
 ```
 
 As ferramentas (ShellCheck, shfmt e Bats) são baixadas na primeira execução, em versões fixas, sem `sudo`.
-O `integration` pede Docker. O `compatibility` ainda não foi implementado.
+O `integration` pede Docker e instala de verdade: ferramentas de shell, PHP, Composer, Node e Docker, com reinstalação, falhas e recuperação.
+Cada arquivo de `tests/integration/` roda em um container novo (`tests/docker/run-tests.sh docker` roda só um).
+O teste do Docker usa um container **privilegiado**, porque precisa de `systemd`: ele tem acesso amplo ao computador enquanto roda.
+O `compatibility` ainda não foi implementado.
 
 **Antes de cada push** o hook roda ShellCheck, shfmt, testes unitários e o dry-run dos perfis, sem instalar nada.
 O `npm install` liga o hook; sem ele, `scripts/setup-hooks.sh` (e `--remove` para desligar).

@@ -28,7 +28,8 @@ step() {
 }
 
 scripts() {
-  printf '%s\n' install.sh lib/*.sh modules/*.sh profiles/*.conf scripts/*.sh tests/*.sh tests/unit/*.sh tests/unit/*.bash
+  printf '%s\n' install.sh lib/*.sh modules/*.sh profiles/*.conf scripts/*.sh tests/*.sh tests/unit/*.sh tests/unit/*.bash \
+    tests/docker/*.sh tests/integration/*.bash
 }
 
 syntax() {
@@ -47,7 +48,7 @@ lint() {
 format() {
   local files
   mapfile -t files < <(scripts | grep -v '^profiles/')
-  "$TOOLS_DIR/shfmt-$SHFMT_VERSION" -d "${files[@]}" tests/unit/*.bats
+  "$TOOLS_DIR/shfmt-$SHFMT_VERSION" -d "${files[@]}" tests/unit/*.bats tests/integration/*.bats
 }
 
 check_shellcheck() {
@@ -96,6 +97,7 @@ unit() {
 
 integration() {
   step "Instalação em container" bash tests/functional.sh
+  step "Módulos prioritários (PHP, Composer, Node, Docker)" bash tests/docker/run-tests.sh
 }
 
 # Ainda não há testes: nunca pode aparecer como aprovado.

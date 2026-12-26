@@ -1,0 +1,18 @@
+# Ubuntu descartável com systemd, para instalar de verdade pelo install.sh.
+ARG BASE=ubuntu:24.04
+FROM ${BASE}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq \
+  && apt-get install -y -qq systemd systemd-sysv dbus sudo ca-certificates curl >/dev/null \
+  && rm -f /usr/sbin/policy-rc.d \
+  && useradd -m -s /bin/bash tester \
+  && echo "tester ALL=(ALL) NOPASSWD:ALL" >/etc/sudoers.d/tester
+# Em container privilegiado, estas unidades mexeriam no kernel, nos consoles ou
+# nos dispositivos do computador que roda o teste.
+RUN systemctl mask \
+  systemd-udevd.service systemd-udevd-kernel.socket systemd-udevd-control.socket \
+  systemd-udev-trigger.service systemd-sysctl.service systemd-modules-load.service \
+  systemd-binfmt.service proc-sys-fs-binfmt_misc.automount systemd-logind.service \
+  systemd-timesyncd.service getty.target getty@.service console-getty.service \
+  serial-getty@.service sys-kernel-debug.mount sys-kernel-config.mount \
+  sys-kernel-tracing.mount sys-fs-fuse-connections.mount dev-hugepages.mount
