@@ -21,7 +21,8 @@ DOCKER_PACKAGES=(docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 # Escolhe o "suite" do repositório: o da distro se existir, senão o fallback.
 docker_suite() {
   local base_url="https://download.docker.com/linux/$DISTRO_BASE" suite="$DISTRO_CODENAME" fb
-  fb="$DOCKER_FALLBACK_SUITE_UBUNTU"; [[ "$DISTRO_BASE" == debian ]] && fb="$DOCKER_FALLBACK_SUITE_DEBIAN"
+  fb="$DOCKER_FALLBACK_SUITE_UBUNTU"
+  [[ "$DISTRO_BASE" == debian ]] && fb="$DOCKER_FALLBACK_SUITE_DEBIAN"
   if curl -fsI --connect-timeout 10 "$base_url/dists/$suite/Release" >/dev/null 2>&1; then
     printf '%s' "$suite"
   else

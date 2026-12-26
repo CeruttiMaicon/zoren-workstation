@@ -32,7 +32,9 @@ is_dry() { [[ "${DRY_RUN:-0}" == 1 ]]; }
 # run <comando> [args...] — executa (ou só mostra, em --dry-run).
 # A saída vai para o log; com --verbose também para o console.
 run() {
-  if is_dry; then log_dry "$*"; return 0; fi
+  if is_dry; then
+    log_dry "$*"; return 0
+  fi
   log_cmd "$*"
   if [[ "${VERBOSE:-0}" == 1 ]]; then
     "$@" 2>&1 | tee -a "$LOG_FILE"
@@ -66,14 +68,20 @@ retry() {
 
 # Escreve stdin em <arquivo> como root.   echo x | write_root_file /etc/foo
 write_root_file() {
-  if is_dry; then cat >/dev/null; log_dry "escrever (root) $1"; return 0; fi
+  if is_dry; then
+    cat >/dev/null
+    log_dry "escrever (root) $1"; return 0
+  fi
   log_cmd "escrever (root) $1"
   run_sudo tee "$1" >/dev/null
 }
 
 # Escreve stdin em <arquivo> como usuário (cria diretórios).
 write_user_file() {
-  if is_dry; then cat >/dev/null; log_dry "escrever $1"; return 0; fi
+  if is_dry; then
+    cat >/dev/null
+    log_dry "escrever $1"; return 0
+  fi
   log_cmd "escrever $1"
   mkdir -p "$(dirname "$1")" && cat >"$1"
 }
@@ -153,7 +161,9 @@ unset f
   for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
     # .zshrc só se zsh existir/for usado; .bashrc sempre.
     [[ "$rc" == */.zshrc && ! -e "$rc" ]] && ! command_exists zsh && continue
-    if is_dry; then log_dry "garantir bloco zoren-workstation em $rc"; continue; fi
+    if is_dry; then
+      log_dry "garantir bloco zoren-workstation em $rc"; continue
+    fi
     touch "$rc"
     grep -qF '# >>> zoren-workstation >>>' "$rc" || printf '\n%s\n' "$block" >>"$rc"
   done
@@ -173,7 +183,9 @@ shell_snippet() {
 #   json_merge <arquivo> '<json-objeto>'
 json_merge() {
   local file=$1 patch=$2 tmp
-  if is_dry; then log_dry "mesclar $patch em $file"; return 0; fi
+  if is_dry; then
+    log_dry "mesclar $patch em $file"; return 0
+  fi
   mkdir -p "$(dirname "$file")"
   [[ -s "$file" ]] || echo '{}' >"$file"
   tmp="$(mktemp)"
@@ -195,7 +207,9 @@ json_merge() {
 # Abre um programa gráfico solto do instalador, para um passo manual.
 #   open_app <comando> [args...]
 open_app() {
-  if is_dry; then log_dry "abrir $1"; return 0; fi
+  if is_dry; then
+    log_dry "abrir $1"; return 0
+  fi
   ui_can_ask || return 0
   setsid -f "$@" >/dev/null 2>&1 </dev/null || log_warn "Abra o $1 manualmente."
 }

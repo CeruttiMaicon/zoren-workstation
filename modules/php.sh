@@ -13,7 +13,9 @@ PHP_EXTENSIONS=(cli common mbstring xml curl zip bcmath gd intl mysql pgsql sqli
 install_php() {
   local prefix="php" p pkgs=()
   if [[ -n "${ZOREN_PHP_VERSION:-}" ]]; then
-    [[ "$DISTRO_BASE" == ubuntu ]] || { log_error "ZOREN_PHP_VERSION só é suportado em base Ubuntu."; return 1; }
+    [[ "$DISTRO_BASE" == ubuntu ]] || {
+      log_error "ZOREN_PHP_VERSION só é suportado em base Ubuntu."; return 1
+    }
     run_sudo add-apt-repository -y ppa:ondrej/php
     pkg_update force
     prefix="php${ZOREN_PHP_VERSION}"

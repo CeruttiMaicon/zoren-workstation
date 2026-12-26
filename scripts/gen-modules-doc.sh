@@ -4,9 +4,14 @@
 # shellcheck disable=SC2034,SC1090  # variáveis lidas pelas libs; source dinâmico
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ZOREN_ROOT="$ROOT"; RUN_DIR="$(mktemp -d)"; LOG_FILE=/dev/null; DRY_RUN=1; ZOREN_VERSION=doc
+ZOREN_ROOT="$ROOT"
+RUN_DIR="$(mktemp -d)"
+LOG_FILE=/dev/null
+DRY_RUN=1
+ZOREN_VERSION=doc
 for f in logger helpers system ui registry installer; do source "$ROOT/lib/$f.sh"; done
-modules_load; profiles_load
+modules_load
+profiles_load
 
 out="$ROOT/docs/modules/index.md"
 {

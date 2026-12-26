@@ -21,14 +21,14 @@ validate_cursor() { command_exists cursor; }
 module_register kiro label="Kiro CLI" category="Editores" deps="base" cmd="kiro-cli" \
   desc="Kiro CLI (instalador oficial)"
 
-install_kiro()  { run_sh "curl -fsSL https://cli.kiro.dev/install | bash"; }
+install_kiro() { run_sh "curl -fsSL https://cli.kiro.dev/install | bash"; }
 validate_kiro() { bin_exists kiro-cli; }
 
 # --- claude (Claude Code) --------------------------------------------------
 module_register claude label="Claude Code" category="Editores" deps="base" cmd="claude" \
   desc="Claude Code CLI (instalador oficial)"
 
-install_claude()  { run_sh "curl -fsSL https://claude.ai/install.sh | bash"; }
+install_claude() { run_sh "curl -fsSL https://claude.ai/install.sh | bash"; }
 validate_claude() { bin_exists claude; }
 
 # --- orca (IDE, Stably) ----------------------------------------------------

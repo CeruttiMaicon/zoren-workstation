@@ -38,10 +38,14 @@ install_git_signing() {
 
   name="$(git config --global user.name 2>/dev/null || true)"
   email="$(git config --global user.email 2>/dev/null || true)"
-  [[ -n "$name"  ]] || { name="${ZOREN_GIT_NAME:-$(ui_input 'Nome para o git' '')}"; }
+  [[ -n "$name" ]] || { name="${ZOREN_GIT_NAME:-$(ui_input 'Nome para o git' '')}"; }
   [[ -n "$email" ]] || { email="${ZOREN_GIT_EMAIL:-$(ui_input 'E-mail para o git' '')}"; }
   if [[ -z "$name" || -z "$email" ]]; then
-    is_dry && { log_dry "git config user.name/user.email"; name="<nome>"; email="<email>"; } || {
+    is_dry && {
+      log_dry "git config user.name/user.email"
+      name="<nome>"
+      email="<email>"
+    } || {
       log_error "Defina ZOREN_GIT_NAME e ZOREN_GIT_EMAIL (modo não interativo)."
       return 1
     }
@@ -55,7 +59,9 @@ install_git_signing() {
     # Prefere ed25519; senão a primeira chave.
     key="$(printf '%s\n' "$keys" | awk '$1=="ssh-ed25519"{print $1" "$2; exit}')"
     [[ -n "$key" ]] || key="$(printf '%s\n' "$keys" | awk '/^ssh-/{print $1" "$2; exit}')"
-    [[ -n "$key" ]] || { log_error "Nenhuma chave no agente do 1Password."; return 1; }
+    [[ -n "$key" ]] || {
+      log_error "Nenhuma chave no agente do 1Password."; return 1
+    }
   fi
   is_dry && key="${key:-<chave-do-1password>}"
 

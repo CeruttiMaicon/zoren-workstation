@@ -6,7 +6,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE="${ZOREN_TEST_IMAGE:-ubuntu:25.10}"
 MODULES="${ZOREN_TEST_MODULES:-git,zsh,starship,eza,nvm,node,pnpm,bun}"
-docker info >/dev/null 2>&1 || { echo "Docker não disponível." >&2; exit 1; }
+docker info >/dev/null 2>&1 || {
+  echo "Docker não disponível." >&2; exit 1
+}
 
 docker run --rm -e MODULES="$MODULES" -v "$ROOT:/src:ro" "$IMAGE" bash -c '
   set -e

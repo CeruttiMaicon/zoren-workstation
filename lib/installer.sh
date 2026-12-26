@@ -17,7 +17,8 @@ declare -gA RESULT=() DURATION=() REASON=()
 declare -ga RUN_ORDER=()
 
 module_is_installed() {
-  local id=$1 fn; fn="$(module_fn "$id")"
+  local id=$1 fn
+  fn="$(module_fn "$id")"
   if declare -F "installed_$fn" >/dev/null; then
     "installed_$fn"
   elif [[ -n "${MOD_CMD[$id]:-}" ]]; then
@@ -30,7 +31,10 @@ module_is_installed() {
 _module_dep_problem() {
   local id=$1 d
   for d in ${MOD_DEPS[$id]}; do
-    case "${RESULT[$d]:-}" in failed|blocked) printf '%s' "$d"; return 0 ;; esac
+    case "${RESULT[$d]:-}" in failed | blocked)
+      printf '%s' "$d"; return 0
+      ;;
+    esac
   done
   return 1
 }
@@ -45,7 +49,8 @@ installer_run_module() {
   _log_write INFO "[$id] início"
 
   if blocker="$(_module_dep_problem "$id")"; then
-    RESULT[$id]=blocked; REASON[$id]="dependência '$blocker' falhou"
+    RESULT[$id]=blocked
+    REASON[$id]="dependência '$blocker' falhou"
     log_warn "$label: ignorado — dependência '${MOD_LABEL[$blocker]}' falhou."
     _log_write WARN "[$id] bloqueado: ${REASON[$id]}"
     DURATION[$id]=0; return 0
@@ -60,32 +65,42 @@ installer_run_module() {
 
   # Importante: statement simples (sem `if`/`||`), senão o `set -e` do
   # subshell é desativado pelo bash.
-  ( set -e; "install_$fn" )
+  (
+    set -e
+    "install_$fn"
+  )
   rc=$?
 
-  if (( rc == RC_NOT_APPLICABLE )); then
-    RESULT[$id]=skipped; REASON[$id]="não se aplica a este sistema"
+  if ((rc == RC_NOT_APPLICABLE)); then
+    RESULT[$id]=skipped
+    REASON[$id]="não se aplica a este sistema"
     log_info "$label: não se aplica a este sistema."
-  elif (( rc != 0 )); then
-    RESULT[$id]=failed; REASON[$id]="install retornou $rc"
+  elif ((rc != 0)); then
+    RESULT[$id]=failed
+    REASON[$id]="install retornou $rc"
     log_error "$label: FALHOU (veja $LOG_FILE)"
   elif is_dry; then
     RESULT[$id]=dryrun
     log_dry "$label seria instalado."
   else
-    ( set -e; "validate_$fn" )
+    (
+      set -e
+      "validate_$fn"
+    )
     rc=$?
-    if (( rc == 0 )); then
-      RESULT[$id]=ok; log_ok "$label instalado e validado."
+    if ((rc == 0)); then
+      RESULT[$id]=ok
+      log_ok "$label instalado e validado."
     else
-      RESULT[$id]=failed; REASON[$id]="validação falhou"
+      RESULT[$id]=failed
+      REASON[$id]="validação falhou"
       log_error "$label: instalado, mas a validação falhou."
     fi
   fi
 
   DURATION[$id]=$((SECONDS - start))
   _log_write INFO "[$id] fim: ${RESULT[$id]} em ${DURATION[$id]}s ${REASON[$id]:+(${REASON[$id]})}"
-  return 0   # NUNCA propaga falha de módulo
+  return 0 # NUNCA propaga falha de módulo
 }
 
 installer_run_all() {
@@ -104,19 +119,37 @@ installer_report() {
   for id in "${RUN_ORDER[@]}"; do
     [[ "${MOD_HIDDEN[$id]:-}" == 1 && "${RESULT[$id]}" != failed ]] && continue
     case "${RESULT[$id]}" in
-      ok)      icon="${C_GREEN}✓${C_RESET}"; ok=$((ok + 1)) ;;
-      present) icon="${C_GREEN}✓${C_RESET}"; present=$((present + 1)) ;;
-      dryrun)  icon="${C_CYAN}•${C_RESET}"; dry=$((dry + 1)) ;;
-      skipped) icon="${C_YELLOW}–${C_RESET}"; skipped=$((skipped + 1)) ;;
-      blocked) icon="${C_YELLOW}⊘${C_RESET}"; failed=$((failed + 1)) ;;
-      failed)  icon="${C_RED}✗${C_RESET}"; failed=$((failed + 1)) ;;
+      ok)
+        icon="${C_GREEN}✓${C_RESET}"
+        ok=$((ok + 1))
+        ;;
+      present)
+        icon="${C_GREEN}✓${C_RESET}"
+        present=$((present + 1))
+        ;;
+      dryrun)
+        icon="${C_CYAN}•${C_RESET}"
+        dry=$((dry + 1))
+        ;;
+      skipped)
+        icon="${C_YELLOW}–${C_RESET}"
+        skipped=$((skipped + 1))
+        ;;
+      blocked)
+        icon="${C_YELLOW}⊘${C_RESET}"
+        failed=$((failed + 1))
+        ;;
+      failed)
+        icon="${C_RED}✗${C_RESET}"
+        failed=$((failed + 1))
+        ;;
     esac
     line="$(printf '%s %-22s' "$icon" "${MOD_LABEL[$id]}")"
     case "${RESULT[$id]}" in
       present) line+=" já instalado" ;;
-      dryrun)  line+=" seria instalado" ;;
-      skipped|blocked|failed) line+=" ${REASON[$id]}" ;;
-      ok)      line+=" $(fmt_duration "${DURATION[$id]}")" ;;
+      dryrun) line+=" seria instalado" ;;
+      skipped | blocked | failed) line+=" ${REASON[$id]}" ;;
+      ok) line+=" $(fmt_duration "${DURATION[$id]}")" ;;
     esac
     printf '%s\n' "$line"
     _log_write INFO "RESUMO $id=${RESULT[$id]}"

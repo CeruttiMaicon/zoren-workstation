@@ -18,13 +18,13 @@ module_register() {
   MODULE_IDS+=("$id")
   for kv in "$@"; do
     case $kv in
-      label=*)    MOD_LABEL[$id]=${kv#*=} ;;
+      label=*) MOD_LABEL[$id]=${kv#*=} ;;
       category=*) MOD_CATEGORY[$id]=${kv#*=} ;;
-      deps=*)     MOD_DEPS[$id]=${kv#*=} ;;
-      desc=*)     MOD_DESC[$id]=${kv#*=} ;;
-      cmd=*)      MOD_CMD[$id]=${kv#*=} ;;
-      hidden=*)   MOD_HIDDEN[$id]=${kv#*=} ;;
-      parent=*)   MOD_PARENT[$id]=${kv#*=} ;;
+      deps=*) MOD_DEPS[$id]=${kv#*=} ;;
+      desc=*) MOD_DESC[$id]=${kv#*=} ;;
+      cmd=*) MOD_CMD[$id]=${kv#*=} ;;
+      hidden=*) MOD_HIDDEN[$id]=${kv#*=} ;;
+      parent=*) MOD_PARENT[$id]=${kv#*=} ;;
       *) log_warn "module_register $id: campo desconhecido '$kv'" ;;
     esac
   done
@@ -39,7 +39,8 @@ modules_sorted() {
   local id cat idx parent
   for id in "${MODULE_IDS[@]}"; do
     [[ "${MOD_HIDDEN[$id]:-}" == 1 ]] && continue
-    cat="${MOD_CATEGORY[$id]}"; idx=99
+    cat="${MOD_CATEGORY[$id]}"
+    idx=99
     for i in "${!CATEGORY_ORDER[@]}"; do [[ "${CATEGORY_ORDER[$i]}" == "$cat" ]] && idx=$i; done
     # Filhos ordenam pelo rótulo do pai, para ficarem logo abaixo dele.
     parent="${MOD_PARENT[$id]:-}"
@@ -52,7 +53,7 @@ modules_sorted() {
 }
 
 module_exists() { [[ -n "${MOD_LABEL[$1]+x}" ]]; }
-module_fn()     { printf '%s' "${1//-/_}"; }   # docker-compose → docker_compose
+module_fn() { printf '%s' "${1//-/_}"; } # docker-compose → docker_compose
 
 # Carrega todos os módulos (cada arquivo só registra metadados e define funções).
 modules_load() {
@@ -80,17 +81,23 @@ profiles_load() {
 # resolve_order <id>... → imprime os ids em ordem de instalação (dependências
 # primeiro, sem repetição). Erro (return 1) em módulo desconhecido ou ciclo.
 resolve_order() {
-  local -A state=()   # 1 = visitando, 2 = concluído
+  local -A state=() # 1 = visitando, 2 = concluído
   local -a order=()
   local id rc=0
 
   _visit() {
     local m=$1 d
-    module_exists "$m" || { log_error "Módulo desconhecido: '$m'"; return 1; }
-    case "${state[$m]:-}" in 2) return 0 ;; 1) log_error "Dependência circular em '$m'"; return 1 ;; esac
+    module_exists "$m" || {
+      log_error "Módulo desconhecido: '$m'"; return 1
+    }
+    case "${state[$m]:-}" in 2) return 0 ;; 1)
+      log_error "Dependência circular em '$m'"; return 1
+      ;;
+    esac
     state[$m]=1
     for d in ${MOD_DEPS[$m]}; do _visit "$d" || return 1; done
-    state[$m]=2; order+=("$m")
+    state[$m]=2
+    order+=("$m")
   }
 
   for id in "$@"; do _visit "$id" || rc=1; done

@@ -7,11 +7,14 @@
 # DISTRO_* daqui. Para suportar outra família (dnf, pacman) basta implementar
 # os pkg_* para o novo PKG_MANAGER.
 
-OS_ID=""; OS_LIKE=""; OS_NAME=""; OS_VERSION=""
-DISTRO_FAMILY=""    # debian (única suportada hoje)
-DISTRO_BASE=""      # ubuntu | debian — define qual repositório de terceiros usar
-DISTRO_CODENAME=""  # codename do ubuntu/debian "de baixo" (mint/pop usam o do ubuntu)
-DISTRO_LABEL=""     # nome amigável, ex.: "Kubuntu 26.10"
+OS_ID=""
+OS_LIKE=""
+OS_NAME=""
+OS_VERSION=""
+DISTRO_FAMILY=""   # debian (única suportada hoje)
+DISTRO_BASE=""     # ubuntu | debian — define qual repositório de terceiros usar
+DISTRO_CODENAME="" # codename do ubuntu/debian "de baixo" (mint/pop usam o do ubuntu)
+DISTRO_LABEL=""    # nome amigável, ex.: "Kubuntu 26.10"
 PKG_MANAGER=""
 ARCH=""
 DESKTOP=""
@@ -31,13 +34,16 @@ detect_system() {
   ARCH="$(dpkg --print-architecture 2>/dev/null || uname -m)"
 
   case " $OS_ID $OS_LIKE " in
-    *" ubuntu "*|*" debian "*) DISTRO_FAMILY="debian"; PKG_MANAGER="apt" ;;
+    *" ubuntu "* | *" debian "*)
+      DISTRO_FAMILY="debian"
+      PKG_MANAGER="apt"
+      ;;
     *) DISTRO_FAMILY="unsupported" ;;
   esac
 
   case " $OS_ID $OS_LIKE " in
     *" ubuntu "*) DISTRO_BASE="ubuntu" ;;
-    *)            DISTRO_BASE="debian" ;;
+    *) DISTRO_BASE="debian" ;;
   esac
 
   if [[ "$DISTRO_BASE" == "ubuntu" ]]; then
@@ -52,9 +58,9 @@ detect_system() {
 }
 
 system_is_supported() { [[ "$DISTRO_FAMILY" == "debian" ]]; }
-is_kde()              { [[ "$DESKTOP" == *kde* ]]; }
-is_gnome()            { [[ "$DESKTOP" == *gnome* ]]; }
-is_amd64()            { [[ "$ARCH" == "amd64" ]]; }
+is_kde() { [[ "$DESKTOP" == *kde* ]]; }
+is_gnome() { [[ "$DESKTOP" == *gnome* ]]; }
+is_amd64() { [[ "$ARCH" == "amd64" ]]; }
 
 # Aborta o módulo (return 1) se a arquitetura não for a esperada.
 require_arch() {

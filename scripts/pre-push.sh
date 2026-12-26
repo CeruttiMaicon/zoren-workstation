@@ -8,7 +8,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 # shellcheck disable=SC2046
 unset $(git rev-parse --local-env-vars)
 
-fail() { echo "✗ pre-push: $*" >&2; exit 1; }
+fail() {
+  echo "✗ pre-push: $*" >&2; exit 1
+}
 FILES=(install.sh lib/*.sh modules/*.sh tests/*.sh scripts/*.sh)
 
 echo "▶ ShellCheck"
@@ -22,7 +24,10 @@ else
 fi
 
 echo "▶ Testes"
-bash tests/run.sh >/tmp/zoren-pre-push.log 2>&1 || { grep -E "✗|falhas" /tmp/zoren-pre-push.log; fail "testes"; }
+bash tests/run.sh >/tmp/zoren-pre-push.log 2>&1 || {
+  grep -E "✗|falhas" /tmp/zoren-pre-push.log
+  fail "testes"
+}
 
 echo "▶ Simulação de todos os perfis"
 home="$(mktemp -d)"
@@ -30,7 +35,10 @@ trap 'rm -rf "$home"' EXIT
 for profile in profiles/*.conf; do
   name="$(basename "$profile" .conf)"
   HOME="$home" bash install.sh --dry-run --profile "$name" >/tmp/zoren-pre-push.log 2>&1 ||
-    { tail -20 /tmp/zoren-pre-push.log; fail "perfil $name"; }
+    {
+      tail -20 /tmp/zoren-pre-push.log
+      fail "perfil $name"
+    }
 done
 
 if [[ "${ZOREN_SKIP_FUNCTIONAL:-0}" == 1 ]]; then

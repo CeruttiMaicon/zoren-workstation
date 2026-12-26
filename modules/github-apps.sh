@@ -17,7 +17,9 @@ gh_deb_install() {
   local repo=$1 version file
   version="$(github_latest_version "$repo")"
   if [[ -z "$version" ]]; then
-    is_dry || { log_error "Não consegui descobrir a última release de $repo."; return 1; }
+    is_dry || {
+      log_error "Não consegui descobrir a última release de $repo."; return 1
+    }
     version="<versão>"
   fi
   file="${2//\{v\}/$version}"

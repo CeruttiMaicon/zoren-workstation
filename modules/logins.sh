@@ -25,19 +25,19 @@ Depois clique em OK."
 module_register spotify-login label="Spotify: login" category="Apps" deps="chrome-login spotify" \
   desc="Abre o Spotify para você entrar na conta"
 installed_spotify_login() { [[ -f "$LOGIN_STATE/spotify" ]]; }
-install_spotify_login()   { app_login spotify Spotify spotify; }
-validate_spotify_login()  { installed_spotify_login; }
+install_spotify_login() { app_login spotify Spotify spotify; }
+validate_spotify_login() { installed_spotify_login; }
 
 module_register warp-login label="Warp: login" category="Apps" deps="chrome-login warp" \
   desc="Abre o Warp Terminal para você entrar na conta"
 installed_warp_login() { [[ -f "$LOGIN_STATE/warp" ]]; }
-install_warp_login()   { app_login warp "Warp Terminal" warp-terminal; }
-validate_warp_login()  { installed_warp_login; }
+install_warp_login() { app_login warp "Warp Terminal" warp-terminal; }
+validate_warp_login() { installed_warp_login; }
 
 module_register orca-login label="Orca: login" category="Apps" deps="chrome-login orca" \
   desc="Abre o Orca IDE para você entrar na conta"
 installed_orca_login() { [[ -f "$LOGIN_STATE/orca" ]]; }
 # Caminho do aplicativo (o mesmo do ícone): o "orca-ide" do PATH é só a linha de
 # comando e não abre janela; o "orca" do Ubuntu é o leitor de tela.
-install_orca_login()   { app_login orca "Orca IDE" /opt/Orca/orca-ide; }
-validate_orca_login()  { installed_orca_login; }
+install_orca_login() { app_login orca "Orca IDE" /opt/Orca/orca-ide; }
+validate_orca_login() { installed_orca_login; }

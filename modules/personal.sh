@@ -28,7 +28,9 @@ install_projects() {
   if [[ -d "$extras/.git" ]]; then
     run git -C "$extras" pull --ff-only || log_warn "Não foi possível atualizar os extras."
   fi
-  if is_dry; then log_dry "bash $script"; return 0; fi
+  if is_dry; then
+    log_dry "bash $script"; return 0
+  fi
   [[ -f "$script" ]] || return "$RC_NOT_APPLICABLE"
   if ui_can_ask; then
     # Direto no terminal, para a barra de progresso aparecer.
@@ -48,7 +50,9 @@ module_register projects-start label="Configurar os projetos (start)" category="
 
 install_projects_start() {
   local script="${ZOREN_START_SETUP:-$PROJECTS_DIR/zshmap-extras/workstation/start-projects.sh}"
-  if is_dry; then log_dry "bash $script"; return 0; fi
+  if is_dry; then
+    log_dry "bash $script"; return 0
+  fi
   [[ -f "$script" ]] || return "$RC_NOT_APPLICABLE"
   if ! ui_can_ask; then
     add_note "Projetos: rode \`bash $script\` num terminal para configurá-los."

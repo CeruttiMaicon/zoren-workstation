@@ -33,12 +33,12 @@ validate_tailscale() { tailscale version >/dev/null; }
 module_register flameshot label="Flameshot" category="Apps" deps="base" cmd="flameshot" \
   desc="Capturas de tela com anotações"
 
-install_flameshot()  { pkg_install flameshot; }
+install_flameshot() { pkg_install flameshot; }
 validate_flameshot() { command_exists flameshot; }
 
 # --- inkscape --------------------------------------------------------------
 module_register inkscape label="Inkscape" category="Apps" deps="base" cmd="inkscape" \
   desc="Editor de gráficos vetoriais"
 
-install_inkscape()  { pkg_install inkscape; }
+install_inkscape() { pkg_install inkscape; }
 validate_inkscape() { command_exists inkscape; }

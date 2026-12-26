@@ -4,17 +4,25 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export NO_COLOR=1
-PASS=0; FAIL=0
+PASS=0
+FAIL=0
 
-ok()   { PASS=$((PASS + 1)); printf '  ✓ %s\n' "$1"; }
-bad()  { FAIL=$((FAIL + 1)); printf '  ✗ %s\n' "$1"; }
+ok() {
+  PASS=$((PASS + 1))
+  printf '  ✓ %s\n' "$1"
+}
+bad() {
+  FAIL=$((FAIL + 1))
+  printf '  ✗ %s\n' "$1"
+}
 check() { # check "descrição" comando...
   local desc=$1; shift
   if "$@" >/dev/null 2>&1; then ok "$desc"; else bad "$desc"; fi
 }
 zoren() { HOME="$TMP_HOME" "$ROOT/install.sh" "$@" 2>&1; }
 
-TMP_HOME="$(mktemp -d)"; trap 'rm -rf "$TMP_HOME"' EXIT
+TMP_HOME="$(mktemp -d)"
+trap 'rm -rf "$TMP_HOME"' EXIT
 
 echo "Sintaxe"
 for f in "$ROOT"/install.sh "$ROOT"/lib/*.sh "$ROOT"/modules/*.sh "$ROOT"/tests/*.sh; do
@@ -43,7 +51,10 @@ out="$(HOME="$TMP_HOME" bash -c '
   # dependências sem ciclo
   resolve_order "${MODULE_IDS[@]}" >/dev/null || echo "CICLO/ERRO em resolve_order"
 ' 2>&1)"
-if [[ -z "$out" ]]; then ok "todos os módulos cumprem o contrato"; else bad "contrato:"; echo "$out" | sed 's/^/      /'; fi
+if [[ -z "$out" ]]; then ok "todos os módulos cumprem o contrato"; else
+  bad "contrato:"
+  echo "$out" | sed 's/^/      /'
+fi
 
 echo "Perfis referenciam módulos existentes"
 bad_profiles="$(HOME="$TMP_HOME" bash -c '
@@ -56,10 +67,11 @@ bad_profiles="$(HOME="$TMP_HOME" bash -c '
 if [[ -z "$bad_profiles" ]]; then ok "perfis válidos"; else bad "perfis: $bad_profiles"; fi
 
 echo "CLI"
-check "--help"           zoren --help
-check "--version"        zoren --version
-check "--list"           zoren --list
-out="$(zoren --dry-run --profile laravel)"; rc=$?
+check "--help" zoren --help
+check "--version" zoren --version
+check "--list" zoren --list
+out="$(zoren --dry-run --profile laravel)"
+rc=$?
 [[ $rc -eq 0 ]] && ok "dry-run laravel termina com 0" || bad "dry-run laravel saiu com $rc"
 grep -q "Resumo da Instalação" <<<"$out" && ok "relatório final impresso" || bad "sem relatório"
 grep -q "Composer" <<<"$out" && ok "Composer incluído" || bad "Composer ausente"
@@ -67,14 +79,16 @@ out="$(zoren --dry-run --modules composer)"
 grep -q "PHP" <<<"$out" && ok "dependência: composer puxa PHP" || bad "composer não puxou php"
 out="$(zoren --dry-run --profile laravel --exclude docker,bun)"
 grep -q "▶ Docker" <<<"$out" && bad "--exclude não removeu docker" || ok "--exclude remove módulos"
-zoren --modules inexistente --dry-run >/dev/null; [[ $? -ne 0 ]] && ok "módulo inexistente falha" || bad "módulo inexistente passou"
+zoren --modules inexistente --dry-run >/dev/null
+[[ $? -ne 0 ]] && ok "módulo inexistente falha" || bad "módulo inexistente passou"
 [[ ! -e "$TMP_HOME/.bashrc" ]] && ok "dry-run não criou arquivos no HOME (rc)" || bad "dry-run alterou o HOME"
 
 echo "Interface (whiptail dentro de \$(...), em um pseudo-terminal)"
 if command -v script >/dev/null; then
   mkdir -p "$TMP_HOME/bin"
   # whiptail falso: como o real, devolve a resposta pelo stderr.
-  printf '#!/bin/sh\necho escolhido-no-whiptail >&2\n' >"$TMP_HOME/bin/whiptail"; chmod +x "$TMP_HOME/bin/whiptail"
+  printf '#!/bin/sh\necho escolhido-no-whiptail >&2\n' >"$TMP_HOME/bin/whiptail"
+  chmod +x "$TMP_HOME/bin/whiptail"
   cat >"$TMP_HOME/ui-test.sh" <<EOF
 source "$ROOT/lib/helpers.sh"; source "$ROOT/lib/ui.sh"
 echo "menu=\$(ui_menu t 'a|A')"
@@ -91,7 +105,8 @@ fi
 
 echo "pnpm e diagnóstico do agente SSH"
 mkdir -p "$TMP_HOME/.local/share/pnpm/bin"
-printf '#!/bin/sh\necho 11.0.0\n' >"$TMP_HOME/.local/share/pnpm/bin/pnpm"; chmod +x "$TMP_HOME/.local/share/pnpm/bin/pnpm"
+printf '#!/bin/sh\necho 11.0.0\n' >"$TMP_HOME/.local/share/pnpm/bin/pnpm"
+chmod +x "$TMP_HOME/.local/share/pnpm/bin/pnpm"
 out="$(HOME="$TMP_HOME" PATH=/usr/bin:/bin bash -c '
   set -uo pipefail
   ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
@@ -131,7 +146,8 @@ for w in candidato-ok fonte-ok ssh-ok versao=1.2.3; do
 done
 
 echo "Dock do GNOME"
-mkdir -p "$TMP_HOME/apps"; touch "$TMP_HOME/apps/"{opendeck,org.gnome.Nautilus,code,1password}.desktop
+mkdir -p "$TMP_HOME/apps"
+touch "$TMP_HOME/apps/"{opendeck,org.gnome.Nautilus,code,1password}.desktop
 out="$(HOME="$TMP_HOME" ZOREN_APP_DIRS="$TMP_HOME/apps" bash -c '
   set -uo pipefail
   ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
@@ -176,7 +192,8 @@ grep -qF 'selected_device = "serial:abc123"' <<<"$out" && ! grep -q "__SERIAL__"
 
 echo "Logins e Ollama"
 mkdir -p "$TMP_HOME/fake-ollama"
-printf '#!/bin/sh\nexit 0\n' >"$TMP_HOME/fake-ollama/ollama"; chmod +x "$TMP_HOME/fake-ollama/ollama"
+printf '#!/bin/sh\nexit 0\n' >"$TMP_HOME/fake-ollama/ollama"
+chmod +x "$TMP_HOME/fake-ollama/ollama"
 out="$(PATH="$TMP_HOME/fake-ollama:$PATH" zoren --dry-run --profile zoren-full)"
 for a in spotify warp-terminal /opt/Orca/orca-ide; do
   [[ "$(grep -nE "abrir (google-chrome|$a)( |$)" <<<"$out" | head -1)" == *google-chrome* ]] && grep -q "abrir $a" <<<"$out" &&

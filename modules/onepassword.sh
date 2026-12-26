@@ -7,7 +7,9 @@ module_register 1password label="1Password" category="Segurança" deps="base" cm
 
 install_1password() {
   local arch="$ARCH"
-  [[ "$arch" == amd64 || "$arch" == arm64 ]] || { log_error "Arquitetura $arch não suportada pelo 1Password."; return 1; }
+  [[ "$arch" == amd64 || "$arch" == arm64 ]] || {
+    log_error "Arquitetura $arch não suportada pelo 1Password."; return 1
+  }
 
   pkg_add_repo 1password "https://downloads.1password.com/linux/keys/1password.asc" \
     "deb [arch=${arch} signed-by=@KEYRING@] https://downloads.1password.com/linux/debian/${arch} stable main"
@@ -61,7 +63,8 @@ install_1password_ssh() {
   # ~/.ssh/config: usa o agente do 1Password, exceto dentro de sessões SSH
   # (onde vale o agente encaminhado com ssh -A).
   if ! is_dry; then
-    mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
+    mkdir -p "$HOME/.ssh"
+    chmod 700 "$HOME/.ssh"
     if ! grep -qxF "$SSH_MATCH_LINE" "$SSH_CONFIG" 2>/dev/null; then
       printf '%s\n\tIdentityAgent ~/.1password/agent.sock\n' "$SSH_MATCH_LINE" >>"$SSH_CONFIG"
       chmod 600 "$SSH_CONFIG"
@@ -83,7 +86,7 @@ Depois clique em OK para validar o acesso ao GitHub."
   until github_ssh_ok; do
     tries=$((tries + 1))
     is_dry && return 0
-    if (( tries >= 3 )) || ! ui_can_ask || ! ui_yesno "Ainda não consegui autenticar no GitHub.\n\n$OP_SSH_REASON\n\nTentar novamente?"; then
+    if ((tries >= 3)) || ! ui_can_ask || ! ui_yesno "Ainda não consegui autenticar no GitHub.\n\n$OP_SSH_REASON\n\nTentar novamente?"; then
       log_error "Agente SSH do 1Password não autenticou no GitHub. $OP_SSH_REASON"
       return 1
     fi

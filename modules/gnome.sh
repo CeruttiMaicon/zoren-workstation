@@ -97,7 +97,7 @@ add_shortcut() {
     list="$(gsettings get "$MEDIA_SCHEMA" custom-keybindings)"
     for other in $(grep -oE "/[^']+/" <<<"$list"); do
       [[ "$other" != "$path" &&
-         "$(gsettings get "$MEDIA_SCHEMA.custom-keybinding:$other" binding)" == "'$4'" ]] && return 0
+        "$(gsettings get "$MEDIA_SCHEMA.custom-keybinding:$other" binding)" == "'$4'" ]] && return 0
     done
   fi
   run gsettings set "$MEDIA_SCHEMA.custom-keybinding:$path" name "$2"
@@ -147,10 +147,17 @@ EOF
 
 install_autostart() {
   local found=0
-  if command_exists flameshot || is_dry; then autostart_entry flameshot Flameshot flameshot; found=1; fi
-  if command_exists opendeck || is_dry; then autostart_entry opendeck OpenDeck "opendeck --hide"; found=1; fi
+  if command_exists flameshot || is_dry; then
+    autostart_entry flameshot Flameshot flameshot
+    found=1
+  fi
+  if command_exists opendeck || is_dry; then
+    autostart_entry opendeck OpenDeck "opendeck --hide"
+    found=1
+  fi
   if command_exists openlogi-agent || is_dry; then
-    run systemctl --user enable openlogi-agent.service; found=1
+    run systemctl --user enable openlogi-agent.service
+    found=1
   fi
   ((found)) || return "$RC_NOT_APPLICABLE"
 }
@@ -184,13 +191,17 @@ openlogi_wait_mouse() {
   local serial
   for _ in 1 2 3 4 5; do
     serial="$(openlogi_mouse_serial)"
-    [[ -n "$serial" ]] && { printf '%s' "$serial"; return 0; }
+    [[ -n "$serial" ]] && {
+      printf '%s' "$serial"; return 0
+    }
     sleep 2
   done
 }
 
 install_openlogi_config() {
-  if is_dry; then log_dry "copiar configs/openlogi.toml para $OPENLOGI_CONFIG"; return 0; fi
+  if is_dry; then
+    log_dry "copiar configs/openlogi.toml para $OPENLOGI_CONFIG"; return 0
+  fi
   local serial
   run systemctl --user start openlogi-agent.service || true
   serial="$(openlogi_wait_mouse)"

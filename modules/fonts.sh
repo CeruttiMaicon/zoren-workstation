@@ -23,7 +23,8 @@ install_fonts() {
   if is_dry; then
     log_dry "baixar $FONT_URL e extrair ${FONT_FILES[*]} em $FONT_DIR"
   else
-    local tmp; tmp="$(mktemp -d "$RUN_DIR/fonts.XXXXXX")"
+    local tmp
+    tmp="$(mktemp -d "$RUN_DIR/fonts.XXXXXX")"
     download "$FONT_URL" "$tmp/font.zip"
     # -j: ignora diretórios internos; lista explícita = só estas fontes.
     unzip -o -j -q "$tmp/font.zip" "${FONT_FILES[@]}" -d "$FONT_DIR"
@@ -32,7 +33,7 @@ install_fonts() {
 
   # Editores usam a variante proporcional-ao-código (não-Mono).
   local editor_patch='{"editor.fontFamily":"JetBrainsMono Nerd Font, monospace","terminal.integrated.fontFamily":"JetBrainsMono Nerd Font Mono"}'
-  json_merge "$HOME/.config/Code/User/settings.json"   "$editor_patch"
+  json_merge "$HOME/.config/Code/User/settings.json" "$editor_patch"
   json_merge "$HOME/.config/Cursor/User/settings.json" "$editor_patch"
 }
 
@@ -45,5 +46,5 @@ module_register firacode label="Fira Code" category="Aparência" deps="base" \
   desc="Fonte Fira Code (pacote da distro)"
 
 installed_firacode() { pkg_is_installed fonts-firacode; }
-install_firacode()   { pkg_install fonts-firacode; }
-validate_firacode()  { fc-list | grep -i "Fira Code" >/dev/null; }
+install_firacode() { pkg_install fonts-firacode; }
+validate_firacode() { fc-list | grep -i "Fira Code" >/dev/null; }
