@@ -12,9 +12,15 @@ setup() {
   for p in "${PROFILE_IDS[@]}"; do
     vistos=" "
     for m in $(resolve_order ${PROFILE_MODULES[$p]}); do
-      [[ "$vistos" != *" $m "* ]] || { echo "$p repete $m"; false; }
+      [[ "$vistos" != *" $m "* ]] || {
+        echo "$p repete $m"
+        false
+      }
       for d in ${MOD_DEPS[$m]}; do
-        [[ "$vistos" == *" $d "* ]] || { echo "$p: $m antes de $d"; false; }
+        [[ "$vistos" == *" $d "* ]] || {
+          echo "$p: $m antes de $d"
+          false
+        }
       done
       vistos+="$m "
     done

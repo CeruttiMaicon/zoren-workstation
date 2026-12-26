@@ -1,0 +1,33 @@
+# Primeira barreira de qualidade. No push para a main quem chama este workflow é
+# o pages.yml, que só publica se tudo aqui passar.
+name: Code Quality
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    name: ShellCheck, shfmt, testes e dry-run
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - name: ShellCheck
+        run: bash tests/run.sh shellcheck
+      - name: shfmt
+        run: bash tests/run.sh shfmt
+      - name: Testes unitários
+        run: bash tests/run.sh unit
+      - name: Dry-run dos perfis
+        run: bash tests/run.sh dry-run
+  integration:
+    name: Instalação em container
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: bash tests/run.sh integration

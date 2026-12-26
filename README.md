@@ -68,7 +68,7 @@ modules/          um arquivo por programa: docker.sh, php.sh, node.sh, bun.sh, g
                   chrome.sh, cursor.sh, vscode.sh, steam.sh, fonts.sh, kde.sh, onepassword.sh, zshmap.sh, apps.sh, base.sh
 profiles/         listas de módulos pré-marcados (*.conf)
 configs/          arquivos copiados para a home (zshmap.yml, starship.toml)
-tests/run.sh      testes (sintaxe, contrato dos módulos, dry-run, isolamento de falhas)
+tests/run.sh      orquestrador dos testes (veja "Testes")
 docs/             site VitePress
 logs/             logs locais de desenvolvimento
 ```
@@ -137,9 +137,16 @@ MIT
 
 ## Testes
 
-- `npm test`: testes rápidos.
-- `npm run test:functional`: instala de verdade num Ubuntu limpo, em container Docker.
+```bash
+tests/run.sh shellcheck   # ou: shfmt, quality, unit, dry-run, integration, all
+npm test                  # só os testes unitários
+```
 
-Antes de cada push roda tudo (ShellCheck, testes, simulação dos perfis e o container).
-O `npm install` ativa o hook; sem ele: `git config core.hooksPath .githooks`.
-Para pular só o container: `ZOREN_SKIP_FUNCTIONAL=1 git push`.
+As ferramentas (ShellCheck, shfmt e Bats) são baixadas na primeira execução, em versões fixas, sem `sudo`.
+O `integration` pede Docker. O `compatibility` ainda não foi implementado.
+
+**Antes de cada push** o hook roda ShellCheck, shfmt, testes unitários e o dry-run dos perfis, sem instalar nada.
+O `npm install` liga o hook; sem ele, `scripts/setup-hooks.sh` (e `--remove` para desligar).
+
+**No GitHub**, o workflow *Code Quality* repete essas verificações e instala de verdade em um container.
+Na `main`, o site e o instalador só são publicados se ele passar.

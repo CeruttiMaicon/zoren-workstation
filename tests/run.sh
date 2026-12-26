@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Orquestrador dos testes. Uso: tests/run.sh [quality|unit|integration|compatibility|all]
+# Orquestrador dos testes. Uso: tests/run.sh [categoria]
+#   quality (= shellcheck + shfmt) · shellcheck · shfmt · unit · dry-run
+#   integration · compatibility · all
 # Sem argumento roda `unit`. As ferramentas vêm de tests/bootstrap.sh.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -45,14 +47,45 @@ lint() {
 format() {
   local files
   mapfile -t files < <(scripts | grep -v '^profiles/')
-  "$TOOLS_DIR/shfmt-$SHFMT_VERSION" -d "${files[@]}"
+  "$TOOLS_DIR/shfmt-$SHFMT_VERSION" -d "${files[@]}" tests/unit/*.bats
+}
+
+check_shellcheck() {
+  bash tests/bootstrap.sh shellcheck || return 1
+  step "Sintaxe" syntax
+  step "ShellCheck" lint
+}
+
+check_shfmt() {
+  bash tests/bootstrap.sh shfmt || return 1
+  step "shfmt" format
 }
 
 quality() {
-  bash tests/bootstrap.sh shellcheck shfmt || return 1
-  step "Sintaxe" syntax
-  step "ShellCheck" lint
-  step "shfmt" format
+  check_shellcheck
+  check_shfmt
+}
+
+# Simulação completa de cada perfil, em um HOME descartável.
+profiles_dry_run() {
+  local home profile name rc=0 out
+  home="$(mktemp -d)"
+  for profile in profiles/*.conf; do
+    name="$(basename "$profile" .conf)"
+    if out="$(HOME="$home" bash install.sh --dry-run -y --profile "$name" 2>&1)"; then
+      echo "  ok $name"
+    else
+      echo "  perfil $name falhou:"
+      tail -20 <<<"$out"
+      rc=1
+    fi
+  done
+  rm -rf "$home"
+  return "$rc"
+}
+
+dry_run() {
+  step "Dry-run dos perfis" profiles_dry_run
 }
 
 unit() {
@@ -74,6 +107,9 @@ compatibility() {
 
 case "${1:-unit}" in
   quality) quality || FAILED+=(quality) ;;
+  shellcheck) check_shellcheck || FAILED+=(shellcheck) ;;
+  shfmt) check_shfmt || FAILED+=(shfmt) ;;
+  dry-run) dry_run ;;
   unit) unit || FAILED+=(unit) ;;
   integration) integration ;;
   compatibility)
@@ -83,11 +119,12 @@ case "${1:-unit}" in
   all)
     quality
     unit
+    dry_run
     integration
     compatibility
     ;;
   *)
-    echo "Uso: tests/run.sh [quality|unit|integration|compatibility|all]" >&2
+    echo "Uso: tests/run.sh [quality|shellcheck|shfmt|unit|dry-run|integration|compatibility|all]" >&2
     exit 2
     ;;
 esac

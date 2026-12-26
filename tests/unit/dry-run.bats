@@ -32,7 +32,10 @@ dry() {
 @test "todos os módulos juntos não executam nada nem criam arquivos" {
   modules_load
   local todos
-  todos="$(IFS=,; echo "${MODULE_IDS[*]}")"
+  todos="$(
+    IFS=,
+    echo "${MODULE_IDS[*]}"
+  )"
   printf 'meu\n' >"$HOME/.bashrc"
   local antes
   antes="$(snapshot)"
