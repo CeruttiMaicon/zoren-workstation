@@ -20,11 +20,14 @@ ARCH=""
 DESKTOP=""
 
 detect_system() {
-  [[ -r /etc/os-release ]] || die "/etc/os-release não encontrado: sistema não suportado."
+  # ZOREN_OS_RELEASE existe para os testes apontarem para um arquivo de exemplo.
+  local os_release="${ZOREN_OS_RELEASE:-/etc/os-release}"
+  [[ -r "$os_release" ]] || die "$os_release não encontrado: sistema não suportado."
 
   eval "$(
     # shellcheck disable=SC1091
-    . /etc/os-release
+    # shellcheck disable=SC1090
+    . "$os_release"
     printf 'OS_ID=%q OS_LIKE=%q OS_NAME=%q OS_VERSION=%q OS_CODENAME=%q OS_UBUNTU_CODENAME=%q OS_DEBIAN_CODENAME=%q' \
       "${ID:-}" "${ID_LIKE:-}" "${NAME:-}" "${VERSION_ID:-}" \
       "${VERSION_CODENAME:-}" "${UBUNTU_CODENAME:-}" "${DEBIAN_CODENAME:-}"

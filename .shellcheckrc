@@ -1,0 +1,3 @@
+# Usado por todos os ambientes (tests/run.sh quality).
+shell=bash
+external-sources=true

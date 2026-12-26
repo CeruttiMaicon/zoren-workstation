@@ -11,23 +11,19 @@ unset $(git rev-parse --local-env-vars)
 fail() {
   echo "✗ pre-push: $*" >&2; exit 1
 }
-FILES=(install.sh lib/*.sh modules/*.sh tests/*.sh scripts/*.sh)
 
-echo "▶ ShellCheck"
-if command -v shellcheck >/dev/null 2>&1; then
-  shellcheck -x -S warning "${FILES[@]}" || fail "ShellCheck"
-elif docker info >/dev/null 2>&1; then
-  docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:stable -x -S warning "${FILES[@]}" ||
-    fail "ShellCheck"
-else
-  fail "instale o shellcheck (ou o Docker)"
-fi
+echo "▶ Qualidade (sintaxe, ShellCheck, shfmt)"
+bash tests/run.sh quality >/tmp/zoren-pre-push.log 2>&1 || {
+  tail -40 /tmp/zoren-pre-push.log
+  fail "qualidade"
+}
 
 echo "▶ Testes"
-bash tests/run.sh >/tmp/zoren-pre-push.log 2>&1 || {
-  grep -E "✗|falhas" /tmp/zoren-pre-push.log
-  fail "testes"
-}
+bash tests/run.sh unit >/tmp/zoren-pre-push.log 2>&1 ||
+  {
+    grep -E "✗|falhas|^not ok|^#|FAIL" /tmp/zoren-pre-push.log | head -60
+    fail "testes"
+  }
 
 echo "▶ Simulação de todos os perfis"
 home="$(mktemp -d)"

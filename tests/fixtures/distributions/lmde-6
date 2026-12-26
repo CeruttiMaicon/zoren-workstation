@@ -1,0 +1,6 @@
+NAME="LMDE"
+ID=linuxmint
+ID_LIKE=debian
+VERSION_ID="6"
+VERSION_CODENAME=faye
+DEBIAN_CODENAME=bookworm

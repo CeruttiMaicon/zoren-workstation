@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: ShellCheck
-        run: sudo apt-get install -y shellcheck && shellcheck -x -S warning install.sh lib/*.sh modules/*.sh tests/*.sh scripts/*.sh
+      - name: Qualidade
+        run: bash tests/run.sh quality
       - name: Testes
-        run: bash tests/run.sh
+        run: bash tests/run.sh unit
       - name: Dry-run de todos os perfis
         run: |
           for p in laravel frontend devops gaming zoren-full; do
