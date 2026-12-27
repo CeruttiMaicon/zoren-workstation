@@ -107,9 +107,13 @@ docker build -q -t "$image" --build-arg "BASE=$image-raw" -f - "$ROOT/tests/dock
 $(sed -n '1,/^FROM/p' "$ROOT/tests/docker/Dockerfile.apt")
 RUN sed -i '/^deb cdrom:/d' /etc/apt/sources.list 2>/dev/null || true; rm -f /etc/apt/sources.list.d/*cdrom*; id tester 2>/dev/null || true
 $(sed -n '/^FROM/,$p' "$ROOT/tests/docker/Dockerfile.apt" | tail -n +2)
-RUN systemctl mask display-manager.service gdm.service sddm.service cosmic-greeter.service \
-  NetworkManager.service systemd-networkd.service systemd-resolved.service snapd.service snapd.socket \
-  apt-daily.timer apt-daily-upgrade.timer packagekit.service && systemctl set-default multi-user.target
+# Nas ISOs de desktop parte destas unidades já é um atalho em /etc, e o
+# "systemctl mask" se recusa a sobrescrever.
+RUN for unit in display-manager.service gdm.service sddm.service cosmic-greeter.service \\
+      NetworkManager.service systemd-networkd.service systemd-resolved.service snapd.service \\
+      snapd.socket apt-daily.timer apt-daily-upgrade.timer packagekit.service; do \\
+      ln -sfn /dev/null "/etc/systemd/system/\$unit"; done && \\
+    ln -sfn /lib/systemd/system/multi-user.target /etc/systemd/system/default.target
 DOCKERFILE
 
 container="$(docker run -d --privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock \
