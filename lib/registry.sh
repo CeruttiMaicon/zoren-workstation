@@ -32,9 +32,10 @@ module_register() {
 }
 
 # Ordem de exibição das categorias (as não listadas vêm depois, em ordem alfabética).
-# A ordem do menu é a ordem de instalação: Apps (com o Chrome e o login) vem antes
-# de Editores, que dependem dele.
-CATEGORY_ORDER=(Sistema Segurança Dev Shell Apps Editores Aparência Games Projetos IA)
+# A ordem do menu é a ordem de instalação. "Início" tem as contas (1Password e
+# Chrome, de que os outros logins dependem) e o Spotify, para já ouvir música
+# enquanto o resto instala.
+CATEGORY_ORDER=(Início Sistema Segurança Dev Shell Apps Editores Aparência Games Projetos IA)
 
 # Imprime os ids visíveis ordenados por categoria e depois por rótulo.
 modules_sorted() {

@@ -5,7 +5,7 @@
 # --- spotify ---------------------------------------------------------------
 # A Spotify já rotacionou a chave do repositório; importamos as duas
 # (a antiga é ignorada se a URL deixar de existir).
-module_register spotify label="Spotify" category="Apps" deps="base" cmd="spotify" \
+module_register spotify label="Spotify" category="Início" deps="base" cmd="spotify" \
   desc="Spotify (repositório oficial)"
 
 install_spotify() {

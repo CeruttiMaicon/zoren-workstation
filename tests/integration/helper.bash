@@ -4,6 +4,10 @@
   exit 1
 }
 
+# O PHP do php.new fica no HOME.
+export PATH="$HOME/.config/herd-lite/bin:$PATH"
+export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:"
+
 # Instala pelo caminho real do projeto.
 zoren() { bash "$HOME/zw/install.sh" -y "$@" 2>&1; }
 

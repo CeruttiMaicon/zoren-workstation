@@ -26,7 +26,7 @@ install.sh [opções]
 | `ZOREN_REPO` | `CeruttiMaicon/zoren-workstation` | Repositório usado pelo bootstrap |
 | `ZOREN_REF` | `main` | Branch ou tag baixada pelo bootstrap |
 | `ZOREN_NODE_VERSION` | `26.15.0` | Versão do Node instalada via nvm |
-| `ZOREN_PHP_VERSION` | *(da distro)* | Ex.: `8.4` → usa o PPA ondrej/php (Ubuntu) |
+| `ZOREN_PHP_VERSION` | `8.5` | Versão instalada pelo php.new (ex.: `8.4`) |
 | `ZOREN_PROJECTS_DIR` | `~/Projects` | Onde o módulo `zshmap` clona |
 | `ZOREN_GIT_NAME`, `ZOREN_GIT_EMAIL` | — | Usados pelo `git-signing` sem perguntar |
 | `ZOREN_CURSOR_DEB_URL` | endpoint oficial | Se o link do .deb do Cursor mudar |

@@ -28,7 +28,7 @@ features:
     details: "--dry-run mostra exatamente o que seria instalado, sem alterar nada na máquina."
   - icon: 🖥️
     title: Interface amigável
-    details: Menu Whiptail com perfis (Laravel, Frontend, DevOps, Gaming) ou seleção personalizada.
+    details: Menu Whiptail com perfis (Essencial, Gaming, Laravel, Projetos, Zoren Full) ou seleção personalizada.
 ---
 
 ## Instalação

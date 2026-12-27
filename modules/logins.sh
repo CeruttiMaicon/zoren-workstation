@@ -22,7 +22,7 @@ Depois clique em OK."
   run touch "$LOGIN_STATE/$1"
 }
 
-module_register spotify-login label="Spotify: login" category="Apps" parent="spotify" deps="chrome-login spotify" \
+module_register spotify-login label="Spotify: login" category="Início" parent="spotify" deps="chrome-login spotify" \
   desc="Abre o Spotify para você entrar na conta"
 installed_spotify_login() { [[ -f "$LOGIN_STATE/spotify" ]]; }
 install_spotify_login() { app_login spotify Spotify spotify; }

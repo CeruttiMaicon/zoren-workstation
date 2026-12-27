@@ -8,11 +8,9 @@ load helper
   [[ "$output" == *"▶ PHP"*"▶ Composer"* ]]
 }
 
-@test "PHP é a versão da distribuição, com as extensões" {
-  local candidate
-  candidate="$(LC_ALL=C apt-cache policy php-cli | awk '/Candidate:/ {print $2}')"
-  [ "$(dpkg-query -W -f='${Version}' php-cli)" = "$candidate" ]
-  php --version
+@test "PHP é o 8.5 do php.new, com as extensões" {
+  [ "$(command -v php)" = "$HOME/.config/herd-lite/bin/php" ]
+  php --version | grep -q "PHP 8.5"
   for ext in mbstring xml curl zip bcmath gd intl mysqli pgsql sqlite3; do
     php -m | grep -ix "$ext"
   done

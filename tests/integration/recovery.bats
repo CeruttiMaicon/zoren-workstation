@@ -2,28 +2,30 @@
 load helper
 
 @test "falha na instalação bloqueia o dependente e não os independentes" {
-  # apt-get falso, antes do verdadeiro no PATH do sudo, que recusa o PHP.
-  printf '#!/bin/sh\ncase "$*" in *php*) echo "falha simulada" >&2; exit 100;; esac\nexec /usr/bin/apt-get "$@"\n' |
-    sudo tee /usr/local/sbin/apt-get >/dev/null
-  sudo chmod +x /usr/local/sbin/apt-get
+  echo "127.0.0.1 php.new" | sudo tee -a /etc/hosts >/dev/null
   run zoren --modules composer,node
   echo "$output" | tail -30
   [ "$status" -ne 0 ]
   [[ "$output" == *"✗ PHP"* && "$output" == *"⊘ Composer"* && "$output" == *"✓ Node.js"* ]]
-  grep -q "falha simulada" "$HOME/.zoren-workstation/logs/install.log"
+}
+
+@test "corrigida a causa, a nova tentativa instala" {
+  sudo sh -c 'grep -v php.new /etc/hosts >/tmp/hosts; cat /tmp/hosts >/etc/hosts'
+  run zoren --modules composer
+  echo "$output" | tail -30
+  [ "$status" -eq 0 ]
+  composer --version
 }
 
 @test "download indisponível falha o Composer" {
-  sudo rm /usr/local/sbin/apt-get
+  # O php.new já traz o Composer: sem ele, o módulo baixa do site oficial.
+  rm "$HOME/.config/herd-lite/bin/composer"
   echo "127.0.0.1 getcomposer.org" | sudo tee -a /etc/hosts >/dev/null
   run zoren --modules composer
   echo "$output" | tail -30
   [ "$status" -ne 0 ]
-  [[ "$output" == *"✓ PHP"* && "$output" == *"✗ Composer"* ]]
+  [[ "$output" == *"✗ Composer"* ]]
   ! command -v composer
-}
-
-@test "corrigida a causa, a nova tentativa instala" {
   sudo sh -c 'grep -v getcomposer.org /etc/hosts >/tmp/hosts; cat /tmp/hosts >/etc/hosts'
   run zoren --modules composer
   [ "$status" -eq 0 ]
@@ -31,12 +33,14 @@ load helper
 }
 
 @test "instalação quebrada depois não passa como já instalada" {
-  printf '#!/bin/sh\nexit 1\n' | sudo tee /usr/local/bin/php >/dev/null
-  sudo chmod +x /usr/local/bin/php
+  local php="$HOME/.config/herd-lite/bin/php"
+  mv "$php" "$php.ok"
+  printf '#!/bin/sh\nexit 1\n' >"$php"
+  chmod +x "$php"
   run zoren --modules php
   [ "$status" -ne 0 ]
   [[ "$output" == *"já instalado, mas a validação falhou"* ]]
-  sudo rm /usr/local/bin/php
+  mv "$php.ok" "$php"
   run zoren --modules php
   [ "$status" -eq 0 ]
 }

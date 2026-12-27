@@ -6,9 +6,13 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 
 | ID | Módulo | Categoria | Requer | Descrição |
 |---|---|---|---|---|
+| `1password` | 1Password | Início | `base` | App desktop + 1Password CLI (op) |
+| `1password-ssh` | 1Password: agente SSH | Início | `1password`, `git` | Configura o agente SSH do 1Password e valida o acesso ao GitHub |
+| `chrome` | Google Chrome | Início | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
+| `chrome-login` | Google Chrome: login | Início | `chrome` | Abre o Chrome para entrar na conta Google e, depois, no GitHub |
+| `spotify` | Spotify | Início | `base` | Spotify (repositório oficial) |
+| `spotify-login` | Spotify: login | Início | `chrome-login`, `spotify` | Abre o Spotify para você entrar na conta |
 | `update` | Atualizar sistema | Sistema | `base` | apt update && apt full-upgrade |
-| `1password` | 1Password | Segurança | `base` | App desktop + 1Password CLI (op) |
-| `1password-ssh` | 1Password: agente SSH | Segurança | `1password`, `git` | Configura o agente SSH do 1Password e valida o acesso ao GitHub |
 | `bun` | Bun | Dev | `base` | Runtime e gerenciador de pacotes JavaScript |
 | `composer` | Composer | Dev | `php` | Gerenciador de dependências do PHP (instalador oficial, com checagem de hash) |
 | `docker` | Docker | Dev | `base` | Docker Engine, Buildx e Compose v2 |
@@ -16,7 +20,7 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `git-signing` | Git: assinatura 1Password | Dev | `git`, `1password-ssh` | Assina commits/tags com a chave SSH do 1Password |
 | `insomnia` | Insomnia | Dev | `base` | Cliente de API (.deb oficial, última versão) |
 | `node` | Node.js | Dev | `nvm` | Node.js 26.15.0 via nvm (altere com ZOREN_NODE_VERSION) |
-| `php` | PHP | Dev | `base` | PHP CLI + extensões comuns de Laravel |
+| `php` | PHP | Dev | `base` | PHP, Composer e o instalador do Laravel (php.new) |
 | `nvm` | nvm | Dev | `base` | Node Version Manager |
 | `pnpm` | pnpm | Dev | `base` | Gerenciador de pacotes rápido para Node |
 | `zsh` | ZSH | Shell | `base` | zsh, Oh My Zsh, autosuggestions e syntax-highlighting |
@@ -25,16 +29,12 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 | `btop` | btop | Shell | `base` | Monitor de processos e recursos no terminal |
 | `eza` | eza | Shell | `base` | ls moderno com ícones (aliases ls/ll/la/lt) |
 | `flameshot` | Flameshot | Apps | `base` | Capturas de tela com anotações |
-| `chrome` | Google Chrome | Apps | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
-| `chrome-login` | Google Chrome: login | Apps | `chrome` | Abre o Chrome para entrar na conta Google e, depois, no GitHub |
 | `inkscape` | Inkscape | Apps | `base` | Editor de gráficos vetoriais |
 | `obs` | OBS Studio | Apps | `base` | Gravação e transmissão de tela (PPA oficial no Ubuntu), com FFmpeg |
 | `obsidian` | Obsidian | Apps | `base` | Notas em Markdown (.deb oficial) |
 | `opendeck` | OpenDeck | Apps | `base` | Controle de Stream Deck (nekename/OpenDeck) |
 | `openlogi` | OpenLogi | Apps | `base` | Configuração de mouses e teclados Logitech (AprilNEA/OpenLogi) |
 | `openlogi-config` | OpenLogi: perfil do mouse | Apps | `openlogi`, `gnome-shortcuts` | Botões, DPI e menu de ações do MX Master 3S (configs/openlogi.toml) |
-| `spotify` | Spotify | Apps | `base` | Spotify (repositório oficial) |
-| `spotify-login` | Spotify: login | Apps | `chrome-login`, `spotify` | Abre o Spotify para você entrar na conta |
 | `tailscale` | Tailscale | Apps | `base` | VPN mesh (instalador oficial) |
 | `vlc` | VLC (completo) | Apps | `base` | Player de vídeo com codecs extras, como player padrão de vídeos |
 | `warp` | Warp Terminal | Apps | `base` | Terminal com IA (.deb oficial) |

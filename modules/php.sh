@@ -2,26 +2,34 @@
 # shellcheck shell=bash
 # Módulos php e composer.
 #
-# Por padrão usa o PHP da própria distro. Para uma versão específica
-# (ex.: 8.4) exporte ZOREN_PHP_VERSION=8.4 — o PPA ondrej/php é usado (Ubuntu).
+# O PHP vem do php.new (o instalador indicado pela documentação do Laravel), que
+# instala PHP, Composer e o comando "laravel" em ~/.config/herd-lite, sem sudo.
+# Outra versão: exporte ZOREN_PHP_VERSION=8.4.
+
+PHP_NEW_HOME="$HOME/.config/herd-lite/bin"
+
+# Deixa o PHP do php.new visível para os próximos passos desta instalação.
+use_php_new() {
+  [[ -x "$PHP_NEW_HOME/php" ]] || return 0
+  [[ ":$PATH:" == *":$PHP_NEW_HOME:"* ]] || export PATH="$PHP_NEW_HOME:$PATH"
+  export PHP_INI_SCAN_DIR="$PHP_NEW_HOME:${PHP_INI_SCAN_DIR:-}"
+}
+use_php_new
 
 module_register php label="PHP" category="Dev" deps="base" cmd="php" \
-  desc="PHP CLI + extensões comuns de Laravel"
-
-PHP_EXTENSIONS=(cli common mbstring xml curl zip bcmath gd intl mysql pgsql sqlite3)
+  desc="PHP, Composer e o instalador do Laravel (php.new)"
 
 install_php() {
-  local prefix="php" p pkgs=()
-  if [[ -n "${ZOREN_PHP_VERSION:-}" ]]; then
-    [[ "$DISTRO_BASE" == ubuntu ]] || {
-      log_error "ZOREN_PHP_VERSION só é suportado em base Ubuntu."; return 1
-    }
-    run_sudo add-apt-repository -y ppa:ondrej/php
-    pkg_update force
-    prefix="php${ZOREN_PHP_VERSION}"
-  fi
-  for p in "${PHP_EXTENSIONS[@]}"; do pkgs+=("${prefix}-${p}"); done
-  pkg_install "${pkgs[@]}"
+  # O script do php.new chama "clear", que apagaria a saída do instalador (e o
+  # derruba quando não há TERM), e exige a variável SHELL.
+  run_sh "clear() { :; }; export -f clear; export SHELL=\"\${SHELL:-/bin/bash}\"; curl -fsSL https://php.new/install/linux/${ZOREN_PHP_VERSION:-8.5} | bash"
+  shell_snippet php <<'EOF_SNIPPET'
+if [ -d "$HOME/.config/herd-lite/bin" ]; then
+  export PATH="$HOME/.config/herd-lite/bin:$PATH"
+  export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:${PHP_INI_SCAN_DIR:-}"
+fi
+EOF_SNIPPET
+  use_php_new
 }
 
 validate_php() { php -v >/dev/null && php -m | grep -i mbstring >/dev/null; }
@@ -44,7 +52,7 @@ install_composer() {
     log_error "Hash do instalador do Composer não confere — abortando por segurança."
     return 1
   fi
-  run_sudo php "$tmp/composer-setup.php" --quiet --install-dir=/usr/local/bin --filename=composer
+  run_sudo "$(command -v php)" "$tmp/composer-setup.php" --quiet --install-dir=/usr/local/bin --filename=composer
 }
 
 validate_composer() { composer --version >/dev/null; }

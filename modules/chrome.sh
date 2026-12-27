@@ -3,7 +3,7 @@
 # Módulos chrome e warp — apps instalados a partir de .deb oficiais.
 # `apt-get install ./arquivo.deb` substitui `dpkg -i` + `apt --fix-broken install`.
 
-module_register chrome label="Google Chrome" category="Apps" deps="base" cmd="google-chrome" \
+module_register chrome label="Google Chrome" category="Início" deps="base" cmd="google-chrome" \
   desc="Navegador (.deb oficial; adiciona o repositório de atualização)"
 
 install_chrome() {

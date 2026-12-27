@@ -266,6 +266,23 @@ out="$(XDG_CURRENT_DESKTOP=ubuntu:GNOME zoren --dry-run --modules gnome-clock)"
 grep -q "clock-show-seconds true" <<<"$out" && grep -q "clock-show-weekday true" <<<"$out" &&
   ok "relógio com dia e segundos" || bad "relógio do GNOME"
 
+echo "Começo da instalação e presets"
+out="$(zoren --dry-run --profile zoren-full)"
+[[ "$(grep -oE "▶ (Spotify: login|Atualizar sistema|Docker)$" <<<"$out" | head -1)" == "▶ Spotify: login" ]] &&
+  ok "Spotify antes das instalações demoradas" || bad "Spotify não veio no começo"
+out="$(bash -c '
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load; modules_sorted | head -6 | tr "\n" " "
+')"
+[[ "$out" == "1password 1password-ssh chrome chrome-login spotify spotify-login " ]] &&
+  ok "menu começa por contas e Spotify" || bad "começo do menu: $out"
+out="$(zoren --dry-run --profile projetos)"
+grep -q "start-projects.sh" <<<"$out" && ! grep -qE "▶ (Spotify|Google Chrome)" <<<"$out" &&
+  ok "preset Projetos só com o que os projetos precisam" || bad "preset Projetos"
+out="$(PATH=/usr/bin:/bin zoren --dry-run --force --modules php)"
+grep -q "php.new/install/linux/8.5" <<<"$out" && ok "PHP pelo php.new" || bad "PHP não usa o php.new"
+
 echo "Isolamento de falhas"
 out="$(HOME="$TMP_HOME" bash -c '
   set -uo pipefail

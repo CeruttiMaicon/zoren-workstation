@@ -14,7 +14,7 @@ curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -
 
 ## O que ele faz
 
-- **Menu Whiptail**: escolha um perfil (Laravel, Frontend, DevOps, Gaming, Zoren Full ou Personalizado) → ajuste o checklist → confira o resumo → confirme.
+- **Menu Whiptail**: escolha um perfil (Essencial, Gaming, Laravel, Projetos, Zoren Full ou Personalizado) → ajuste o checklist → confira o resumo → confirme.
 - **Dependências automáticas**: marcou Composer? O PHP entra sozinho.
 - **Falha isolada**: se o Cursor falhar, Docker e Node continuam. Módulos que dependem de um que falhou são marcados como bloqueados.
 - **Já instalado? Pula.** Cada módulo detecta o que já existe.
@@ -54,8 +54,8 @@ Opções completas e variáveis de ambiente: [`docs/guide/cli.md`](docs/guide/cl
 | Perfil | Módulos |
 |---|---|
 | `laravel` | docker, php, composer, node, bun, git, zsh, starship, cursor, chrome |
-| `frontend` | node, bun, git, cursor, chrome, vscode |
-| `devops` | docker, git, node, zsh, starship |
+| `essencial` | 1password, chrome, spotify (com logins), docker, git, nvm, node, zsh, starship, zshmap |
+| `projetos` | 1password, docker, git, nvm, node, pnpm, zsh, zshmap, projects, projects-start |
 | `gaming` | steam, chrome, discord, openrgb |
 | `zoren-full` | a lista de pós-formatação: 1Password + agente SSH, git signing, ZSH + ZshMap, apps, fontes, Docker, VS Code Sync, OpenDeck, OpenLogi, Obsidian o dock e os atalhos do GNOME, apps ao iniciar o perfil do OpenLogi, logins guiados e Ollama |
 

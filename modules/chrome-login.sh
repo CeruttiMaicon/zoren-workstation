@@ -4,7 +4,7 @@
 # Não entrar na conta não é falha: vira um passo manual no relatório, para não
 # bloquear quem depende dele (vscode-sync).
 
-module_register chrome-login label="Google Chrome: login" category="Apps" parent="chrome" deps="chrome" \
+module_register chrome-login label="Google Chrome: login" category="Início" parent="chrome" deps="chrome" \
   desc="Abre o Chrome para entrar na conta Google e, depois, no GitHub"
 
 CHROME_STATE="$HOME/.config/google-chrome/Local State"

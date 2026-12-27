@@ -73,7 +73,7 @@ Uso: install.sh [opções]
 Variáveis de ambiente úteis:
   ZOREN_REPO / ZOREN_REF   Repositório e branch/tag usados pelo bootstrap
   ZOREN_NODE_VERSION       Versão do Node (padrão ${ZOREN_NODE_VERSION:-26.15.0})
-  ZOREN_PHP_VERSION        Versão do PHP via PPA ondrej (padrão: a da distro)
+  ZOREN_PHP_VERSION        Versão do PHP instalada pelo php.new (padrão: 8.5)
   NO_COLOR=1               Desliga cores
 
 Exemplos:
