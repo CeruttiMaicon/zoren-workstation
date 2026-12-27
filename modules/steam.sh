@@ -32,5 +32,42 @@ validate_discord() { command_exists discord; }
 module_register openrgb label="OpenRGB" category="Games" deps="base" cmd="openrgb" \
   desc="Controle de iluminação RGB (inclui regras udev)"
 
-install_openrgb() { pkg_install openrgb; }
+# O Debian 13 não tem o pacote: lá vêm os .deb oficiais do projeto, com versão
+# fixa e hash conferido. O OpenRGB depende de um fork do hidapi, que vai junto.
+OPENRGB_RELEASES="https://codeberg.org/OpenRGB"
+OPENRGB_HIDAPI="$OPENRGB_RELEASES/hidapi-hotplug/releases/download/hidapi-hotplug-0.15.0"
+OPENRGB_DEBS=(
+  "4c12ad429aad50b6e38ff7a04be37268a2401b76884d4067f70ed9df37ebbd2d $OPENRGB_HIDAPI/libhidapi-hotplug-hidraw0_0.15.0-1_trixie_amd64.deb"
+  "ff4c563d396a80acd876454bf831af3e6578e4bd1d0b5b47990f75e6577450a6 $OPENRGB_HIDAPI/libhidapi-hotplug-libusb0_0.15.0-1_trixie_amd64.deb"
+  "45d1ecf6a5d7b8e309ec6edd45a5759eac4eff14101ed210a87b88d121747d25 $OPENRGB_RELEASES/OpenRGB/releases/download/release_1.1/openrgb_1.1_amd64_trixie_8e16de2.deb"
+)
+
+install_openrgb() {
+  if pkg_has_candidate openrgb; then
+    pkg_install openrgb
+    return
+  fi
+  [[ "$DISTRO_BASE" == debian && "$DISTRO_CODENAME" == trixie ]] || {
+    log_error "Sem pacote do OpenRGB para este sistema."
+    return 1
+  }
+  require_arch amd64 || return 1
+  local entry tmp files=()
+  if is_dry; then
+    for entry in "${OPENRGB_DEBS[@]}"; do log_dry "baixar ${entry#* }"; done
+    return 0
+  fi
+  tmp="$(mktemp -d "$RUN_DIR/openrgb.XXXXXX")"
+  # O apt lê o .deb como o usuário "_apt".
+  chmod 755 "$tmp"
+  for entry in "${OPENRGB_DEBS[@]}"; do
+    files+=("$tmp/${entry##*/}")
+    download "${entry#* }" "$tmp/${entry##*/}"
+    printf '%s  %s\n' "${entry%% *}" "$tmp/${entry##*/}" | sha256sum -c --quiet - || {
+      log_error "Hash de ${entry##*/} não confere — abortando por segurança."
+      return 1
+    }
+  done
+  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${files[@]}"
+}
 validate_openrgb() { command_exists openrgb; }
