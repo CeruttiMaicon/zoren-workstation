@@ -266,6 +266,32 @@ out="$(XDG_CURRENT_DESKTOP=ubuntu:GNOME zoren --dry-run --modules gnome-clock)"
 grep -q "clock-show-seconds true" <<<"$out" && grep -q "clock-show-weekday true" <<<"$out" &&
   ok "relógio com dia e segundos" || bad "relógio do GNOME"
 
+echo "Pacotes base por distribuição"
+mkdir -p "$TMP_HOME/nada"
+printf '#!/bin/sh\nexit 1\n' >"$TMP_HOME/nada/dpkg-query"
+chmod +x "$TMP_HOME/nada/dpkg-query"
+for d in ubuntu debian; do
+  printf 'ID=%s\nNAME=%s\nVERSION_ID=1\nVERSION_CODENAME=x\n' "$d" "$d" >"$TMP_HOME/os-$d"
+done
+out="$(PATH="$TMP_HOME/nada:$PATH" ZOREN_OS_RELEASE="$TMP_HOME/os-debian" zoren --dry-run --force --modules git)"
+grep -q "apt-get install -y .*gnupg" <<<"$out" && ! grep -q "software-properties-common" <<<"$out" &&
+  ok "Debian sem o pacote de PPA" || bad "pacotes base no Debian"
+out="$(PATH="$TMP_HOME/nada:$PATH" ZOREN_OS_RELEASE="$TMP_HOME/os-ubuntu" zoren --dry-run --force --modules git)"
+grep -q "software-properties-common" <<<"$out" && ok "Ubuntu com o pacote de PPA" || bad "pacotes base no Ubuntu"
+
+echo "Falhas dos projetos"
+printf 'ok\tsrp\t\nfalha\tcetti-back\tcontainers\n' >"$TMP_HOME/resultado.tsv"
+out="$(HOME="$TMP_HOME" bash -c '
+  set -uo pipefail
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE="$HOME/projetos.log"
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load
+  report_project_failures "$HOME/resultado.tsv"
+  cat "$LOG_FILE" "$RUN_DIR/notes"
+' 2>&1)"
+grep -q "cetti-back falhou em: containers" <<<"$out" && ! grep -q "Projeto srp" <<<"$out" &&
+  ok "o log diz qual projeto falhou e onde" || bad "falhas dos projetos: $out"
+
 echo "Começo da instalação e presets"
 for profile in zoren-full essencial; do
   out="$(zoren --dry-run --profile "$profile")"

@@ -33,11 +33,13 @@ export default defineConfig({
         ],
       },
       { text: 'Catálogo de módulos', items: [{ text: 'Todos os módulos', link: '/modules/' }] },
+      { text: 'Compatibilidade', items: [{ text: 'O que foi testado', link: '/compatibilidade' }] },
       {
         text: 'Desenvolvimento',
         items: [
           { text: 'Arquitetura', link: '/dev/architecture' },
           { text: 'Criar um módulo', link: '/dev/add-module' },
+          { text: 'Testes', link: '/dev/testes' },
         ],
       },
       {

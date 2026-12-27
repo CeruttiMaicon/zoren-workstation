@@ -1,5 +1,5 @@
-# Ubuntu descartável com systemd, para instalar de verdade pelo install.sh.
-ARG BASE=ubuntu:24.04
+# Ubuntu ou Debian descartável com systemd, para instalar de verdade pelo install.sh.
+ARG BASE=ubuntu:latest
 FROM ${BASE}
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update -qq \

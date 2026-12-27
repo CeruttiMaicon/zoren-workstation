@@ -140,7 +140,7 @@ MIT
 ## Testes
 
 ```bash
-tests/run.sh shellcheck   # ou: shfmt, quality, unit, dry-run, integration, all
+tests/run.sh shellcheck   # ou: shfmt, quality, unit, dry-run, integration, compatibility, all
 npm test                  # só os testes unitários
 ```
 
@@ -148,7 +148,8 @@ As ferramentas (ShellCheck, shfmt e Bats) são baixadas na primeira execução, 
 O `integration` pede Docker e instala de verdade: ferramentas de shell, PHP, Composer, Node e Docker, com reinstalação, falhas e recuperação.
 Cada arquivo de `tests/integration/` roda em um container novo (`tests/docker/run-tests.sh docker` roda só um).
 O teste do Docker usa um container **privilegiado**, porque precisa de `systemd`: ele tem acesso amplo ao computador enquanto roda.
-O `compatibility` ainda não foi implementado.
+O `compatibility` repete a instalação real no Ubuntu LTS, no Ubuntu mais novo e no Debian estável. O workflow **Compatibilidade**
+faz o mesmo em máquinas virtuais. Resultados em [compatibilidade](docs/compatibilidade.md); detalhes em [testes](docs/dev/testes.md).
 
 **Antes de cada push** o hook roda ShellCheck, shfmt, testes unitários e o dry-run dos perfis, sem instalar nada.
 O `npm install` liga o hook; sem ele, `scripts/setup-hooks.sh` (e `--remove` para desligar).

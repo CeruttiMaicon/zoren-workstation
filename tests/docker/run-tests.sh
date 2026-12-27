@@ -5,7 +5,7 @@
 #   tests/docker/run-tests.sh node docker  só esses
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-BASE="${ZOREN_TEST_BASE:-ubuntu:24.04}"
+BASE="${ZOREN_TEST_BASE:-ubuntu:latest}"
 IMAGE="zoren-test:${BASE//[:\/]/-}"
 docker info >/dev/null 2>&1 || {
   echo "Docker não disponível." >&2
@@ -15,7 +15,7 @@ bash "$ROOT/tests/bootstrap.sh" bats || exit 1
 BATS_VERSION="$(sed -n 's/^BATS_VERSION=//p' "$ROOT/tests/bootstrap.sh")"
 BATS_DIR="${ZOREN_TOOLS_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/zoren-workstation-tests}/bats-$BATS_VERSION"
 
-docker build -q --build-arg "BASE=$BASE" -t "$IMAGE" -f "$ROOT/tests/docker/Dockerfile.ubuntu" "$ROOT/tests/docker" >/dev/null ||
+docker build -q --build-arg "BASE=$BASE" -t "$IMAGE" -f "$ROOT/tests/docker/Dockerfile.apt" "$ROOT/tests/docker" >/dev/null ||
   exit 1
 
 container=""

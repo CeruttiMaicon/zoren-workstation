@@ -1,0 +1,16 @@
+distro	versao	arquitetura	nivel	modulo	resultado	data	projeto	erro
+Ubuntu	26.04	amd64	container	bun	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	eza	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	git	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	node	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	nvm	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	pnpm	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	starship	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	zsh	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	php	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	composer	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	nvm	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	node	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	pnpm	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	docker	passou	2026-12-27	1.0.0	
+Ubuntu	26.04	amd64	container	recuperação de falhas	passou	2026-12-27	1.0.0	

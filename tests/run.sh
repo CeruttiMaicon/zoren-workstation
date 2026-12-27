@@ -29,7 +29,7 @@ step() {
 
 scripts() {
   printf '%s\n' install.sh lib/*.sh modules/*.sh profiles/*.conf scripts/*.sh tests/*.sh tests/unit/*.sh tests/unit/*.bash \
-    tests/docker/*.sh tests/integration/*.bash
+    tests/docker/*.sh tests/vm/*.sh tests/integration/*.bash
 }
 
 syntax() {
@@ -100,11 +100,10 @@ integration() {
   step "Módulos prioritários (PHP, Composer, Node, Docker)" bash tests/docker/run-tests.sh
 }
 
-# Ainda não há testes: nunca pode aparecer como aprovado.
+# Matriz de distribuições em containers. Fica fora do "all" por repetir a
+# integração em cada distribuição.
 compatibility() {
-  echo
-  echo "compatibility: NÃO EXECUTADO (a matriz de distribuições ainda não foi implementada)" >&2
-  return 2
+  step "Matriz de distribuições (containers)" bash tests/matrix.sh
 }
 
 case "${1:-unit}" in
@@ -114,16 +113,13 @@ case "${1:-unit}" in
   dry-run) dry_run ;;
   unit) unit || FAILED+=(unit) ;;
   integration) integration ;;
-  compatibility)
-    compatibility
-    exit 2
-    ;;
+  compatibility) compatibility ;;
   all)
     quality
     unit
     dry_run
     integration
-    compatibility
+    printf '\ncompatibility: NÃO EXECUTADO aqui (rode: tests/run.sh compatibility)\n'
     ;;
   *)
     echo "Uso: tests/run.sh [quality|shellcheck|shfmt|unit|dry-run|integration|compatibility|all]" >&2
