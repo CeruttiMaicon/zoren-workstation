@@ -17,7 +17,7 @@
 # shellcheck disable=SC2034  # FORCE, VERBOSE, RUN_STARTED... são lidas pelas libs carregadas via source
 set -uo pipefail
 
-ZOREN_VERSION="0.1.0"
+ZOREN_VERSION="1.0.0"
 ZOREN_REPO="${ZOREN_REPO:-CeruttiMaicon/zoren-workstation}" # dono/repositório no GitHub
 ZOREN_REF="${ZOREN_REF:-main}"                              # branch ou tag
 ZOREN_HOME="${ZOREN_HOME:-$HOME/.zoren-workstation}"
