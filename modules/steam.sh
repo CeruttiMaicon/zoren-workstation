@@ -32,22 +32,45 @@ validate_discord() { command_exists discord; }
 module_register openrgb label="OpenRGB" category="Games" deps="base" cmd="openrgb" \
   desc="Controle de iluminação RGB (inclui regras udev)"
 
-# O Debian 13 não tem o pacote: lá vêm os .deb oficiais do projeto, com versão
-# fixa e hash conferido. O OpenRGB depende de um fork do hidapi, que vai junto.
+# O Debian 13 e a base Ubuntu 24.04 (Zorin) não têm o pacote: lá vêm os .deb
+# oficiais do projeto, com versão fixa e hash conferido. O OpenRGB depende de um
+# fork do hidapi, que vai junto.
 OPENRGB_RELEASES="https://codeberg.org/OpenRGB"
-OPENRGB_HIDAPI="$OPENRGB_RELEASES/hidapi-hotplug/releases/download/hidapi-hotplug-0.15.0"
-OPENRGB_DEBS=(
-  "4c12ad429aad50b6e38ff7a04be37268a2401b76884d4067f70ed9df37ebbd2d $OPENRGB_HIDAPI/libhidapi-hotplug-hidraw0_0.15.0-1_trixie_amd64.deb"
-  "ff4c563d396a80acd876454bf831af3e6578e4bd1d0b5b47990f75e6577450a6 $OPENRGB_HIDAPI/libhidapi-hotplug-libusb0_0.15.0-1_trixie_amd64.deb"
-  "45d1ecf6a5d7b8e309ec6edd45a5759eac4eff14101ed210a87b88d121747d25 $OPENRGB_RELEASES/OpenRGB/releases/download/release_1.1/openrgb_1.1_amd64_trixie_8e16de2.deb"
-)
+
+# Preenche OPENRGB_DEBS ("hash url") para o sistema atual.
+openrgb_debs() {
+  local build hidraw libusb app
+  local hidapi="$OPENRGB_RELEASES/hidapi-hotplug/releases/download/hidapi-hotplug-0.15.0"
+  case "$DISTRO_BASE:$DISTRO_CODENAME" in
+    debian:trixie)
+      build=trixie
+      hidraw=4c12ad429aad50b6e38ff7a04be37268a2401b76884d4067f70ed9df37ebbd2d
+      libusb=ff4c563d396a80acd876454bf831af3e6578e4bd1d0b5b47990f75e6577450a6
+      app=45d1ecf6a5d7b8e309ec6edd45a5759eac4eff14101ed210a87b88d121747d25
+      ;;
+    ubuntu:noble)
+      # O pacote feito para o Debian 12 instala na base 24.04.
+      build=bookworm
+      hidraw=d0de851e65fac5943fb64a65f6098d3087fec164fbdfcdf9705a3aeee7205ebd
+      libusb=bbb50b314332b9f47fb91f630725e0005fb4338daef9426240d9c273f7f96dac
+      app=c97c28deb7e5ed3336f5483ce1e4b708326165d1a0655d53c6d9941301617417
+      ;;
+    *) return 1 ;;
+  esac
+  OPENRGB_DEBS=(
+    "$hidraw $hidapi/libhidapi-hotplug-hidraw0_0.15.0-1_${build}_amd64.deb"
+    "$libusb $hidapi/libhidapi-hotplug-libusb0_0.15.0-1_${build}_amd64.deb"
+    "$app $OPENRGB_RELEASES/OpenRGB/releases/download/release_1.1/openrgb_1.1_amd64_${build}_8e16de2.deb"
+  )
+}
 
 install_openrgb() {
   if pkg_has_candidate openrgb; then
     pkg_install openrgb
     return
   fi
-  [[ "$DISTRO_BASE" == debian && "$DISTRO_CODENAME" == trixie ]] || {
+  local OPENRGB_DEBS=()
+  openrgb_debs || {
     log_error "Sem pacote do OpenRGB para este sistema."
     return 1
   }
@@ -70,4 +93,5 @@ install_openrgb() {
   done
   run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${files[@]}"
 }
+
 validate_openrgb() { command_exists openrgb; }

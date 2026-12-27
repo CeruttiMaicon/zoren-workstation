@@ -107,11 +107,16 @@ docker build -q -t "$image" --build-arg "BASE=$image-raw" -f - "$ROOT/tests/dock
 $(sed -n '1,/^FROM/p' "$ROOT/tests/docker/Dockerfile.apt")
 RUN sed -i '/^deb cdrom:/d' /etc/apt/sources.list 2>/dev/null || true; rm -f /etc/apt/sources.list.d/*cdrom*; id tester 2>/dev/null || true
 $(sed -n '/^FROM/,$p' "$ROOT/tests/docker/Dockerfile.apt" | tail -n +2)
+# Sem o udevd (mascarado acima), recarregar regras falha e deixa quebrados os
+# pacotes que fazem isso ao instalar. No teste, esses dois comandos não fazem nada.
+RUN dpkg-divert --rename --divert /usr/bin/udevadm.real /usr/bin/udevadm && \\
+    printf '%s\\n' '#!/bin/sh' 'case \$1 in control | trigger) exit 0 ;; esac' \\
+      'exec /usr/bin/udevadm.real "\$@"' >/usr/bin/udevadm && chmod +x /usr/bin/udevadm
 # Nas ISOs de desktop parte destas unidades já é um atalho em /etc, e o
 # "systemctl mask" se recusa a sobrescrever.
 RUN for unit in display-manager.service gdm.service sddm.service cosmic-greeter.service \\
       NetworkManager.service systemd-networkd.service systemd-resolved.service snapd.service \\
-      snapd.socket apt-daily.timer apt-daily-upgrade.timer packagekit.service; do \\
+      snapd.socket apt-daily.timer apt-daily-upgrade.timer; do \\
       ln -sfn /dev/null "/etc/systemd/system/\$unit"; done && \\
     ln -sfn /lib/systemd/system/multi-user.target /etc/systemd/system/default.target
 DOCKERFILE
