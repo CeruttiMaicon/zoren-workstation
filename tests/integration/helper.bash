@@ -4,12 +4,14 @@
   exit 1
 }
 
-# O PHP do php.new fica no HOME.
+# O PHP do php.new fica no HOME. Os testes o enxergam como um terminal novo, mas o
+# instalador roda sem isso, como na primeira execução de verdade.
+CLEAN_PATH="${PATH//"$HOME/.config/herd-lite/bin:"/}"
 export PATH="$HOME/.config/herd-lite/bin:$PATH"
 export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:"
 
 # Instala pelo caminho real do projeto.
-zoren() { bash "$HOME/zw/install.sh" -y "$@" 2>&1; }
+zoren() { env -u PHP_INI_SCAN_DIR PATH="$CLEAN_PATH" bash "$HOME/zw/install.sh" -y "$@" 2>&1; }
 
 # Fotografia do que uma segunda execução não pode mudar.
 state() {

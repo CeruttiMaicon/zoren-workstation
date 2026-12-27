@@ -4,6 +4,8 @@ Provisiona uma workstation Linux logo após uma instalação limpa — **Ubuntu,
 
 ```bash
 curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
+# ou, sem curl:
+wget -qO- https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 # ou
 bash <(curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh)
 # só simular, sem alterar nada:

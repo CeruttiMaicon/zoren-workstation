@@ -3,6 +3,7 @@
 #
 #   curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 #   curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --dry-run
+#   wget -qO- https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 #   ./install.sh --help
 #
 # Este arquivo serve a dois papéis:
@@ -25,9 +26,14 @@ ZOREN_HOME="${ZOREN_HOME:-$HOME/.zoren-workstation}"
 # 1. Bootstrap (execução remota)
 # ---------------------------------------------------------------------------
 bootstrap() {
-  command -v curl >/dev/null 2>&1 || {
-    echo "✗ curl é necessário: sudo apt install curl" >&2; exit 1
-  }
+  local fetch
+  if command -v curl >/dev/null 2>&1; then
+    fetch=(curl -fsSL --retry 3)
+  elif command -v wget >/dev/null 2>&1; then
+    fetch=(wget -qO- --tries=3)
+  else
+    echo "✗ curl ou wget é necessário: sudo apt install curl" >&2; exit 1
+  fi
   command -v tar >/dev/null 2>&1 || {
     echo "✗ tar é necessário." >&2; exit 1
   }
@@ -35,7 +41,7 @@ bootstrap() {
   local src="$ZOREN_HOME/src" url="https://codeload.github.com/${ZOREN_REPO}/tar.gz/${ZOREN_REF}"
   echo "→ Baixando Zoren Workstation (${ZOREN_REPO}@${ZOREN_REF})..."
   rm -rf "$src" && mkdir -p "$src"
-  curl -fsSL --retry 3 "$url" </dev/null | tar -xz --strip-components=1 -C "$src" ||
+  "${fetch[@]}" "$url" </dev/null | tar -xz --strip-components=1 -C "$src" ||
     {
       echo "✗ Falha ao baixar $url" >&2; exit 1
     }

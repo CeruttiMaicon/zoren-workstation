@@ -5,7 +5,7 @@ Um perfil é só uma lista de módulos pré-marcados. Você ainda pode ajustar n
 | Perfil (`--profile`) | Módulos |
 |---|---|
 | `laravel` — Laravel | docker, php, composer, node, bun, git, zsh, starship, cursor, chrome |
-| `essencial` — Essencial | 1Password + SSH, Chrome, Spotify (com logins), Docker, Git, nvm, Node, ZSH, Starship, ZshMap + extras |
+| `essencial` — Essencial | 1Password + SSH, Chrome e Spotify (com logins), Docker, Git, nvm, Node, ZSH, Starship, ZshMap + extras |
 | `projetos` — Projetos | 1Password + SSH, Docker, Git, nvm, Node, pnpm, ZSH, ZshMap, clonar e configurar os projetos |
 | `gaming` — Gaming | steam, chrome, discord, openrgb |
 | `zoren-full` — Pós-formatação completa | tudo da lista pessoal: 1Password + SSH, zsh + ZshMap, apps, fontes, Docker, VS Code Sync, OpenDeck, OpenLogi, Obsidian o dock e os atalhos do GNOME, apps ao iniciar o perfil do OpenLogi, logins guiados e Ollama |

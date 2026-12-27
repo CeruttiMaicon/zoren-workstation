@@ -8,13 +8,11 @@
 
 PHP_NEW_HOME="$HOME/.config/herd-lite/bin"
 
-# Deixa o PHP do php.new visível para os próximos passos desta instalação.
-use_php_new() {
-  [[ -x "$PHP_NEW_HOME/php" ]] || return 0
-  [[ ":$PATH:" == *":$PHP_NEW_HOME:"* ]] || export PATH="$PHP_NEW_HOME:$PATH"
-  export PHP_INI_SCAN_DIR="$PHP_NEW_HOME:${PHP_INI_SCAN_DIR:-}"
-}
-use_php_new
+# O PATH é ajustado aqui, no processo principal, mesmo antes de o PHP existir:
+# cada instalação e validação roda em um subshell, e o que se exporta lá dentro
+# não chega aos passos seguintes.
+export PATH="$PHP_NEW_HOME:$PATH"
+export PHP_INI_SCAN_DIR="$PHP_NEW_HOME:${PHP_INI_SCAN_DIR:-}"
 
 module_register php label="PHP" category="Dev" deps="base" cmd="php" \
   desc="PHP, Composer e o instalador do Laravel (php.new)"
@@ -29,7 +27,6 @@ if [ -d "$HOME/.config/herd-lite/bin" ]; then
   export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:${PHP_INI_SCAN_DIR:-}"
 fi
 EOF_SNIPPET
-  use_php_new
 }
 
 validate_php() { php -v >/dev/null && php -m | grep -i mbstring >/dev/null; }

@@ -33,12 +33,30 @@ features:
 
 ## Instalação
 
-```bash
+Precisa do `curl` ou do `wget`. O Ubuntu recém-instalado costuma não trazer o `curl`: instale com `sudo apt install curl` ou use a opção `wget`.
+
+::: code-group
+
+```bash [curl]
 curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 ```
 
+```bash [wget]
+wget -qO- https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
+```
+
+:::
+
 Quer só ver o que aconteceria?
 
-```bash
+::: code-group
+
+```bash [curl]
 curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --dry-run
 ```
+
+```bash [wget]
+wget -qO- https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash -s -- --dry-run
+```
+
+:::

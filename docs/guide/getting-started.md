@@ -4,14 +4,18 @@
 
 - Ubuntu, Kubuntu, Linux Mint, Pop!_OS ou Debian (família apt)
 - Usuário comum com `sudo` — **não rode como root**
-- Internet e `curl` (`sudo apt install curl`, se for uma instalação mínima)
+- Internet e `curl` ou `wget`. O Ubuntu recém-instalado costuma não trazer o `curl`: instale com `sudo apt install curl` ou use o `wget`
 
 ## Instalar
 
 ::: code-group
 
-```bash [curl | bash]
+```bash [curl]
 curl -fsSL https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
+```
+
+```bash [wget]
+wget -qO- https://ceruttimaicon.js.org/zoren-workstation/install.sh | bash
 ```
 
 ```bash [process substitution]

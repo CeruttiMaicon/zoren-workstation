@@ -2,7 +2,7 @@
 # shellcheck shell=bash
 # Módulos 1Password: app + CLI, e o agente SSH (com verificação real no GitHub).
 
-module_register 1password label="1Password" category="Início" deps="base" cmd="1password" \
+module_register 1password label="1Password" category="Contas" deps="base" cmd="1password" \
   desc="App desktop + 1Password CLI (op)"
 
 install_1password() {
@@ -27,7 +27,7 @@ validate_1password() {
 }
 
 # --- 1password-ssh ---------------------------------------------------------
-module_register 1password-ssh label="1Password: agente SSH" category="Início" parent="1password" \
+module_register 1password-ssh label="1Password: agente SSH" category="Contas" parent="1password" \
   deps="1password git" \
   desc="Configura o agente SSH do 1Password e valida o acesso ao GitHub"
 

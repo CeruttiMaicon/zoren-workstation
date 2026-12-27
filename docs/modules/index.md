@@ -6,8 +6,8 @@ Use o **ID** em `--modules`. A coluna *Requer* mostra dependências que entram a
 
 | ID | Módulo | Categoria | Requer | Descrição |
 |---|---|---|---|---|
-| `1password` | 1Password | Início | `base` | App desktop + 1Password CLI (op) |
-| `1password-ssh` | 1Password: agente SSH | Início | `1password`, `git` | Configura o agente SSH do 1Password e valida o acesso ao GitHub |
+| `1password` | 1Password | Contas | `base` | App desktop + 1Password CLI (op) |
+| `1password-ssh` | 1Password: agente SSH | Contas | `1password`, `git` | Configura o agente SSH do 1Password e valida o acesso ao GitHub |
 | `chrome` | Google Chrome | Início | `base` | Navegador (.deb oficial; adiciona o repositório de atualização) |
 | `chrome-login` | Google Chrome: login | Início | `chrome` | Abre o Chrome para entrar na conta Google e, depois, no GitHub |
 | `spotify` | Spotify | Início | `base` | Spotify (repositório oficial) |

@@ -267,16 +267,18 @@ grep -q "clock-show-seconds true" <<<"$out" && grep -q "clock-show-weekday true"
   ok "relógio com dia e segundos" || bad "relógio do GNOME"
 
 echo "Começo da instalação e presets"
-out="$(zoren --dry-run --profile zoren-full)"
-[[ "$(grep -oE "▶ (Spotify: login|Atualizar sistema|Docker)$" <<<"$out" | head -1)" == "▶ Spotify: login" ]] &&
-  ok "Spotify antes das instalações demoradas" || bad "Spotify não veio no começo"
+for profile in zoren-full essencial; do
+  out="$(zoren --dry-run --profile "$profile")"
+  [[ "$(grep "▶" <<<"$out" | head -8 | tr '\n' ' ')" == "▶ Pacotes base ▶ 1Password ▶ Git ▶ 1Password: agente SSH ▶ Google Chrome ▶ Google Chrome: login ▶ Spotify ▶ Spotify: login " ]] &&
+    ok "1Password, navegador e Spotify primeiro no $profile" || bad "ordem do $profile"
+done
 out="$(bash -c '
   ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
   for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
-  modules_load; modules_sorted | head -6 | tr "\n" " "
+  modules_load; resolve_order $(modules_sorted | head -6) | head -8 | tr "\n" " "
 ')"
-[[ "$out" == "1password 1password-ssh chrome chrome-login spotify spotify-login " ]] &&
-  ok "menu começa por contas e Spotify" || bad "começo do menu: $out"
+[[ "$out" == "base 1password git 1password-ssh chrome chrome-login spotify spotify-login " ]] &&
+  ok "o menu segue a mesma ordem" || bad "começo do menu: $out"
 out="$(zoren --dry-run --profile projetos)"
 grep -q "start-projects.sh" <<<"$out" && ! grep -qE "▶ (Spotify|Google Chrome)" <<<"$out" &&
   ok "preset Projetos só com o que os projetos precisam" || bad "preset Projetos"
