@@ -18,7 +18,7 @@ installed_nvm() { [[ -s "$NVM_DIR/nvm.sh" ]]; }
 
 install_nvm() {
   # PROFILE=/dev/null: o instalador não mexe nos rc files; o snippet abaixo faz isso.
-  run_sh "curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh | PROFILE=/dev/null bash"
+  run_sh "curl -fsSL --retry 3 --retry-delay 5 https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh | PROFILE=/dev/null bash"
   shell_snippet nvm <<'EOF'
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"

@@ -147,9 +147,12 @@ docker exec "$container" chown -R tester: /home/tester/zw
 desktop=GNOME
 [[ $name == Kubuntu ]] && desktop=KDE
 [[ $name == "Pop!_OS" ]] && desktop=COSMIC
+# O "docker exec" não passa pelo login: sem isto faltaria o /usr/games (Steam),
+# que toda sessão de desktop tem no PATH.
+path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
 guest() {
   docker exec -u tester -w /home/tester/zw -e HOME=/home/tester -e USER=tester -e SHELL=/bin/bash \
-    -e NO_COLOR=1 -e "XDG_CURRENT_DESKTOP=$desktop" "$container" "$@"
+    -e NO_COLOR=1 -e "PATH=$path" -e "XDG_CURRENT_DESKTOP=$desktop" "$container" "$@"
 }
 modules="${ZOREN_ISO_MODULES:-$HEADLESS_MODULES$extra}"
 
