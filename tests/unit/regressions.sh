@@ -239,6 +239,29 @@ out="$(bash -c '
 ')"
 [[ "$out" == "ollama ollama-"* ]] && ok "Ollama vem antes dos modelos" || bad "ordem da IA: $out"
 
+out="$(bash -c '
+  ZOREN_ROOT="'"$ROOT"'"; RUN_DIR=$(mktemp -d); LOG_FILE=/dev/null
+  for f in logger helpers system ui registry; do source "$ZOREN_ROOT/lib/$f.sh"; done
+  modules_load
+  declare -A seen=(); prev=""
+  for id in $(modules_sorted); do
+    parent="${MOD_PARENT[$id]:-}"
+    [[ "$id" == *-login || "$id" == vscode-sync ]] && [[ -z "$parent" ]] && echo "$id: login sem programa"
+    if [[ -n "$parent" ]]; then
+      # logo abaixo do programa, ou de um irmão
+      [[ "$prev" == "$parent" || "${MOD_PARENT[$prev]:-}" == "$parent" ]] || echo "$id: longe de $parent"
+      [[ " ${MOD_DEPS[$id]} " == *" $parent "* ]] || echo "$id: não depende de $parent"
+    fi
+    if [[ "$id" == *-login || "$id" == vscode-sync ]]; then
+      for dep in ${MOD_DEPS[$id]}; do
+        [[ -n "${seen[$dep]:-}" ]] || echo "$id: listado antes de $dep"
+      done
+    fi
+    seen[$id]=1; prev=$id
+  done
+')"
+[[ -z "$out" ]] && ok "logins como subitem, depois do programa" || bad "ordem dos logins: $out"
+
 out="$(XDG_CURRENT_DESKTOP=ubuntu:GNOME zoren --dry-run --modules gnome-clock)"
 grep -q "clock-show-seconds true" <<<"$out" && grep -q "clock-show-weekday true" <<<"$out" &&
   ok "relógio com dia e segundos" || bad "relógio do GNOME"

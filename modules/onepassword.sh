@@ -27,7 +27,7 @@ validate_1password() {
 }
 
 # --- 1password-ssh ---------------------------------------------------------
-module_register 1password-ssh label="1Password: agente SSH" category="Segurança" \
+module_register 1password-ssh label="1Password: agente SSH" category="Segurança" parent="1password" \
   deps="1password git" \
   desc="Configura o agente SSH do 1Password e valida o acesso ao GitHub"
 

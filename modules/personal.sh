@@ -44,7 +44,7 @@ install_projects() {
 validate_projects() { true; }
 
 # --- projects-start --------------------------------------------------------
-module_register projects-start label="Configurar os projetos (start)" category="Projetos" \
+module_register projects-start label="Configurar os projetos (start)" category="Projetos" parent="projects" \
   deps="projects docker nvm pnpm" \
   desc="Roda o start de cada projeto (workstation/start-projects.sh dos extras)"
 

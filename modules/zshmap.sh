@@ -3,7 +3,7 @@
 # Módulo zshmap — clona zsh-map e zshmap-extras em ~/Projects e prepara o ~/.zshmap.yml.
 # Os repositórios são clonados via SSH (agente do 1Password); se falhar, tenta HTTPS.
 
-module_register zshmap label="ZshMap + extras" category="Shell" deps="git zsh 1password-ssh" \
+module_register zshmap label="ZshMap + extras" category="Shell" parent="zsh" deps="git zsh 1password-ssh" \
   desc="Clona zsh-map e zshmap-extras em ~/Projects e cria ~/.zshmap.yml e gera o ~/.zprofile-auto"
 
 PROJECTS_DIR="${ZOREN_PROJECTS_DIR:-$HOME/Projects}"

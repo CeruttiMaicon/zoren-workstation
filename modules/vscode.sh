@@ -16,7 +16,7 @@ validate_vscode() { code --version >/dev/null; }
 # --- vscode-sync -----------------------------------------------------------
 # O login é interativo: o script abre o VS Code e espera você ligar o
 # Settings Sync, que traz extensões, atalhos e configurações.
-module_register vscode-sync label="VS Code: Settings Sync" category="Editores" deps="vscode chrome-login" \
+module_register vscode-sync label="VS Code: Settings Sync" category="Editores" parent="vscode" deps="vscode chrome-login" \
   desc="Abre o VS Code para entrar na conta e baixar suas configurações"
 
 VSCODE_SYNC_DIR="$HOME/.config/Code/User/sync"

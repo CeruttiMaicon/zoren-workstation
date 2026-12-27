@@ -4,7 +4,7 @@
 # Item opcional: nenhum outro módulo depende dele.
 # Versões e hashes iguais aos do catálogo do próprio Orca.
 
-module_register orca-voice label="Orca: voz (Whisper, 890MB)" category="Editores" deps="orca" \
+module_register orca-voice label="Orca: voz (Whisper, 890MB)" category="Editores" parent="orca" deps="orca" \
   desc="Modelo de ditado Whisper Large v3 Turbo, em português (opcional)"
 
 ORCA_DIR="$HOME/.config/orca"

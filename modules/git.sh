@@ -15,7 +15,7 @@ validate_git() {
 }
 
 # --- git-signing: commits assinados com a chave SSH do 1Password -----------
-module_register git-signing label="Git: assinatura 1Password" category="Dev" \
+module_register git-signing label="Git: assinatura 1Password" category="Dev" parent="git" \
   deps="git 1password-ssh" \
   desc="Assina commits/tags com a chave SSH do 1Password"
 

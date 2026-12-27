@@ -2,7 +2,7 @@
 # shellcheck shell=bash
 # Módulos starship e eza.
 
-module_register starship label="Starship" category="Shell" deps="zsh" cmd="starship" \
+module_register starship label="Starship" category="Shell" parent="zsh" deps="zsh" cmd="starship" \
   desc="Prompt rápido e configurável (config versionada no zshmap-extras, se existir)"
 
 STARSHIP_DEST="$HOME/.config/starship.toml"

@@ -167,7 +167,7 @@ validate_autostart() {
 }
 
 # --- openlogi-config -------------------------------------------------------
-module_register openlogi-config label="OpenLogi: perfil do mouse" category="Aparência" deps="openlogi gnome-shortcuts" \
+module_register openlogi-config label="OpenLogi: perfil do mouse" category="Apps" parent="openlogi" deps="openlogi gnome-shortcuts" \
   desc="Botões, DPI e menu de ações do MX Master 3S (configs/openlogi.toml)"
 
 OPENLOGI_CONFIG="$HOME/.config/openlogi/config.toml"
