@@ -9,8 +9,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=tests/report.sh
 source "$ROOT/tests/report.sh"
 
-# Módulos que não dependem de tela. Logins, dock, atalhos e KDE ficam de fora.
-MODULES="${ZOREN_VM_MODULES:-update,git,docker,zsh,starship,eza,btop,nvm,node,pnpm,bun,php,composer,chrome,spotify,1password,warp,insomnia,obsidian,discord,vscode,cursor,flameshot,inkscape,obs,vlc,tailscale,claude,kiro,orca,opendeck,openlogi,openrgb,steam,ollama,fonts,firacode}"
+MODULES="${ZOREN_VM_MODULES:-$HEADLESS_MODULES}"
 
 id="${1:-}"
 case $id in

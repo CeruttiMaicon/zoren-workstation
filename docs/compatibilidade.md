@@ -4,7 +4,8 @@ Gerado por `scripts/gen-compat-doc.sh` a partir das execuções reais dos testes
 
 - **container**: módulos de terminal em um container descartável (`tests/matrix.sh`).
 - **vm**: máquina virtual com systemd, a partir da imagem oficial da distribuição (`tests/vm/run-vm.sh`).
-- Logins, dock, atalhos e KDE precisam de tela e **não são testados**.
+- **iso**: o sistema de arquivos da ISO oficial de desktop, em um container com systemd (`tests/iso/run-iso.sh`). Não passa pelo assistente de instalação da distro.
+- Logins, dock e atalhos precisam de tela e **não são testados**.
 
 ## Resumo
 
@@ -19,8 +20,6 @@ Gerado por `scripts/gen-compat-doc.sh` a partir das execuções reais dos testes
 | Kubuntu | não testado | | | | | |
 | Zorin OS | não testado | | | | | |
 | Pop!_OS | não testado | | | | | |
-
-Kubuntu, Zorin OS e Pop!_OS são alvos do projeto, mas não têm imagem oficial para os testes automáticos.
 
 ## Detalhes
 

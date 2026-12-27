@@ -3,6 +3,12 @@
 name: Compatibilidade
 on:
   workflow_dispatch:
+    inputs:
+      alvo:
+        description: O que rodar
+        type: choice
+        options: [tudo, vm, iso]
+        default: tudo
   release:
     types: [published]
   schedule:
@@ -11,6 +17,7 @@ permissions:
   contents: read
 jobs:
   vm:
+    if: inputs.alvo != 'iso'
     strategy:
       fail-fast: false
       matrix:
@@ -41,3 +48,34 @@ jobs:
         with:
           name: compatibilidade-${{ matrix.distro }}
           path: docs/compat/${{ matrix.distro }}-vm.*
+  iso:
+    if: inputs.alvo != 'vm'
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [kubuntu-lts, kubuntu, zorin, pop]
+    name: ISO ${{ matrix.distro }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - name: Liberar espaço e instalar ferramentas
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker system prune -af >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xorriso distro-info distro-info-data
+          df -h /
+      - name: Instalar sobre o sistema da ISO
+        run: bash tests/iso/run-iso.sh ${{ matrix.distro }}
+      - name: Resumo
+        if: always()
+        run: |
+          [[ -f docs/compatibilidade.md ]] && sed -n '/## Detalhes/,$p' docs/compatibilidade.md |
+            grep -E 'Distribuição|---|\| iso \|' >>"$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: compatibilidade-${{ matrix.distro }}
+          path: docs/compat/${{ matrix.distro }}-iso.*

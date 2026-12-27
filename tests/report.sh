@@ -3,6 +3,10 @@
 # Relatório de compatibilidade: um arquivo TSV por distribuição e nível em
 # docs/compat/. Usado por tests/matrix.sh e tests/vm/run-vm.sh.
 
+# Módulos que não dependem de tela. Logins, dock e atalhos ficam de fora.
+# shellcheck disable=SC2034  # usada por quem carrega este arquivo
+HEADLESS_MODULES="update,git,docker,zsh,starship,eza,btop,nvm,node,pnpm,bun,php,composer,chrome,spotify,1password,warp,insomnia,obsidian,discord,vscode,cursor,flameshot,inkscape,obs,vlc,tailscale,claude,kiro,orca,opendeck,openlogi,openrgb,steam,ollama,fonts,firacode"
+
 REPORT_HEADER=$'distro\tversao\tarquitetura\tnivel\tmodulo\tresultado\tdata\tprojeto\terro'
 
 # report_start <arquivo>

@@ -16,6 +16,9 @@ O pre-push é ativado com `scripts/setup-hooks.sh`.
 Os dois níveis gravam um relatório por módulo em `docs/compat/*.tsv`, e
 `scripts/gen-compat-doc.sh` gera a [página de compatibilidade](/compatibilidade).
 
+`tests/iso/run-iso.sh <kubuntu-lts|kubuntu|zorin|pop>` testa sobre o sistema da ISO oficial. Precisa de
+`sudo` e de uns 25 GB livres.
+
 O workflow **Compatibilidade** roda à mão, a cada release e no dia 2 de cada mês. Ele
 não grava no repositório: baixe o artefato da execução, copie os `.tsv` para
 `docs/compat/`, rode o gerador e faça o commit.

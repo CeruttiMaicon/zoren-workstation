@@ -29,7 +29,7 @@ step() {
 
 scripts() {
   printf '%s\n' install.sh lib/*.sh modules/*.sh profiles/*.conf scripts/*.sh tests/*.sh tests/unit/*.sh tests/unit/*.bash \
-    tests/docker/*.sh tests/vm/*.sh tests/integration/*.bash
+    tests/docker/*.sh tests/vm/*.sh tests/iso/*.sh tests/integration/*.bash
 }
 
 syntax() {
