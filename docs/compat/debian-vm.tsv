@@ -23,7 +23,7 @@ Debian	13	amd64	vm	obsidian	passou	2026-12-27	1.0.0
 Debian	13	amd64	vm	ollama	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	opendeck	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	openlogi	passou	2026-12-27	1.0.0	
-Debian	13	amd64	vm	openrgb	falhou	2026-12-27	1.0.0	failed
+Debian	13	amd64	vm	openrgb	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	orca	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	php	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	pnpm	passou	2026-12-27	1.0.0	
@@ -36,3 +36,4 @@ Debian	13	amd64	vm	vlc	passou	2026-12-27	1.0.0
 Debian	13	amd64	vm	vscode	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	warp	passou	2026-12-27	1.0.0	
 Debian	13	amd64	vm	zsh	passou	2026-12-27	1.0.0	
+Debian	13	amd64	vm	segunda execução	passou	2026-12-27	1.0.0	

@@ -149,7 +149,7 @@ O `integration` pede Docker e instala de verdade: ferramentas de shell, PHP, Com
 Cada arquivo de `tests/integration/` roda em um container novo (`tests/docker/run-tests.sh docker` roda só um).
 O teste do Docker usa um container **privilegiado**, porque precisa de `systemd`: ele tem acesso amplo ao computador enquanto roda.
 O `compatibility` repete a instalação real no Ubuntu LTS, no Ubuntu mais novo e no Debian estável. O workflow **Compatibilidade**
-faz o mesmo em máquinas virtuais. Resultados em [compatibilidade](docs/compatibilidade.md); detalhes em [testes](docs/dev/testes.md).
+faz o mesmo em máquinas virtuais, e no Kubuntu, Zorin OS e Pop!_OS sobre o sistema das ISOs oficiais. Resultados em [compatibilidade](docs/compatibilidade.md); detalhes em [testes](docs/dev/testes.md).
 
 **Antes de cada push** o hook roda ShellCheck, shfmt, testes unitários e o dry-run dos perfis, sem instalar nada.
 O `npm install` liga o hook; sem ele, `scripts/setup-hooks.sh` (e `--remove` para desligar).
