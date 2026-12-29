@@ -91,7 +91,7 @@ install_openrgb() {
       return 1
     }
   done
-  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${files[@]}"
+  apt_get install "${files[@]}"
 }
 
 validate_openrgb() { command_exists openrgb; }

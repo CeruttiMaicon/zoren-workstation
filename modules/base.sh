@@ -35,6 +35,6 @@ module_register update label="Atualizar sistema" category="Sistema" deps="base" 
 installed_update() { return 1; } # sempre roda quando selecionado
 install_update() {
   pkg_update force
-  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get full-upgrade -y
+  apt_get full-upgrade
 }
 validate_update() { true; }

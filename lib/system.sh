@@ -103,13 +103,22 @@ pkg_has_candidate() {
   [[ -n "$c" && "$c" != "(none)" ]]
 }
 
+# Todo apt-get que altera pacotes passa por aqui. Quando um pacote traz uma nova
+# versão de um arquivo de configuração alterado ou apagado, o dpkg pergunta o que
+# fazer e, sem resposta, falha: mantenha o que já está no sistema.
+# apt_get <subcomando> [argumentos...]
+apt_get() {
+  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get "$1" -y "${@:2}" \
+    -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+}
+
 # Instala só o que ainda falta.
 pkg_install() {
   local missing=() p
   for p in "$@"; do pkg_is_installed "$p" || missing+=("$p"); done
   ((${#missing[@]})) || return 0
   pkg_update
-  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing[@]}"
+  apt_get install "${missing[@]}"
 }
 
 # Instala se existir candidato; senão apenas avisa.
@@ -125,13 +134,13 @@ pkg_remove() {
   local present=() p
   for p in "$@"; do pkg_is_installed "$p" && present+=("$p"); done
   ((${#present[@]})) || return 0
-  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get remove -y "${present[@]}"
+  apt_get remove "${present[@]}"
 }
 
 # Instala um .deb local resolvendo dependências (substitui `dpkg -i` +
 # `apt --fix-broken install`).
 pkg_install_deb() {
-  run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "$1"
+  apt_get install "$1"
 }
 
 # Adiciona um repositório apt de terceiros com chave dedicada (signed-by).

@@ -279,6 +279,17 @@ grep -q "apt-get install -y .*gnupg" <<<"$out" && ! grep -q "software-properties
 out="$(PATH="$TMP_HOME/nada:$PATH" ZOREN_OS_RELEASE="$TMP_HOME/os-ubuntu" zoren --dry-run --force --modules git)"
 grep -q "software-properties-common" <<<"$out" && ok "Ubuntu com o pacote de PPA" || bad "pacotes base no Ubuntu"
 
+echo "Perguntas do dpkg sobre arquivos de configuração"
+out="$(PATH="$TMP_HOME/nada:$PATH" zoren --dry-run --force --modules update,git)"
+calls="$(grep -E "apt-get (install|full-upgrade|remove) " <<<"$out")"
+if grep -qv -- "--force-confold" <<<"$calls"; then
+  bad "apt-get sem --force-confold"
+elif grep -q "apt-get full-upgrade -y .*--force-confold" <<<"$out"; then
+  ok "o apt mantém a configuração atual sem perguntar"
+else
+  bad "atualização sem apt-get full-upgrade"
+fi
+
 echo "Falhas dos projetos"
 printf 'ok\tsrp\t\nfalha\tcetti-back\tcontainers\n' >"$TMP_HOME/resultado.tsv"
 out="$(HOME="$TMP_HOME" bash -c '
