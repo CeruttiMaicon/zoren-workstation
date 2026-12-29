@@ -5,7 +5,21 @@
 module_register vscode label="VS Code" category="Editores" deps="base" cmd="code" \
   desc="Visual Studio Code (repositório oficial)"
 
+# O verificador de assinaturas das extensões (e o Copilot) carrega o OpenSSL 3 em
+# tempo de execução, e o pacote do VS Code não declara isso. Onde só vem o
+# OpenSSL 4 (Ubuntu 26.10), nenhuma extensão instala. O 3 convive com o 4.
+# Sem candidato (bases antigas, que já trazem o libssl3), não há o que fazer.
+VSCODE_OPENSSL_PKG="libssl3t64"
+
+installed_vscode() {
+  command_exists code || return 1
+  pkg_is_installed "$VSCODE_OPENSSL_PKG" || ! pkg_has_candidate "$VSCODE_OPENSSL_PKG"
+}
+
 install_vscode() {
+  if pkg_has_candidate "$VSCODE_OPENSSL_PKG" || is_dry; then
+    pkg_install "$VSCODE_OPENSSL_PKG"
+  fi
   pkg_add_repo vscode "https://packages.microsoft.com/keys/microsoft.asc" \
     "deb [arch=amd64,arm64,armhf signed-by=@KEYRING@] https://packages.microsoft.com/repos/code stable main"
   pkg_install code
